@@ -1,0 +1,112 @@
+{
+  "summary": "This report summarizes the hospital stay for Rahul Verma, who was admitted with worsening symptoms of Osteoarthritis of Knee. X-rays confirmed moderate to severe Osteoarthritis, and he received an intra-articular corticosteroid injection. He is being discharged with specific medications and instructions for follow-up care.",
+  "medical_terms": [
+    {
+      "term": "Osteoarthritis of Knee",
+      "simple_explanation": "A condition that affects the knee joint, often causing pain, stiffness, and swelling.",
+      "importance": "This term describes a common type of joint condition."
+    },
+    {
+      "term": "Intra-articular corticosteroid injection",
+      "simple_explanation": "A medical procedure where a medicine to reduce inflammation is injected directly into a joint.",
+      "importance": "This describes a medical procedure used to deliver medication directly into a joint."
+    },
+    {
+      "term": "Arthrocentesis Joint Injection",
+      "simple_explanation": "A procedure that involves removing fluid from a joint, often followed by injecting medication into it.",
+      "importance": "This describes a medical procedure involving a joint."
+    },
+    {
+      "term": "Emergency Room Level 3",
+      "simple_explanation": "A classification for the type or complexity of services provided in an emergency department.",
+      "importance": "This describes a classification for emergency medical services."
+    },
+    {
+      "term": "Pharmacy Services",
+      "simple_explanation": "The services provided by a pharmacy, such as dispensing medications and providing drug information.",
+      "importance": "This refers to the provision of pharmaceutical care."
+    },
+    {
+      "term": "Physical Therapy Evaluation",
+      "simple_explanation": "An assessment conducted by a physical therapist to understand a patient's physical abilities and needs.",
+      "importance": "This describes an assessment of physical function and movement."
+    },
+    {
+      "term": "IV Therapy",
+      "simple_explanation": "Treatment that involves delivering fluids or medications directly into a patient's vein.",
+      "importance": "This describes a method of delivering substances directly into the bloodstream."
+    },
+    {
+      "term": "PO Q6H PRN",
+      "simple_explanation": "A medical abbreviation meaning 'by mouth every 6 hours as needed.'",
+      "importance": "This describes how and when a medication should be taken."
+    },
+    {
+      "term": "PO Daily",
+      "simple_explanation": "A medical abbreviation meaning 'by mouth daily.'",
+      "importance": "This describes how often a medication should be taken."
+    },
+    {
+      "term": "PCP",
+      "simple_explanation": "An abbreviation for 'Primary Care Physician,' which is a doctor who provides general medical care.",
+      "importance": "This refers to a patient's main doctor for general healthcare."
+    },
+    {
+      "term": "NKDA",
+      "simple_explanation": "An abbreviation for 'No Known Drug Allergies,' meaning the patient has no recorded allergies to medications.",
+      "importance": "This indicates that a patient has no recorded allergies to medications."
+    },
+    {
+      "term": "Full Code",
+      "simple_explanation": "A medical order indicating that all available life-saving measures should be used if a patient's heart or breathing stops.",
+      "importance": "This describes a patient's preference for medical intervention in an emergency."
+    }
+  ],
+  "test_results": [],
+  "medicines": [
+    {
+      "name": "Acetaminophen 500mg",
+      "purpose": "Acetaminophen is a medicine commonly used to relieve pain and reduce fever."
+    },
+    {
+      "name": "Meloxicam 15mg",
+      "purpose": "Meloxicam is a medicine commonly used to relieve pain and reduce inflammation."
+    },
+    {
+      "name": "Triamcinolone Acetonide Intra-articular Injection",
+      "purpose": "Triamcinolone Acetonide is a medicine commonly used to reduce inflammation when injected into a joint."
+    }
+  ],
+  "recommendations": [
+    "Maintain a regular diet as tolerated.",
+    "Maintain adequate oral hydration.",
+    "Engage in activity as tolerated, but avoid strenuous exercise for one week.",
+    "Follow up with your primary care physician within 7-10 days.",
+    "Take Acetaminophen 500mg by mouth every 6 hours as needed.",
+    "Take Meloxicam 15mg by mouth daily."
+  ],
+  "doctor_questions": [
+    "What specific activities should I avoid or limit beyond strenuous exercise for one week?",
+    "What are the potential side effects of Acetaminophen 500mg and Meloxicam 15mg that I should watch for?",
+    "When can I expect the full effect of the Triamcinolone Acetonide Intra-articular Injection, and how long might it last?",
+    "What should I expect during my follow-up appointment with my primary care physician?",
+    "Are there any specific exercises or physical therapy recommendations I should start at home before my outpatient PT referrals?",
+    "What are the long-term management strategies for my Osteoarthritis of Knee?"
+  ],
+  "emergency_signs": [
+    "Severe chest pain",
+    "Shortness of breath",
+    "Uncontrolled bleeding",
+    "Fever greater than 101.58F"
+  ],
+  "mentioned_conditions": [
+    "Osteoarthritis of Knee"
+  ],
+  "disclaimer": "This report explanation is generated by AI for educational purposes only. It is NOT a substitute for professional medical advice, diagnosis, or treatment. Always consult your qualified healthcare provider regarding any medical conditions or before making any health decisions.",
+  "safety_flags": [],
+  "hallucination_counts": {
+    "unsupported_numbers": 0,
+    "invented_tests": 0,
+    "unsupported_diagnoses": 0
+  }
+}

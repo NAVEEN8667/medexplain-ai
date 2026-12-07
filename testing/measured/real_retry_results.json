@@ -1,0 +1,59 @@
+[
+  {
+    "filename": "med_doc_discharge_summary_200016_noisy",
+    "tier_used": "qwen",
+    "retry_count": 0,
+    "flags_before": [],
+    "flags_after": [],
+    "flag_disappeared": "N/A (clean in attempt 0)"
+  },
+  {
+    "filename": "med_doc_discharge_summary_200053_noisy",
+    "tier_used": "qwen",
+    "retry_count": 1,
+    "flags_before": [
+      "infection"
+    ],
+    "flags_after": [
+      "infection",
+      "infection"
+    ],
+    "flag_disappeared": "no"
+  },
+  {
+    "filename": "med_doc_discharge_summary_200072_noisy",
+    "tier_used": "gpt-oss",
+    "retry_count": 1,
+    "flags_before": [
+      "infection"
+    ],
+    "flags_after": [],
+    "flag_disappeared": "yes"
+  },
+  {
+    "filename": "med_doc_discharge_summary_200102_noisy",
+    "tier_used": "gpt-oss",
+    "retry_count": 1,
+    "flags_before": [
+      "infection",
+      "infection"
+    ],
+    "flags_after": [
+      "infection"
+    ],
+    "flag_disappeared": "partial"
+  },
+  {
+    "filename": "med_doc_discharge_summary_200333_noisy",
+    "tier_used": "gpt-oss",
+    "retry_count": 1,
+    "flags_before": [
+      "infection",
+      "infection"
+    ],
+    "flags_after": [
+      "infection"
+    ],
+    "flag_disappeared": "partial"
+  }
+]

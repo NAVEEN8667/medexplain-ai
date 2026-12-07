@@ -1,0 +1,150 @@
+{
+  "success": true,
+  "data": {
+    "summary": "यह रिपोर्ट आपके लिपिड प्रोफाइल और ग्लाइसेमिक कंट्रोल के परीक्षण के परिणाम दिखाती है। आपके कुल कोलेस्ट्रॉल, एलडीएल कोलेस्ट्रॉल, ट्राइग्लिसराइड्स और एचबीए1सी का स्तर सामान्य सीमा से अधिक है, जबकि एचडीएल कोलेस्ट्रॉल का स्तर सामान्य सीमा से कम है। आपको मेटफॉर्मिन और एटोरवास्टेटिन दवाएं निर्धारित की गई हैं।",
+    "medical_terms": [
+      {
+        "term": "Lipid Profile",
+        "simple_explanation": "यह रक्त परीक्षण आपके रक्त में विभिन्न प्रकार के वसा (लिपिड) के स्तर को मापता है, जैसे कोलेस्ट्रॉल और ट्राइग्लिसराइड्स।",
+        "importance": "यह आपके शरीर में वसा के संतुलन को समझने में मदद करता है, जो आपके स्वास्थ्य के लिए महत्वपूर्ण है।"
+      },
+      {
+        "term": "Total Cholesterol",
+        "simple_explanation": "यह आपके रक्त में सभी प्रकार के कोलेस्ट्रॉल का कुल माप है। कोलेस्ट्रॉल एक वसा जैसा पदार्थ है जो शरीर के सामान्य कामकाज के लिए आवश्यक है।",
+        "importance": "उच्च स्तर आपके डॉक्टर के लिए चिंता का विषय हो सकता है।"
+      },
+      {
+        "term": "LDL Cholesterol",
+        "simple_explanation": "इसे अक्सर 'खराब' कोलेस्ट्रॉल कहा जाता है। यह कोलेस्ट्रॉल को धमनियों में जमा कर सकता है।",
+        "importance": "उच्च एलडीएल कोलेस्ट्रॉल का स्तर आपके डॉक्टर के लिए चिंता का विषय हो सकता है।"
+      },
+      {
+        "term": "HDL Cholesterol",
+        "simple_explanation": "इसे अक्सर 'अच्छा' कोलेस्ट्रॉल कहा जाता है। यह कोलेस्ट्रॉल को धमनियों से वापस लीवर तक ले जाने में मदद करता है।",
+        "importance": "कम एचडीएल कोलेस्ट्रॉल का स्तर आपके डॉक्टर के लिए चिंता का विषय हो सकता है।"
+      },
+      {
+        "term": "Triglycerides",
+        "simple_explanation": "ये आपके रक्त में पाए जाने वाले एक प्रकार के वसा हैं। आपका शरीर अतिरिक्त कैलोरी को ट्राइग्लिसराइड्स में बदल देता है, जिन्हें बाद में ऊर्जा के लिए संग्रहीत किया जाता है।",
+        "importance": "उच्च ट्राइग्लिसराइड्स का स्तर आपके डॉक्टर के लिए चिंता का विषय हो सकता है।"
+      },
+      {
+        "term": "Glycaemic Control",
+        "simple_explanation": "यह आपके रक्त शर्करा (ग्लूकोज) के स्तर को नियंत्रित करने की शरीर की क्षमता को संदर्भित करता है।",
+        "importance": "यह आपके रक्त शर्करा के स्तर की निगरानी के लिए महत्वपूर्ण है।"
+      },
+      {
+        "term": "HbA1c",
+        "simple_explanation": "यह परीक्षण पिछले 2-3 महीनों में आपके औसत रक्त शर्करा के स्तर को मापता है।",
+        "importance": "यह आपके रक्त शर्करा के दीर्घकालिक नियंत्रण का एक महत्वपूर्ण संकेतक है। आपके डॉक्टर इस मान की व्याख्या करेंगे।"
+      },
+      {
+        "term": "Fasting Blood Sugar",
+        "simple_explanation": "यह आपके रक्त में शर्करा का स्तर है जब आपने कई घंटों तक कुछ भी नहीं खाया होता है।",
+        "importance": "यह आपके शरीर द्वारा शर्करा को कैसे संभाला जाता है, इसकी जांच के लिए आपके डॉक्टर द्वारा उपयोग किया जाता है।"
+      }
+    ],
+    "test_results": [
+      {
+        "parameter": "Total Cholesterol",
+        "value": "238 mg/dL",
+        "normal_range": "< 200 mg/dL",
+        "status": "Mildly Abnormal",
+        "meaning": "आपका कुल कोलेस्ट्रॉल स्तर रिपोर्ट में दी गई सामान्य सीमा से अधिक है। कृपया अपने डॉक्टर से इस पर चर्चा करें।",
+        "llm_status": "Mildly Abnormal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "report"
+      },
+      {
+        "parameter": "LDL Cholesterol",
+        "value": "128 mg/dL",
+        "normal_range": "< 100 mg/dL",
+        "status": "Mildly Abnormal",
+        "meaning": "आपका एलडीएल कोलेस्ट्रॉल स्तर रिपोर्ट में दी गई सामान्य सीमा से अधिक है। कृपया अपने डॉक्टर से इस पर चर्चा करें।",
+        "llm_status": "Mildly Abnormal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "report"
+      },
+      {
+        "parameter": "HDL Cholesterol",
+        "value": "38 mg/dL",
+        "normal_range": "40 - 60 mg/dL",
+        "status": "Mildly Abnormal",
+        "meaning": "आपका एचडीएल कोलेस्ट्रॉल स्तर रिपोर्ट में दी गई सामान्य सीमा से कम है। कृपया अपने डॉक्टर से इस पर चर्चा करें।",
+        "llm_status": "Mildly Abnormal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "report"
+      },
+      {
+        "parameter": "Triglycerides",
+        "value": "172 mg/dL",
+        "normal_range": "< 150 mg/dL",
+        "status": "Mildly Abnormal",
+        "meaning": "आपका ट्राइग्लिसराइड्स स्तर रिपोर्ट में दी गई सामान्य सीमा से अधिक है। कृपया अपने डॉक्टर से इस पर चर्चा करें।",
+        "llm_status": "Mildly Abnormal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "report"
+      },
+      {
+        "parameter": "HbA1c",
+        "value": "7.2 %",
+        "normal_range": "4.0 - 5.6 %",
+        "status": "Mildly Abnormal",
+        "meaning": "आपका एचबीए1सी स्तर रिपोर्ट में दी गई सामान्य सीमा से काफी अधिक है। कृपया अपने डॉक्टर से इस पर चर्चा करें।",
+        "llm_status": "Seriously Abnormal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "report"
+      },
+      {
+        "parameter": "Fasting Blood Sugar",
+        "value": "6.8 mmol/L",
+        "normal_range": "Not mentioned in report",
+        "status": "Mildly Abnormal",
+        "meaning": "रिपोर्ट में इस मान के लिए कोई संदर्भ सीमा नहीं दी गई है। कृपया अपने डॉक्टर से पूछें कि इस मान का आपके लिए क्या अर्थ है।",
+        "llm_status": "Normal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "standard"
+      }
+    ],
+    "medicines": [
+      {
+        "name": "Tab. Metformin 500 mg",
+        "purpose": "मेटफॉर्मिन का उपयोग आमतौर पर रक्त शर्करा के स्तर को नियंत्रित करने में मदद करने के लिए किया जाता है।"
+      },
+      {
+        "name": "Tab. Atorvastatin 10 mg",
+        "purpose": "एटोरवास्टेटिन का उपयोग आमतौर पर कोलेस्ट्रॉल के स्तर को कम करने में मदद करने के लिए किया जाता है।"
+      }
+    ],
+    "recommendations": [
+      "अपनी सभी दवाएं, मेटफॉर्मिन और एटोरवास्टेटिन, अपने डॉक्टर के निर्देशानुसार ठीक से लें।",
+      "अपने लिपिड प्रोफाइल और एचबीए1सी के असामान्य परिणामों पर चर्चा करने के लिए अपने डॉक्टर से मिलें।",
+      "अपने डॉक्टर से पूछें कि आपके रक्त शर्करा और कोलेस्ट्रॉल के स्तर को बेहतर बनाने के लिए आप क्या जीवनशैली में बदलाव कर सकते हैं।"
+    ],
+    "doctor_questions": [
+      "मेरे कुल कोलेस्ट्रॉल, एलडीएल कोलेस्ट्रॉल, एचडीएल कोलेस्ट्रॉल और ट्राइग्लिसराइड्स के स्तर का क्या मतलब है?",
+      "मेरे एचबीए1सी का स्तर सामान्य सीमा से इतना अधिक क्यों है?",
+      "मेरे फास्टिंग ब्लड शुगर 6.8 mmol/L का क्या मतलब है, और क्या यह सामान्य है?",
+      "क्या मुझे अपनी दवाओं, मेटफॉर्मिन और एटोरवास्टेटिन, की खुराक या समय में कोई बदलाव करने की आवश्यकता है?",
+      "मेरे रक्त शर्करा और कोलेस्ट्रॉल के स्तर को बेहतर बनाने के लिए मुझे कौन से जीवनशैली में बदलाव करने चाहिए?",
+      "मुझे अपने रक्त शर्करा और कोलेस्ट्रॉल के स्तर की कितनी बार जांच करानी चाहिए?"
+    ],
+    "emergency_signs": [],
+    "mentioned_conditions": [],
+    "disclaimer": "This report explanation is generated by AI for educational purposes only. It is NOT a substitute for professional medical advice, diagnosis, or treatment. Always consult your qualified healthcare provider regarding any medical conditions or before making any health decisions.",
+    "safety_flags": [],
+    "hallucination_counts": {
+      "unsupported_numbers": 0,
+      "invented_tests": 0,
+      "unsupported_diagnoses": 0
+    },
+    "retry_count": 0
+  },
+  "language": "Hindi"
+}

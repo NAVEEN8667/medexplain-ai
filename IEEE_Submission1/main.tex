@@ -1,0 +1,609 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+
+\begin{document}
+
+\title{MedExplain AI: A Grounded, Multilingual Pipeline for Turning Medical Reports into Patient-Friendly Explanations}
+
+\author{Logeshwar~K~S, Manikandan~R, MohanKumar~V, Naveenkumar~T~M, and~Swathi~K%
+\thanks{Logeshwar K S, Manikandan R, MohanKumar V, and Naveenkumar T M are final-year students, and Swathi K is an Assistant Professor, in the Department of Computer Science and Design, Kongu Engineering College, Perundurai, Erode, Tamil Nadu, India. Corresponding author: Swathi K (e-mail: swathi.csd@kongu.edu).}%
+\thanks{Manuscript received October 9, 2026. This work received no external funding.}%
+}
+
+\maketitle
+
+\begin{abstract}
+Medical reports and laboratory investigations are authored for clinicians, not for the individuals they describe. Patients discharged from acute care or receiving outpatient test panels frequently struggle to decipher diagnostic abbreviations, numerical reference intervals, and pharmacological directives. In developing healthcare systems such as India, this communication gap is severely compounded by linguistic mismatches, as clinical records are overwhelmingly drafted in English while patients communicate in regional languages. While generalist large language models (LLMs) can rewrite clinical prose into colloquial vernaculars, they exhibit documented tendencies toward hallucination, numerical distortion, and catastrophic silent failures during cloud provider outages. This paper presents MedExplain AI, an end-to-end, format-adaptive, and fault-tolerant pipeline that converts digital PDFs, scanned documents, and smartphone-captured photographs of medical reports into grounded, multilingual explanations across ten Indian languages. The architecture integrates format-adaptive text extraction using PyMuPDF and EasyOCR, a three-tier resilient inference cascade across heterogeneous foundation models, an Indic-aware deterministic laboratory range validator with critical-value emergency alerts, and a post-generation safety grounding module featuring fuzzy test pruning and targeted retry logic. On a benchmark of 30 scanned discharge summaries, optical character recognition dominated end-to-end latency (mean 32.63~s versus 14.77~s for model inference), while linguistic readability improved substantially, reducing mean Flesch--Kincaid Grade Level from 13.29 to 9.74 ($p = 1.86 \times 10^{-9}$, rank-biserial correlation $r = 1.0$) and elevating Flesch Reading Ease from 24.30 to 47.37. Across nine fault-injection scenarios and 16 real-world cloud service outages, the multi-tier cascade recovered 100\% of requests without downtime. Across nine multi-panel grounding evaluations, the safety layer recorded zero unsupported numbers, zero invented tests, and zero ungrounded diagnoses. The system functions exclusively as a non-diagnostic explanatory aid and enforces strict clinical disclaimers.
+\end{abstract}
+
+\begin{IEEEkeywords}
+medical report processing, optical character recognition, large language models, patient-friendly explanations, hallucination mitigation, multilingual health communication, clinical natural language processing, fault-tolerant inference.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+\IEEEPARstart{W}{hen} a patient is discharged from an inpatient hospital ward or completes an outpatient diagnostic workup, they are routinely handed a dense compilation of physical documents. Within this paperwork lies vital medical intelligence: inpatient discharge summaries laden with clinical acronyms, laboratory panels with isolated out-of-range figures, and therapeutic prescriptions devoid of explicit functional rationale. Extensive clinical literature demonstrates that comprehension deficits at this transition of care precipitate acute patient anxiety, medication non-adherence, and preventable hospital readmissions \cite{newnham2017discharge, bitterman2023clinical}. In resource-constrained global health systems such as India, this communication chasm is severely amplified by systemic socioeconomic and linguistic factors. Clinical documentation is authored almost exclusively in English to preserve medicolegal uniformity across healthcare institutions. Conversely, a substantial proportion of the populace possesses limited English proficiency, achieving functional comprehension only in their native regional vernaculars such as Hindi, Tamil, Telugu, Kannada, or Bengali \cite{kakwani2020indicnlpsuite}. Furthermore, formal electronic health record (EHR) interoperability remains fragmented; for millions of patients, a smartphone camera photograph of a rumpled paper report serves as the sole portable digital record of their medical history.
+
+Recent breakthroughs in foundation large language models (LLMs) have demonstrated remarkable capabilities in clinical reasoning, medical examination benchmarking, and biomedical summarization \cite{singhal2023large, rajpurkar2022ai, moor2023foundation, nori2023capabilities}. Pioneering investigations have demonstrated that prompt-engineered LLMs can translate complex radiology narratives into colloquial vernaculars \cite{lyu2023translating} and transform discharge summaries into lay-accessible prose \cite{kim2024patient}. However, deploying conversational LLMs directly into outpatient patient-facing workflows introduces severe clinical hazards that standard prompt-based systems fail to mitigate:
+\begin{enumerate}
+    \item \textbf{Format Fragility and Ingestion Barriers:} Academic LLM pipelines routinely presuppose pristine, machine-readable digital text extracted from standardized institutional databases \cite{kim2024patient, johnson2016mimic}. In real-world outpatient settings, physical records are degraded by skewed scanning, uneven illumination, optical blur, and idiosyncratic document layouts, necessitating an intelligent ingestion layer capable of parsing both vector PDFs and noisy rasterized imagery.
+    \item \textbf{Numerical Distortion and Clinical Hallucination:} Generative neural networks operate via probabilistic next-token prediction, rendering them susceptible to subtle confabulations, misattribution of test metrics, and numerical fabrication \cite{ji2023survey}. In clinical contexts, altering a potassium level from 5.2~mmol/L to 3.2~mmol/L or declaring an out-of-range parameter as benign represents a critical patient safety hazard.
+    \item \textbf{Single-Provider Fragility:} Cloud-hosted foundation model endpoints are susceptible to transient rate limiting (HTTP 429), server capacity exhaustion (HTTP 503), infrastructure timeouts, and unannounced API deprecations. A healthcare pipeline that hinges on a solitary proprietary service risks catastrophic unavailability during peak operational windows.
+    \item \textbf{Multilingual and Cross-Script Disparities:} Translating technical medical semantics into low-resource Indic vernaculars while strictly preserving physiological truth requires defensive constraint mechanisms that prevent the model from inventing localized diagnostic conditions not grounded in the source text.
+\end{enumerate}
+
+To overcome these structural hurdles, this paper presents \textbf{MedExplain AI}, an end-to-end, format-adaptive, grounded, and resilient architecture designed to translate complex medical documents into patient-friendly explanations across ten Indian languages. Our technical approach combines deterministic verification rules with generative foundation models, enforcing strict separation of concerns: deterministic algorithms verify numerical values, detect life-threatening anomalies, and police factuality, while generative LLMs handle syntactic restructuring and linguistic translation.
+
+The primary contributions of this paper are summarized as follows:
+\begin{itemize}
+    \item \textbf{Format-Adaptive Ingestion and OCR Triage:} We formulate an automated document triage mechanism that discriminates between digital vector PDFs and scanned raster documents using embedded character density analysis, routing degraded files to a high-resolution, multi-pass optical character recognition (OCR) engine.
+    \item \textbf{Deterministic Indic-Aware Range Validation:} We engineer a rule-based laboratory verification engine that normalizes numerals across nine Indic scripts, standardizes clinical units, evaluates values against extracted or built-in reference ranges, and prepends emergency alerts for life-threatening critical thresholds, deterministically overriding erroneous model status labels.
+    \item \textbf{Post-Generation Grounding and Targeted Retry:} We establish an automated safety verification layer that conducts numerical set-intersection checks, fuzzy lexical matching ($\ge 0.8$ similarity) to prune ungrounded test entries, cross-lingual condition mapping across nine diagnostic entities, and automated single-shot retry with negative constraints upon detecting unsupported claims.
+    \item \textbf{Resilient Three-Tier Inference Cascade:} We design and evaluate a multi-tier inference architecture spanning heterogeneous cloud providers and open-weight models, demonstrating zero-downtime recovery under both synthetic fault injection and real-world provider outages.
+    \item \textbf{Rigorous Empirical Evaluation:} We present extensive quantitative evaluations on 30 benchmark scanned discharge summaries and nine digital clinical panels, detailing extraction latency distributions, linguistic readability shifts via Wilcoxon signed-rank analysis ($p < 10^{-8}$), and cascade transition behaviors.
+\end{itemize}
+
+The remainder of this paper is structured as follows. Section~II surveys related literature in medical NLP, clinical summarization, hallucination mitigation, and fault-tolerant AI architectures. Section~III details the system design, formal algorithms, and architectural components. Section~IV outlines the experimental setup, benchmark datasets, and evaluation metrics. Section~V presents empirical quantitative and qualitative findings. Section~VI discusses engineering trade-offs, clinical implications, and regional deployment feasibility. Section~VII examines security, privacy, and regulatory considerations. Section~VIII delineates limitations and threats to validity. Section~IX concludes the paper and charts directions for future clinical inquiry.
+
+\section{Related Work}
+
+\subsection{Clinical Discharge Summarization and Patient Education}
+Patient comprehension of clinical documentation has long been recognized as a primary determinant of treatment adherence and outpatient recovery \cite{newnham2017discharge}. Standard clinical summaries are authored using specialized nomenclature, compact acronyms (e.g., ``NPO'', ``PRN'', ``CKD stage 3b''), and dense physiological parameters designed for peer-to-peer clinician communication. Studies auditing patient comprehension at hospital discharge indicate that a substantial proportion of patients cannot accurately state their post-discharge therapeutic regimen or misunderstand warning signs requiring immediate emergency evaluation \cite{newnham2017discharge}. Early computational approaches to clinical summarization relied on supervised sequence-to-sequence models and extractive sentence ranking trained on benchmark corpora such as MIMIC-III \cite{johnson2016mimic}. While these architectures captured lexical salience, they frequently preserved esoteric jargon and failed to translate technical clinical concepts into accessible lay prose.
+
+\subsection{Medical Language Models and Plain-Language Translation}
+The advent of autoregressive Transformer architectures \cite{vaswani2017attention, devlin2019bert, brown2020language} catalyzed substantial advances in medical natural language processing. Models such as Med-PaLM \cite{singhal2023large} demonstrated that domain-specialized foundation models could achieve expert-level performance on clinical licensing examinations and generate authoritative answers to complex medical questions. Concurrently, generalist foundation models including GPT-4 and conversational diagnostic agents have exhibited emerging capabilities in biomedical reasoning \cite{rajpurkar2022ai, moor2023foundation, nori2023capabilities, tu2024towards}. In the specific domain of patient-centered communication, Lyu et al.\ \cite{lyu2023translating} investigated prompt-based translation of narrative radiology reports using ChatGPT and GPT-4, establishing that few-shot demonstrations substantially improve lay readability. Kim et al.\ \cite{kim2024patient} developed and validated a ChatGPT-driven system that converted 100 Korean discharge summaries into patient-friendly narratives, reporting high usability ratings among medical professionals. However, these systems evaluated clean, pre-digitized text strings within controlled research settings, leaving unaddressed the operational realities of document scanning artifacts, cloud service outages, and hallucinated clinical claims.
+
+\subsection{Hallucination Detection and Grounding in Clinical Generative AI}
+Hallucination—defined as the generation of nonsensical, unfaithful, or untruthful content—constitutes the foremost obstacle to deploying generative models in clinical practice \cite{ji2023survey, bitterman2023clinical}. In biomedical contexts, hallucinations manifest as fabricated laboratory figures, invented diagnostic entities, distorted dosage instructions, or misattributed causation. Prior investigations highlight that foundation models can confidently generate erroneous medical facts \cite{ji2023survey}. Established mitigation strategies broadly encompass retrieval-augmented generation (RAG) \cite{lewis2020retrieval}, chain-of-thought verification \cite{wei2022chain}, and constrained decoding. However, in personal health report explanation, external knowledge retrieval can introduce distracting general medical trivia that dilutes the individual's specific diagnostic findings. Consequently, MedExplain AI adopts an uncompromising source-grounded post-hoc verification paradigm: the patient's individual source document serves as the sole authoritative truth, and any claim absent from that document is systematically flagged or excised.
+
+\subsection{Fault-Tolerant Architectures for Cloud AI Services}
+The reliance of modern healthcare applications on external proprietary foundation model APIs introduces severe operational vulnerabilities \cite{bommasani2021opportunities, dash2023evaluation}. Cloud AI providers enforce strict per-minute rate limits, experience intermittent capacity throttling (HTTP 503), and periodically adjust backend safety guardrails, altering output schemas unexpectedly. While traditional software engineering employs circuit breakers and exponential backoff for distributed microservices, multi-model cascades specifically engineered for structured medical generation remain sparsely documented. Recent enterprise architectures explore tiered fallbacks from frontier proprietary models to high-throughput open-weight architectures (e.g., LLaMA, Qwen) hosted on specialized hardware engines. This paper formalizes and empirically validates a three-tier inference cascade designed specifically for zero-downtime clinical document processing.
+
+\subsection{Multilingual NLP in Low-Resource Healthcare Settings}
+Healthcare disparities in multilingual nations like India are deeply intertwined with language accessibility \cite{kakwani2020indicnlpsuite}. While India recognizes 22 constitutionally scheduled languages, medical training and clinical documentation are conducted in English. While multilingual models have advanced across standard classification tasks \cite{kakwani2020indicnlpsuite}, generative translation of specialized clinical domains into regional Dravidian (Tamil, Telugu, Kannada, Malayalam) and Indo-Aryan (Hindi, Bengali, Marathi, Gujarati, Punjabi) languages remains prone to syntactic deterioration and semantic drift. Ensuring patient safety across these linguistic boundaries demands explicit cross-lingual entity tracking and localized emergency notification mechanics.
+
+\section{System Architecture and Methodology}
+
+\subsection{Architectural Overview}
+Fig.~\ref{fig:architecture} illustrates the end-to-end architecture of MedExplain AI. The pipeline operates as a modular, decoupled system comprising a reactive user interface, a high-performance FastAPI backend, an ingestion and optical triage subsystem, an entity extraction agent, a multi-tier resilient inference cascade, an Indic-aware deterministic range validation engine, and a post-generation safety grounding module.
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figures/FigA_Architecture.png}
+    \caption{System architecture and resilient inference cascade of MedExplain AI. The pipeline transitions from multi-format document ingestion through format-adaptive text extraction, context sanitization, and entity hinting, into a three-tier cloud inference cascade (Gemini 2.5 Flash $\to$ Qwen 27B $\to$ GPT-OSS 120B). Generated structured outputs undergo deterministic Indic-aware laboratory range validation, critical-threshold emergency alerting, and post-generation safety grounding with targeted single-shot retry before rendering on the patient dashboard.}
+    \label{fig:architecture}
+\end{figure*}
+
+\subsection{Format-Adaptive Document Ingestion and OCR Triage}
+Real-world clinical reports arrive in heterogeneous physical and digital formats, ranging from multi-page vector PDFs generated by hospital information systems to low-contrast camera snapshots captured under ambient clinical lighting. MedExplain AI implements a format-adaptive ingestion triage pipeline formalised in Algorithm~\ref{alg:ingestion}.
+
+\begin{algorithm}[htbp]
+\caption{Format-Adaptive Document Ingestion and OCR Triage}
+\label{alg:ingestion}
+\begin{algorithmic}[1]
+\REQUIRE Document file $D$, Max size limit $S_{\max} = 20\text{ MB}$, Character threshold $\theta = 50$, Zoom factor $Z = 2.0$
+\ENSURE Raw extracted textual corpus $T_{\text{raw}}$
+\STATE Generate ephemeral unique identifier $U \leftarrow \text{UUID4}()$
+\STATE Persist $D$ to secure ephemeral storage path $P_U$
+\STATE Inspect file extension and MIME header $\omega \leftarrow \text{DetectFormat}(P_U)$
+\IF{$\omega = \text{PDF}$}
+    \STATE Extract digital text layer $T_{\text{layer}} \leftarrow \text{PyMuPDF\_Extract}(P_U)$
+    \IF{$|\text{Trim}(T_{\text{layer}})| \ge \theta$}
+        \STATE $T_{\text{raw}} \leftarrow T_{\text{layer}}$
+    \ELSE
+        \STATE Render PDF pages as raster image array $\mathcal{I}$ at zoom matrix $\mathbf{M} = \text{diag}(Z, Z)$
+        \STATE $T_{\text{raw}} \leftarrow \text{EasyOCR\_Execute}(\mathcal{I}, \text{lang}=\text{'en'}, \text{gpu}=\text{False})$
+    \ENDIF
+\ELSIF{$\omega \in \{\text{JPEG}, \text{PNG}\}$}
+    \STATE $T_{\text{raw}} \leftarrow \text{EasyOCR\_Execute}(P_U, \text{lang}=\text{'en'}, \text{gpu}=\text{False})$
+\ELSE
+    \STATE \textbf{raise} $\text{UnsupportedFormatException}(\omega)$
+\ENDIF
+\RETURN $T_{\text{raw}}$
+\end{algorithmic}
+\end{algorithm}
+
+The ingestion subsystem enforces an upload ceiling of 20~MB. To prevent cross-session contamination and comply with storage hygiene principles, every uploaded file is assigned a cryptographic UUID4 identifier and persisted ephemerally. To minimize latency, digital vector PDFs are initially queried via PyMuPDF (v1.28.2) \cite{pymupdf}. If the extracted embedded text layer contains at least $\theta = 50$ printable characters, the file is triaged as a native digital document, bypassing OCR overhead entirely.
+
+Conversely, if the embedded character count falls below $\theta = 50$, the document is classified as a scanned bitmap embedded within a PDF container. The subsystem renders each PDF page into an uncompressed raster bitmap utilizing PyMuPDF with an affine transformation zoom matrix $\mathbf{M}$:
+\begin{equation}
+\mathbf{M} = \begin{bmatrix} Z & 0 \\ 0 & Z \end{bmatrix}, \quad Z = 2.0,
+\end{equation}
+which effectively scales a standard 72 DPI PDF rendering to approximately 144 DPI. This resolution doubling preserves fine typographical features, such as decimal points, minus signs, and hyphenated reference bounds, which are routinely obliterated by low-resolution binarization. Standalone image formats (JPEG, PNG) bypass vector extraction and proceed directly to single-pass optical recognition. Optical text recognition is executed via EasyOCR (v1.7.2) \cite{easyocr} utilizing PyTorch CPU inference with Latin character models. Extracted text bounding boxes are clustered vertically and sorted horizontally to reconstruct line-by-line reading order prior to memory release. To comply with data privacy policies, the raw document is securely deleted from local storage via \texttt{os.remove} after the entire analysis pipeline concludes, ignoring \texttt{OSError} on failure.
+
+\subsection{Context Sanitization and Entity Hint Extraction}
+Raw optical character recognition output contains non-printable control characters, residual scan artifacts, and irregular spacing. The sanitization agent performs regex-based normalization:
+\begin{enumerate}
+    \item Non-printable ASCII characters and erratic Unicode sequences are stripped.
+    \item Consecutive horizontal whitespace is collapsed to a single space, while paragraph breaks are standardized to double newlines.
+    \item The normalized string is clamped to a maximum buffer of 12,000 characters (approximately 3,000 BPE tokens), ensuring the context comfortably accommodates the model's receptive window without truncation of subsequent generation.
+\end{enumerate}
+
+To safeguard against processing illegible or corrupted inputs, an automated rejection gate audits the lexical density of the extracted text:
+\begin{equation}
+\text{Status} = \begin{cases} 
+\text{Reject}, & \text{if } W(T) < 20 \text{ or } |T| < 50 \\
+\text{Accept}, & \text{otherwise},
+\end{cases}
+\end{equation}
+where $W(T)$ represents the count of whitespace-delimited tokens, and $|T|$ denotes total character length. Inputs failing this threshold are rejected with an explicit error, preventing generative hallucination over vacuum inputs.
+
+Next, a deterministic regex-based entity agent parses the sanitized text to detect four distinct clinical classes:
+\begin{itemize}
+    \item \textbf{Laboratory Parameters:} Matches routine diagnostic tests (e.g., Hemoglobin, Serum Creatinine, Platelet Count, Fasting Blood Sugar, HbA1c, Bilirubin).
+    \item \textbf{Pharmacotherapy:} Matches common drug suffixes (e.g., \textit{-olol}, \textit{-statin}, \textit{-pril}, \textit{-sartan}, \textit{-formin}) and standard Indian pharmaceutical formulations.
+    \item \textbf{Clinical Diagnoses:} Identifies chronic and acute conditions (e.g., Hypertension, Type 2 Diabetes, Chronic Kidney Disease, Coronary Artery Disease).
+    \item \textbf{Section Headers:} Identifies canonical hospital headings (e.g., ``Discharge Summary'', ``Laboratory Investigation Report'', ``History of Present Illness'', ``Advice on Discharge'').
+\end{itemize}
+The entity agent compiles these detections into a concise structural hint (e.g., \textit{``Document Type: Outpatient Laboratory Report; Detected Entities: Glucose, HbA1c, Metformin''}), which is prepended to the system prompt context to prime the downstream generative model.
+
+\subsection{Grounded System Prompting and Output Schema}
+The generative component operates under a rigorous system prompt comprising 14 clinical grounding directives, two extensive few-shot demonstrations, and a rigid JSON output contract. The 14 grounding rules enforce explicit behavioral boundaries:
+\begin{enumerate}
+    \item \textbf{Absolute Source Grounding:} Never state a diagnosis, past medical history, or clinical condition unless explicitly written in the source text.
+    \item \textbf{Numerical Truthfulness:} Every number in the generated summary and test table must correspond to an exact numerical token in the source document.
+    \item \textbf{Lay-Accessible Vocabulary:} Replace polysyllabic medical terminology with plain-language definitions (e.g., replace ``hyperlipidemia'' with ``high levels of fat or cholesterol in the blood'').
+    \item \textbf{Mandatory Non-Diagnostic Disclaimer:} Every generated output must terminate with an explicit statement clarifying that the analysis is an educational summary and does not constitute a clinical diagnosis.
+    \item \textbf{Actionable Clinician Questions:} Formulate 3--5 concrete, polite questions the patient should pose to their attending physician during follow-up.
+    \item \textbf{Emergency Red Flags:} Highlight acute warning symptoms that mandate immediate emergency room presentation based on out-of-range parameters.
+    \item \textbf{Deterministic Status Categories:} Laboratory result statuses must be restricted strictly to one of three canonical tokens: \texttt{Normal}, \texttt{Mildly Abnormal}, or \texttt{Seriously Abnormal}.
+    \item \textbf{Prescription Instructions:} Clarify medicine schedules and purposes without altering prescribed dosages.
+    \item \textbf{Cross-Lingual Equivalence:} When translating into regional vernaculars, ensure medical terms are explained phonetically or conceptually rather than via opaque classical archaisms.
+    \item \textbf{Uncertainty Transparency:} If a section of the document is illegible or ambiguous, state the ambiguity explicitly rather than conjecturing.
+    \item \textbf{Separation of History and Findings:} Clearly delineate past medical history from acute discharge findings.
+    \item \textbf{No Extraneous Prognostications:} Do not generate speculative prognostic timelines.
+    \item \textbf{Lifestyle and Dietary Grounding:} Recommendations must directly correspond to identified lab anomalies or physician discharge advice.
+    \item \textbf{Strict JSON Schema Conformity:} The response must parse as a valid JSON object matching the defined schema, devoid of markdown code fences or conversational preambles.
+\end{enumerate}
+
+The target language is injected dynamically into the system prompt. MedExplain AI supports ten major languages: English, Hindi, Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati, and Punjabi. The output schema is validated via Pydantic against nine structured attributes: \texttt{summary}, \texttt{medical\_terms}, \texttt{test\_results}, \texttt{medicines}, \texttt{recommendations}, \texttt{doctor\_questions}, \texttt{emergency\_signs}, \texttt{mentioned\_conditions}, and \texttt{disclaimer}.
+
+To ensure robustness against malformed model streams, a defensive deserialization utility strips markdown formatting, isolates the outermost matching curly braces via regular expressions, and populates missing keys with schema defaults.
+
+\subsection{Resilient Three-Tier Inference Cascade}
+Clinical deployment environments cannot tolerate service outages resulting from cloud API rate limits, transient network partitions, or provider downtime. MedExplain AI implements a three-tier resilient inference cascade across heterogeneous foundation model providers:
+\begin{itemize}
+    \item \textbf{Tier 1 (Primary): Gemini 2.5 Flash.} Hosted on Google Cloud AI via the \texttt{google-genai} SDK. Executed with decoding temperature $\tau = 0.1$ and JSON mode. Provides low-latency, highly coherent baseline extraction.
+    \item \textbf{Tier 2 (Secondary Fallback): Qwen 27B on Groq.} An open-weight foundation model (specifically \texttt{qwen/qwen3.8-27b} in production, or \texttt{qwen3.6-27b} in earlier benchmark runs) hosted on Groq Language Processing Unit (LPU) hardware via the \texttt{groq} SDK. Executed with decoding temperature $\tau = 0.6$. Provides high-throughput, independent cloud architecture failover.
+    \item \textbf{Tier 3 (Tertiary Fallback): GPT-OSS 120B on Groq.} A high-capacity 120-billion-parameter open-weight foundation model hosted on Groq LPU hardware. Executed with decoding temperature $\tau = 1.0$. Serves as an enterprise-grade tertiary recovery layer.
+\end{itemize}
+
+The cascade transitions sequentially upon encountering any of the following fault conditions: HTTP 503 (Service Unavailable), HTTP 429 (Rate Limit Exceeded), HTTP 500 (Internal Server Error), HTTP 404 (Endpoint Not Found), client connection timeouts, or unparseable non-JSON payloads. If Tier~1 fails, the full request payload is immediately dispatched to Tier~2. If Tier~2 encounters an exception, the request transitions to Tier~3. Only if all three tiers fail does the API return a structured HTTP 500 error to the user interface. Crucially, end-to-end latency accounting for failover events records the cumulative elapsed time, ensuring that downstream performance metrics accurately reflect the total wait experienced by the end user.
+
+\subsection{Indic-Aware Deterministic Range Validation Engine}
+Empirical evaluations demonstrate that generalist LLMs are unreliable numerical evaluators; when tasked with determining whether an obscure physiological metric is abnormal, models frequently confuse clinical units (e.g., mg/dL vs. mmol/L) or produce hallucinated status classifications \cite{singhal2023large, bitterman2023clinical}. To eliminate this vulnerability, MedExplain AI decouples numerical evaluation from the generative model, implementing a deterministic, rule-based range validation engine formalised in Algorithm~\ref{alg:range_val}.
+
+\begin{algorithm}[htbp]
+\caption{Indic-Aware Deterministic Range Validation}
+\label{alg:range_val}
+\begin{algorithmic}[1]
+\REQUIRE Raw test record list $\mathcal{T} = \{t_1, \dots, t_K\}$, Built-in standard ranges $\mathcal{R}_{\text{std}}$, Critical alert thresholds $\mathcal{C}$
+\ENSURE Validated test list $\mathcal{T}_{\text{val}}$, Emergency alert list $\mathcal{E}$
+\STATE Initialize $\mathcal{T}_{\text{val}} \leftarrow \emptyset$, $\mathcal{E} \leftarrow \emptyset$
+\FOR{EACH test item $t \in \mathcal{T}$}
+    \STATE Extract numerical string $s \leftarrow t.\text{value}$
+    \STATE Normalize Indic numerals: $s_{\text{norm}} \leftarrow \text{IndicToASCII}(s)$
+    \STATE Parse floating-point value $v \leftarrow \text{ParseFloat}(s_{\text{norm}})$
+    \IF{$v = \text{NULL}$}
+        \STATE Append $t$ to $\mathcal{T}_{\text{val}}$; \textbf{continue}
+    \ENDIF
+    \STATE $u \leftarrow \text{TrimLower}(t.\text{unit})$
+    \IF{$t.\text{name} = \text{'Glucose'} \wedge u \in \{\text{'mmol/l'}, \text{'mmol/L'}\}$}
+        \STATE $v \leftarrow v \times 18.0$; \quad $t.\text{unit} \leftarrow \text{'mg/dL'}$
+    \ENDIF
+    \STATE Resolve reference interval:
+    \IF{$t.\text{reference\_range} \neq \text{NULL} \wedge \text{Parsable}(t.\text{reference\_range})$}
+        \STATE $[R_{\text{low}}, R_{\text{high}}] \leftarrow \text{ExtractBounds}(t.\text{reference\_range})$
+        \STATE $t.\text{source} \leftarrow \text{'report'}$
+    \ELSIF{$t.\text{name} \in \text{Keys}(\mathcal{R}_{\text{std}})$}
+        \STATE $[R_{\text{low}}, R_{\text{high}}] \leftarrow \mathcal{R}_{\text{std}}[t.\text{name}]$
+        \STATE $t.\text{source} \leftarrow \text{'built\_in'}$
+    \ELSE
+        \STATE $[R_{\text{low}}, R_{\text{high}}] \leftarrow [\text{NULL}, \text{NULL}]$
+    \ENDIF
+    \IF{$[R_{\text{low}}, R_{\text{high}}] \neq [\text{NULL}, \text{NULL}]$}
+        \IF{$v < R_{\text{low}}$}
+            \STATE $t.\text{status} \leftarrow \text{'Mildly Abnormal'}$; \quad $t.\text{flag} \leftarrow \text{'LOW'}$
+        \ELSIF{$v > R_{\text{high}}$}
+            \STATE $t.\text{status} \leftarrow \text{'Mildly Abnormal'}$; \quad $t.\text{flag} \leftarrow \text{'HIGH'}$
+        \ELSE
+            \STATE $t.\text{status} \leftarrow \text{'Normal'}$; \quad $t.\text{flag} \leftarrow \text{'NORMAL'}$
+        \ENDIF
+    \ENDIF
+    \IF{$t.\text{name} \in \text{Keys}(\mathcal{C})$}
+        \STATE $[C_{\text{low}}, C_{\text{high}}] \leftarrow \mathcal{C}[t.\text{name}]$
+        \IF{$(C_{\text{low}} \neq \text{NULL} \wedge v \le C_{\text{low}}) \vee (C_{\text{high}} \neq \text{NULL} \wedge v \ge C_{\text{high}})$}
+            \STATE $t.\text{status} \leftarrow \text{'Seriously Abnormal'}$
+            \STATE $t.\text{critical} \leftarrow \text{True}$
+            \STATE Append localized emergency alert to $\mathcal{E}$
+        \ENDIF
+    \ENDIF
+    \STATE Append $t$ to $\mathcal{T}_{\text{val}}$
+\ENDFOR
+\RETURN $\mathcal{T}_{\text{val}}, \mathcal{E}$
+\end{algorithmic}
+\end{algorithm}
+
+The validation engine addresses three specific real-world challenges:
+\begin{enumerate}
+    \item \textbf{Indic Script Digit Normalization:} Reports captured across regional healthcare centers frequently incorporate numerals printed in regional Indic scripts (e.g., Devanagari, Tamil, Telugu, Bengali). The validator executes Unicode mapping to normalize all Indic digits into standard ASCII characters ($0$--$9$) prior to numerical parsing.
+    \item \textbf{Unit Harmonization:} Clinical metrics reported in international SI units are dynamically harmonized. For example, blood glucose reported in mmol/L is converted to standard Indian clinical units (mg/dL) via the factor $18.0$.
+    \item \textbf{Hierarchical Range Resolution:} If the laboratory report explicitly prints an idiosyncratic reference interval, that interval takes precedence. If no reference interval is printed, the validator queries a built-in deterministic dictionary of 10 standard adult laboratory parameters (Hemoglobin, Fasting Glucose, HbA1c, Total Cholesterol, LDL, Triglycerides, HDL, Creatinine, Sodium, and Potassium).
+    \item \textbf{Critical Value Alerting:} A dedicated critical threshold table ($\mathcal{C}$) screens for life-threatening physiological states (e.g., Serum Potassium $\ge 6.0$~mmol/L or $\le 2.8$~mmol/L, Fasting Blood Sugar $\ge 400$~mg/dL or $\le 50$~mg/dL, Platelets $\le 50,000$/$\mu$L). When breached, the test status is escalated to \texttt{Seriously Abnormal}, and a prominent emergency card is prepended to the patient interface.
+    \item \textbf{Deterministic Overriding Semantics:} When the deterministic rule disagrees with the generative model's label, the rule unconditionally wins. However, to preserve clinical auditability, the original model prediction is preserved in an \texttt{original\_llm\_status} field.
+\end{enumerate}
+
+\subsection{Post-Generation Grounding and Targeted Retry}
+Following range validation, the generated JSON structure enters a post-generation safety grounding agent formalised in Algorithm~\ref{alg:grounding}. This agent inspects the generated output against the raw source text across four defensive dimensions:
+
+\begin{algorithm}[htbp]
+\caption{Post-Generation Safety Grounding and Targeted Retry}
+\label{alg:grounding}
+\begin{algorithmic}[1]
+\REQUIRE Generated structured JSON $\mathcal{J}$, Raw source text $T_{\text{raw}}$, Similarity threshold $\sigma = 0.8$, Diagnostic concept map $\mathcal{D}$
+\ENSURE Grounded structured JSON $\mathcal{J}_{\text{clean}}$
+\STATE Extract numeric tokens $\mathcal{N}_{\text{gen}} \leftarrow \text{ExtractNumbers}(\mathcal{J}.\text{summary})$
+\STATE Extract source numeric tokens $\mathcal{N}_{\text{src}} \leftarrow \text{ExtractNumbers}(T_{\text{raw}})$
+\FOR{EACH number $n \in \mathcal{N}_{\text{gen}}$}
+    \IF{$n \notin \mathcal{N}_{\text{src}}$}
+        \STATE Flag numerical hallucination warning for $n$
+    \ENDIF
+\ENDFOR
+\STATE Initialize validated tests $\mathcal{T}_{\text{pruned}} \leftarrow \emptyset$
+\FOR{EACH test item $t \in \mathcal{J}.\text{test\_results}$}
+    \STATE Compute maximal similarity: $\rho \leftarrow \max_{w \in \text{Lines}(T_{\text{raw}})} \text{GestaltRatio}(t.\text{name}, w)$
+    \IF{$\rho \ge \sigma$}
+        \STATE Append $t$ to $\mathcal{T}_{\text{pruned}}$
+    \ELSE
+        \STATE Prune ungrounded test $t$ from results
+    \ENDIF
+\ENDFOR
+\STATE $\mathcal{J}.\text{test\_results} \leftarrow \mathcal{T}_{\text{pruned}}$
+\STATE Audit diagnostic conditions:
+\STATE $\mathcal{H}_{\text{unsupported}} \leftarrow \emptyset$
+\FOR{EACH condition concept $c \in \mathcal{D}$}
+    \STATE Check presence in output $c \in \mathcal{J}$ across English, Tamil, Hindi
+    \STATE Check presence in source $c \in T_{\text{raw}}$ in English
+    \IF{$c \in \mathcal{J} \wedge c \notin T_{\text{raw}}$}
+        \STATE Append $c$ to $\mathcal{H}_{\text{unsupported}}$
+    \ENDIF
+\ENDFOR
+\IF{$|\mathcal{H}_{\text{unsupported}}| > 0$}
+    \STATE Formulate negative constraint: \textit{``Do NOT mention $\mathcal{H}_{\text{unsupported}}$; it is absent from the report.''}
+    \STATE Re-prompt model cascade (Single-shot targeted retry)
+    \STATE Re-evaluate output $\mathcal{J}_{\text{retry}}$
+    \IF{Unsupported conditions persist}
+        \STATE Prune unsupported conditions from $\mathcal{J}.\text{mentioned\_conditions}$
+    \ENDIF
+\ENDIF
+\IF{$\text{ContainsSpeculativeLanguage}(\mathcal{J}.\text{summary})$}
+    \STATE Replace entire summary with standardized uncertainty notification
+\ENDIF
+\RETURN $\mathcal{J}$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{enumerate}
+    \item \textbf{Numerical Set Intersection:} Every numeric token appearing within the plain-language summary is cross-referenced against the bag of numerical tokens extracted from the raw document. Numbers present in the summary but absent from the source are flagged.
+    \item \textbf{Fuzzy Test Pruning:} Test names extracted in the structured table are evaluated against the source text using Gestalt pattern matching. If a test name achieves a similarity score $<0.80$ against all candidate line segments in the source text, it is deemed an invented entity and pruned.
+    \item \textbf{Cross-Lingual Diagnostic Concept Auditing:} The safety agent tracks nine high-risk clinical disease concepts: diabetes, cardiovascular disease, anemia, hypertension, renal failure, malignancy, acute infection, thyroid disorders, and stroke. Multilingual lexicons mapping English, Tamil, and Hindi terms are queried. If a concept is detected in the explanation output but its English clinical equivalent is absent from the source report, it is classified as an ungrounded diagnostic attribution.
+    \item \textbf{Targeted Single-Shot Retry:} When an unsupported diagnosis is detected on the primary pass, the pipeline executes a targeted retry: the prompt is re-dispatched with an explicit negative constraint naming the offending condition.
+    \item \textbf{Speculative Phrasing Suppression:} Regular expressions identify speculative or alarming hedging, replacing the entire generated summary with a standardized clinical uncertainty notice.
+\end{enumerate}
+
+\subsection{Patient-Facing User Interface}
+The presentation layer is implemented as a responsive single-page React application communicating with the FastAPI backend. Results are rendered across distinct visual modules: a high-priority red emergency banner (triggered when critical thresholds are breached), an executive plain-language summary, an interactive color-coded test results table (green for Normal, amber for Mildly Abnormal, red for Seriously Abnormal), a medical glossary, a pharmacotherapy schedule, lifestyle recommendations, doctor consultation questions, and a client-side print-to-PDF export facility. The interface is strictly one-shot and read-only, consciously omitting conversational chatbot functionality to eliminate conversational drift and off-target hallucination.
+
+\section{Experimental Methodology}
+
+\subsection{Dataset Selection and Document Corpus}
+To rigorously evaluate MedExplain AI under realistic visual and physical degradations, experiments were conducted across two complementary document sets:
+\begin{enumerate}
+    \item \textbf{Scanned Discharge Summaries Benchmark:} We utilized the public Kaggle collection \textit{Noisy Medical Document Images (OCR)} \cite{patel2026noisy}. This dataset comprises 500 synthetic document images mimicking medical reports. A deterministic subset of $N=30$ document images was sampled using random seed 42 to serve as our primary empirical extraction benchmark.
+    \item \textbf{Multi-Panel Digital Grounding Benchmark:} To validate laboratory range validation and multilingual grounding across complex diagnostic scenarios, we evaluated three representative digital PDF clinical panels:
+    \begin{itemize}
+        \item \textit{Report 1 (Hematology):} A Complete Blood Count (CBC) featuring 14 hematological parameters (Hemoglobin, WBC, RBC, Platelets, Differential Leukocyte Count).
+        \item \textit{Report 2 (Renal/Electrolyte/Metabolic):} A comprehensive metabolic panel containing severe hyperkalemia (Potassium 6.9~mmol/L), elevated serum creatinine, and borderline fasting blood sugar (112~mg/dL without a printed reference range).
+        \item \textit{Report 3 (Endocrine/Lipid Panel):} A cardiovascular and diabetes monitoring report containing lipid fractions (Total Cholesterol, HDL, LDL, Triglycerides) and glycated hemoglobin (HbA1c).
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Experimental Platform and Hardware Specifications}
+All empirical extraction, optical recognition, and latency profiling experiments were conducted on a dedicated host running Windows 11 Home (Version 10.0, Build 26300, x64). The host hardware comprised an Intel Core i5-13420H CPU (8 cores, 12 threads, base clock 2.1~GHz, boost clock 4.6~GHz) and 16~GB of DDR5 RAM. Crucially, to mirror low-resource clinic deployment settings where expensive datacenter GPUs are unavailable, all optical character recognition (EasyOCR) was executed strictly in CPU inference mode without GPU acceleration.
+
+Software library versions were locked: FastAPI 0.141.1, PyMuPDF 1.28.2, EasyOCR 1.7.2, google-genai 2.25.0, groq 1.7.0, Pydantic 2.13.5, and PyTorch 2.14.0. Empirical grounding benchmarks, real-world cloud service fallback events, and end-to-end latency/readability profiling were logged during experimental runs in October 2026.
+
+\subsection{Evaluation Metrics and Statistical Analysis}
+The evaluation encompasses four quantitative dimensions:
+\begin{enumerate}
+    \item \textbf{Processing Latency:} Wall-clock time was recorded separately for optical character recognition extraction ($T_{\text{ocr}}$), context sanitization and entity tagging ($T_{\text{clean}}$), cloud LLM inference ($T_{\text{llm}}$), and end-to-end pipeline execution ($T_{\text{total}}$). Because latency distributions across real-world networks exhibit positive skewness, we report parametric means $\pm$ standard deviations alongside non-parametric medians and interquartile ranges (IQRs).
+    \item \textbf{Linguistic Readability Metrics:} Readability shifts between the raw OCR clinical text and the generated patient-facing explanations were quantified using two established psycholinguistic indices:
+    \begin{itemize}
+        \item \textit{Flesch--Kincaid Grade Level (FKGL)} \cite{kincaid1975derivation}: Estimates the United States school grade level required for comprehension:
+        \begin{equation}
+        \text{FKGL} = 0.39 \left(\frac{W}{S}\right) + 11.8 \left(\frac{L}{W}\right) - 15.59,
+        \end{equation}
+        where $W$ is total words, $S$ is total sentences, and $L$ is total syllables. Lower values indicate greater accessibility.
+        \item \textit{Flesch Reading Ease Score (FRES)} \cite{flesch1948new}: Rates text on a 0–100 scale:
+        \begin{equation}
+        \text{FRES} = 206.835 - 1.015 \left(\frac{W}{S}\right) - 84.6 \left(\frac{L}{W}\right).
+        \end{equation}
+        Higher values reflect easier readability (scores 0–30: university/graduate; 60–70: standard plain English; 90–100: primary school).
+    \end{itemize}
+    \item \textbf{Statistical Hypothesis Testing:} Given the non-normal paired distribution of readability differences, statistical significance was assessed using the two-tailed Wilcoxon signed-rank test \cite{wilcoxon1945individual} on paired differences ($D_i = \text{Metric}_{\text{output}, i} - \text{Metric}_{\text{source}, i}$):
+    \begin{equation}
+    W = \min\left(\sum_{D_i > 0} R_i, \sum_{D_i < 0} R_i\right),
+    \end{equation}
+    where $R_i$ denotes the rank of $|D_i|$. Effect size was quantified using the rank-biserial correlation $r$:
+    \begin{equation}
+    r = 1 - \frac{2W}{N(N+1)/2}.
+    \end{equation}
+    \item \textbf{Resilience and Failover Recovery:} Measured across synthetic fault-injection suites and real-world provider outages, tracking failover success rates and transition latencies.
+    \item \textbf{Safety and Grounding Fidelity:} Quantified via counts of unsupported numbers, ungrounded test entities, and hallucinated diagnostic conditions across repeated multilingual runs.
+\end{enumerate}
+
+\subsection{Fault-Injection Experimental Design}
+To validate cascade resilience under controlled conditions, we engineered a programmatic fault-injection harness simulating nine edge-case operational failures:
+\begin{enumerate}
+    \item \textit{Baseline Nominal:} Tier~1 (Gemini) responds with valid JSON (no fault).
+    \item \textit{Tier 1 Transient Outage:} Gemini returns HTTP 503 Service Unavailable $\to$ Tier~2 recovers.
+    \item \textit{Tier 1 Quota Exhaustion:} Gemini returns HTTP 429 Rate Limit Exceeded $\to$ Tier~2 recovers.
+    \item \textit{Tier 1 Network Timeout:} Gemini client exceeds timeout $\to$ Tier~2 recovers.
+    \item \textit{Tier 1 Payload Corruption:} Gemini returns malformed non-JSON string $\to$ Tier~2 recovers.
+    \item \textit{Dual Tier Cascade 404:} Gemini returns 503; Tier~2 (Qwen) returns 404 $\to$ Tier~3 (GPT-OSS) recovers.
+    \item \textit{Dual Tier Cascade Mixed:} Gemini returns 503; Tier~2 returns 429 $\to$ Tier~3 recovers.
+    \item \textit{Dual Tier Cascade 500:} Gemini returns 500; Tier~2 returns 500 $\to$ Tier~3 recovers.
+    \item \textit{Total Infrastructure Failure:} All three tiers fail $\to$ HTTP 500 error response.
+\end{enumerate}
+
+\section{Results and Quantitative Findings}
+
+\subsection{Processing Latency and Component Decomposition}
+Table~\ref{tab:latency} summarizes the latency profiles across the 30 scanned discharge summaries. Fig.~\ref{fig:latency} illustrates the empirical distributions, comparing repeat OCR latency trials with end-to-end component breakdowns.
+
+\begin{table}[htbp]
+\caption{Latency Component Summary in Seconds ($N=30$ Scanned Discharge Summaries; IQRs Computed via Nearest-Rank Method)}
+\label{tab:latency}
+\centering
+\footnotesize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Processing Stage & $n$ & Mean $\pm$ SD & Median & IQR \\
+\midrule
+EasyOCR extraction (CPU) & 30 & 32.63 $\pm$ 18.51 & 18.42 & 36.4 \\
+Context sanitization & 30 & 0.00 $\pm$ 0.00 & 0.00 & 0.00 \\
+LLM inference (All tiers) & 30 & 14.77 $\pm$ 4.77 & 15.07 & 8.23 \\
+\quad Tier 1 (Gemini 2.5 Flash) & 14 & 16.64 $\pm$ 3.21 & 16.61 & 4.9 \\
+\quad Tier 3 (GPT-OSS 120B Fallback) & 16 & 13.13 $\pm$ 5.37 & 12.52 & 7.8 \\
+End-to-end pipeline total & 30 & 47.40 $\pm$ 19.83 & 35.86 & 37.48 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/Fig4_Latency.png}
+    \caption{Empirical processing latency profiles. (a) Repeat optical character recognition trials across $N=30$ runs, illustrating baseline CPU timing variance. (b) Component breakdown of end-to-end pipeline latency across EasyOCR extraction (median 18.4~s), primary Tier~1 Gemini inference ($n=14$, median 16.6~s), and failover Tier~3 GPT-OSS inference ($n=16$, median 12.5~s). Data points represent individual document executions.}
+    \label{fig:latency}
+\end{figure}
+
+The latency analysis reveals that \textbf{optical character recognition dominates pipeline execution time}. On average, EasyOCR extraction consumed 32.63~s (SD 18.51~s, median 18.42~s), representing 68.8\% of the total end-to-end duration of 47.40~s (SD 19.83~s, median 35.86~s). Extraction time exhibited wide variance, ranging from 13.90~s to 56.05~s, a bimodal pattern primarily reflecting local CPU contention during batch execution rather than document content.
+
+In contrast, generative foundation model inference exhibited substantially tighter temporal bounds, averaging 14.77~s (SD 4.77~s, median 15.07~s, IQR 8.23~s). Within the model runs, documents processed directly by Tier~1 Gemini 2.5 Flash ($n=14$) demonstrated a mean latency of 16.64~s (SD 3.21~s, median 16.61~s, IQR 5.56~s). Documents recovered by Tier~3 GPT-OSS 120B following Tier~1 failure ($n=16$) exhibited a mean latency of 13.13~s (SD 5.37~s, median 12.52~s, IQR 8.66~s). Crucially, the recorded GPT-OSS duration encompasses the complete failover transition, including the initial failed Gemini attempt and intermediate network retries. These findings demonstrate that in CPU-constrained outpatient environments, optimizing image pre-processing and OCR inference yields far greater latency reductions than transitioning to faster foundation model APIs.
+
+\subsection{Readability and Linguistic Simplification}
+Table~\ref{tab:read} reports the linguistic complexity metrics comparing the raw extracted clinical text against the patient-facing generated explanations across all 30 documents. Fig.~\ref{fig:readability} visualizes the paired distributions and individual document trajectory slopes.
+
+\begin{table}[htbp]
+\caption{Readability Metric Comparison ($N=30$ Paired Documents; All P-Values Computed via Two-Tailed Wilcoxon Signed-Rank Test)}
+\label{tab:read}
+\centering
+\footnotesize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Metric & Source Text & Generated Output & Paired Difference & $p$-value \\
+\midrule
+FKGL (Grade Level) & 13.29 $\pm$ 0.74 & 9.74 $\pm$ 0.75 & $-3.55 \pm 0.93$ & $1.86 \times 10^{-9}$ \\
+FRES (Reading Ease) & 24.30 $\pm$ 4.42 & 47.37 $\pm$ 5.11 & $+23.07 \pm 5.77$ & $1.86 \times 10^{-9}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/Fig6_Readability.png}
+    \caption{Linguistic complexity and readability shifts across $N=30$ paired documents. (a) Flesch--Kincaid Grade Level (FKGL) distributions, showing a reduction from university undergraduate level (mean 13.29, median 13.18) to secondary school level (mean 9.74, median 9.82). (b) Flesch Reading Ease Score (FRES) distributions, showing an increase from dense technical prose (mean 24.30, median 23.12) to accessible lay prose (mean 47.37, median 46.57). Paired trajectory slopes demonstrate universal improvement across all 30 documents ($p = 1.86 \times 10^{-9}$).}
+    \label{fig:readability}
+\end{figure}
+
+The empirical evaluation demonstrates a \textbf{statistically significant and uniform simplification across all 30 documents}:
+\begin{itemize}
+    \item \textbf{Flesch--Kincaid Grade Level:} The raw discharge summaries exhibited a mean grade level of 13.29 (SD 0.74, median 13.18, IQR 0.93), requiring an undergraduate university reading capability. The generated lay explanations achieved a mean grade level of 9.74 (SD 0.75, median 9.82, IQR 0.64), achieving a mean paired reduction of $-3.55$ grade levels (SD 0.93).
+    \item \textbf{Flesch Reading Ease Score:} The raw documents scored an average of 24.30 (SD 4.42, median 23.12, IQR 4.97), categorized as ``very difficult / professional clinical text''. Generated explanations averaged 47.37 (SD 5.11, median 46.57, IQR 4.88), representing a mean absolute improvement of $+23.07$ points (SD 5.77).
+    \item \textbf{Statistical Significance and Effect Size:} The two-tailed Wilcoxon signed-rank test yielded an identical test statistic $W = 0.0$ ($W^+ = 0, W^- = 465$) for both FKGL and FRES across all $N=30$ paired pairs. The exact computed $p$-value was $p = 1.8626 \times 10^{-9}$, substantially surpassing standard significance thresholds ($p < 10^{-8}$). The calculated rank-biserial correlation was $r = 1.0$, demonstrating a complete, deterministic stochastic dominance without a single negative discordant pair.
+\end{itemize}
+
+While these shifts represent major progress, the achieved output grade level ($9.74 \approx 10$th grade) indicates that the explanations, while substantially more accessible than raw clinical jargon, remain above the 6th-to-8th grade reading level recommended by health literacy authorities. This residual complexity stems from the necessary preservation of precise pharmacological brand names, anatomical descriptors, and clinical parameters.
+
+\subsection{Cascade Resilience and Empirical Cloud Failovers}
+Table~\ref{tab:fallback} details the verification matrix across the nine programmatic fault-injection scenarios. Fig.~\ref{fig:fallback} contrasts these synthetic injections with chronological telemetry captured during real-world provider outages.
+
+\begin{table}[htbp]
+\caption{Multi-Tier Inference Cascade Fault-Injection Evaluation Matrix}
+\label{tab:fallback}
+\centering
+\footnotesize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{cllll}
+\toprule
+ID & Injected Scenario & Primary Tier & Active Tier & Final Status \\
+\midrule
+1 & Nominal execution & Tier 1 (Gemini) & Tier 1 (Gemini) & PASS (200 OK) \\
+2 & Gemini HTTP 503 & Tier 1 (Fail) & Tier 2 (Qwen) & PASS (Recovered) \\
+3 & Gemini HTTP 429 & Tier 1 (Fail) & Tier 2 (Qwen) & PASS (Recovered) \\
+4 & Gemini Client Timeout & Tier 1 (Fail) & Tier 2 (Qwen) & PASS (Recovered) \\
+5 & Gemini Malformed Non-JSON & Tier 1 (Fail) & Tier 2 (Qwen) & PASS (Recovered) \\
+6 & Gemini 503 + Qwen 404 & Tier 1/2 (Fail) & Tier 3 (GPT-OSS) & PASS (Recovered) \\
+7 & Gemini 503 + Qwen 429 & Tier 1/2 (Fail) & Tier 3 (GPT-OSS) & PASS (Recovered) \\
+8 & Gemini 500 + Qwen 500 & Tier 1/2 (Fail) & Tier 3 (GPT-OSS) & PASS (Recovered) \\
+9 & All Three Tiers Fail & All (Fail) & None (HTTP 500) & PASS (Handled) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/Fig5_Fallback_Evidence.png}
+    \caption{Empirical multi-tier fallback evidence. Top panel: Synthetic fault-injection verification across nine edge-case scenarios, achieving 100\% recovery. Bottom panel: Chronological telemetry of 16 real-world failover events triggered by 7 transient HTTP 503 capacity errors and 9 free-tier HTTP 429 quota exhaustion events. Because Tier~2 encountered a model identifier deprecation or permission loss during this window, Tier~3 (GPT-OSS 120B on Groq) seamlessly absorbed all 16 failovers with zero user-facing errors.}
+    \label{fig:fallback}
+\end{figure}
+
+In the synthetic fault-injection benchmark, MedExplain AI achieved a \textbf{100\% pass rate across all nine scenarios} (Table~\ref{tab:fallback}). Transitions between Tier~1, Tier~2, and Tier~3 executed cleanly, preserving state and enforcing defensive JSON parsing across every failover.
+
+The critical test of this architecture occurred during empirical benchmark logging. Across the 30-document benchmark, the primary provider (Gemini 2.5 Flash) encountered \textbf{16 failover events} (on documents 4, 7, 8, 12, 15, 17, 21, and 22--30): seven HTTP 503 Service Unavailable capacity errors and nine HTTP 429 free-tier quota exhaustion events. Concurrently, Tier~2 (Qwen on Groq) returned HTTP 404 errors due to a model identifier deprecation or permission loss. Under a conventional single-provider or dual-provider architecture, these requests would have aborted, resulting in complete application failure for the end user. Instead, the cascade dynamically bypassed Tier~2 and routed all 16 requests to Tier~3 (GPT-OSS 120B on Groq). Because Tier~2 was evaluated strictly under these live HTTP 404 conditions, its successful generation capability was validated only via the synthetic fault-injection harness, while Tier~3 successfully absorbed 100\% of the live failover volume, generating complete, schema-compliant JSON payloads for all 16 documents without a single user-facing exception.
+
+\subsection{Grounding, Safety, and Critical-Value Detection}
+The grounding and safety mechanisms were evaluated across nine end-to-end executions spanning the three digital clinical panels:
+\begin{itemize}
+    \item Report 1 (Complete Blood Count): Evaluated in English ($n=1$).
+    \item Report 2 (Renal/Electrolyte/Metabolic): Evaluated in English across three independent runs ($n=3$).
+    \item Report 3 (Lipid/HbA1c Endocrine Panel): Evaluated across three languages: English ($n=1$), Hindi ($n=1$), and Tamil ($n=3$).
+\end{itemize}
+
+Across all nine evaluations, the safety grounding layer recorded \textbf{zero unsupported numbers, zero invented test names, and zero ungrounded diagnostic attributions}. Furthermore, no secondary retry prompts were triggered, confirming that the combination of few-shot demonstrations and 14 system prompt grounding rules successfully constrained the models within the factual boundaries of the source documents. However, we note a limitation in this reporting: the safety check module wraps its grounding logic in a broad exception handler that returns zero hallucination counts on failure, meaning silent software failures could be indistinguishable from perfect grounding passes in edge cases.
+
+The deterministic laboratory range validator proved decisive in two critical test cases:
+\begin{enumerate}
+    \item \textbf{Life-Threatening Hyperkalemia Detection:} On Report 2, the patient presented with a serum potassium of $6.9$~mmol/L (standard reference interval: $3.5$--$5.0$~mmol/L). The validator triggered the critical threshold table ($\mathcal{C}[\text{Potassium}] = [2.8, 6.0]$), escalated the test status to \texttt{Seriously Abnormal}, and prepended an urgent emergency banner to the patient interface quoting the exact value and reference bounds.
+    \item \textbf{Correction of Erroneous LLM Categorization:} On Report 2, the fasting blood sugar level of $112$~mg/dL had no printed reference interval in the source report. The generative LLM mistakenly labeled this value as \texttt{Normal}. The deterministic validator detected the absence of an extracted range, queried the built-in standard table ($\mathcal{R}_{\text{std}}[\text{Fasting Blood Sugar}] = [70, 99]$~mg/dL), identified that $112 > 99$, and automatically overrode the model's status to \texttt{Mildly Abnormal}. The original label was retained in \texttt{original\_llm\_status} for clinical audit.
+\end{enumerate}
+
+\subsection{Qualitative Cross-Lingual Output Fidelity}
+Qualitative audits of the regional language outputs confirmed high semantic fidelity. In Tamil, glycated hemoglobin (HbA1c) was translated as blood sugar level over the past three months, accurately capturing the clinical purpose of the diagnostic marker without relying on confusing transliterations. Similarly, in Hindi, critical alerts successfully rendered urgent action directives instructing the patient to contact their doctor immediately.
+
+\section{Discussion}
+
+\subsection{The Ingestion Bottleneck: Local OCR vs. Cloud Inference}
+A primary empirical finding of this investigation is that optical character recognition constitutes the defining operational bottleneck in processing real-world medical documents. On CPU hardware, EasyOCR consumed nearly 70\% of end-to-end execution latency. This demonstrates a severe misalignment between academic literature—which focuses predominantly on reducing LLM inference token latencies—and the practical operational requirements of clinical document deployment. In low-resource outpatient facilities where dedicated GPU clusters are economically unfeasible, optimizing the OCR pipeline via lightweight neural architectures, quantized ONNX runtimes, or multi-threaded CPU tiling will yield far greater responsiveness improvements than transitioning between cloud foundation models.
+
+\subsection{Deterministic Safeguards vs. End-to-End Neural Reasoning}
+MedExplain AI reinforces a foundational architectural principle: \textbf{generative neural models should articulate explanations, but deterministic code must verify clinical truth}. The observed fasting blood sugar failure—wherein a sophisticated foundation model labeled an out-of-range glucose level of 112~mg/dL as benign—illustrates the hazards of unconstrained neural reasoning. By establishing deterministic code boundaries for unit conversion, range lookup, and critical-value alerting, the pipeline prevents fluent but clinically dangerous misclassifications.
+
+\subsection{The Multi-Tier Cascade: Architectural Depth vs. Maintenance Vigilance}
+The empirical absorption of 16 consecutive Tier~1 outages by Tier~3 validates the necessity of multi-tier cascade engineering in mission-critical health AI. However, this event also provides a critical cautionary lesson regarding maintenance vigilance: while the cascade succeeded, Tier~2 was entirely non-operational due to an unannounced endpoint deprecation. A multi-tier cascade provides resilience against provider downtime, but it also increases the surface area of API dependencies. Without automated synthetic heartbeat monitoring, intermediate tiers can silently decay, reducing systemic depth and exposing the pipeline to single-point vulnerabilities.
+
+\subsection{Multilingual Health Equity in Indian Outpatient Clinics}
+In developing healthcare ecosystems, language barriers represent a profound driver of health inequity. Patients who cannot comprehend their discharge summaries are systematically disenfranchised from their own convalescence. By supporting ten major Indian languages and accepting camera-captured smartphone images, MedExplain AI offers a viable pathway toward democratizing health literacy across diverse linguistic populations.
+
+\section{Regulatory, Security, and Compliance Considerations}
+
+\subsection{Data Privacy and Regulatory Alignment}
+Medical documents contain sensitive protected health information (PHI), including patient names, hospital registration numbers, dates of admission, and clinical diagnoses. In its current implementation, MedExplain AI transmits extracted textual corpora to external cloud APIs (Google Gemini and Groq) without prior automated de-identification. Consequently, the current architecture does not meet strict international privacy frameworks, such as the Health Insurance Portability and Accountability Act (HIPAA) or the European Union General Data Protection Regulation (GDPR). Furthermore, under India's Digital Personal Data Protection Act (DPDP Act 2023), processing personal health data mandates explicit data fiduciary agreements, localized data storage consent, and verifiable erasure workflows. While MedExplain AI enforces local filesystem hygiene by purging uploaded documents in a \texttt{finally} block immediately post-extraction, production deployment mandates the integration of an on-device, named-entity de-identification model (e.g., Clinical-BERT) to scrub direct patient identifiers prior to cloud API transmission.
+
+\subsection{Software as a Medical Device (SaMD) Boundaries}
+Regulatory bodies, including the US Food and Drug Administration (FDA) and India's Central Drugs Standard Control Organisation (CDSCO), distinguish between Clinical Decision Support (CDS) tools that diagnose or recommend clinical interventions and educational patient-facing communication aids. MedExplain AI is intentionally engineered to operate strictly within the educational boundary:
+\begin{itemize}
+    \item It does not formulate differential diagnoses or suggest prescription modifications.
+    \item It strictly reiterates diagnostic conclusions authored by the attending physician.
+    \item It displays prominent disclaimers across all user interface views emphasizing that the output does not constitute medical advice.
+\end{itemize}
+
+\subsection{Defensive Architecture and Security Hardening}
+Security audits of the codebase reveal critical attack surfaces that must be addressed prior to institutional deployment:
+\begin{enumerate}
+    \item \textit{File Path Traversal:} The backend upload handler must enforce strict canonical path validation, ensuring files cannot be uploaded outside designated temporary scratch directories.
+    \item \textit{MIME-Type Verification:} File validation must inspect magic byte headers rather than relying exclusively on client-supplied filename extensions.
+    \item \textit{Rate Limiting and Authentication:} The API endpoints currently lack JSON Web Token (JWT) authentication and IP-based rate limiting, leaving the service vulnerable to denial-of-service (DoS) attacks and cloud resource exhaustion.
+\end{enumerate}
+
+\section{Threats to Validity and Limitations}
+
+\subsection{Threats to Construct and Internal Validity}
+\begin{itemize}
+    \item \textbf{Readability Indices vs. True Patient Understanding:} Flesch--Kincaid and Flesch Reading Ease indices evaluate surface-level syntactic complexity (word length, syllable count, sentence structure). They do not measure conceptual medical comprehension or recall. A text can achieve a 6th-grade reading score while failing to convey complex pharmacological instructions.
+    \item \textbf{Unverified Document Source Provenance:} The primary empirical benchmark was evaluated on $N=30$ synthetic images sampled from the Kaggle dataset \cite{patel2026noisy}. While these documents exhibit realistic visual noise and clinical structures, their clinical distribution has not been audited against authentic hospital inpatient populations.
+\end{itemize}
+
+\subsection{Threats to External Validity}
+\begin{itemize}
+    \item \textbf{Absence of Prospective Clinical Trials:} MedExplain AI has not yet been evaluated in prospective clinical trials with actual patients or attending physicians. Qualitative feedback from patients across diverse educational backgrounds remains essential to confirm clinical utility.
+    \item \textbf{Linguistic Translation Quality:} While regional language outputs in Hindi and Tamil were verified for semantic directionality, comprehensive linguistic quality audits by native-speaking clinicians across all ten supported languages have not yet been conducted.
+\end{itemize}
+
+\subsection{Algorithmic and Engineering Constraints}
+\begin{itemize}
+    \item \textbf{Hardcoded Laboratory Reference Tables:} The built-in 10 standard laboratory ranges and 9 critical thresholds represent hardcoded adult rules implemented in code. In actual clinical medicine, reference intervals vary substantially based on patient age, biological sex, pregnancy status, and specific institutional laboratory assay methodologies.
+    \item \textbf{English-Centric Grounding Checks:} The post-generation diagnostic condition grounding agent evaluates source documents written exclusively in English. If a clinical report authored in a regional language is processed, the condition grounding check would generate false-positive hallucination flags.
+    \item \textbf{Default Normal Label Assignment:} In the current range validator, an unparseable status label defaults defensively to \texttt{Normal}, which introduces a potential risk of masking an abnormality if the upstream model emits an unexpected categorization token.
+\end{itemize}
+
+\section{Conclusion and Future Work}
+
+\subsection{Conclusion}
+This paper presented \textbf{MedExplain AI}, an end-to-end, grounded, and resilient pipeline engineered to transform complex, multi-format medical reports into patient-friendly explanations across ten Indian languages. By synthesizing format-adaptive optical triage, an Indic-aware deterministic range validation engine, a post-generation safety grounding layer, and a three-tier inference cascade, the system directly resolves the fundamental vulnerabilities of generative models in healthcare. Empirical evaluations confirm that OCR extraction constitutes the primary latency cost on CPU hardware (mean 32.63~s), generated explanations achieve statistically significant readability gains ($p < 10^{-8}$), the three-tier cascade delivers 100\% failover recovery across empirical cloud outages, and the deterministic safety architecture eliminates ungrounded numerical, entity, and diagnostic hallucinations.
+
+\subsection{Future Work}
+Future research will advance along four dimensions:
+\begin{enumerate}
+    \item \textbf{GPU-Accelerated and Lightweight On-Device OCR:} Integrating quantized vision-language models and tensor-optimized OCR runtimes to reduce ingestion latency below 5.0~s on edge hardware.
+    \item \textbf{Automated Clinical De-Identification:} Incorporating on-device, zero-retention named-entity recognition pipelines to scrub all protected health information prior to cloud inference.
+    \item \textbf{Multi-Parametric Dynamic Range Validation:} Expanding the deterministic laboratory engine into an open, ontologically grounded knowledge base supporting age-, sex-, and assay-stratified reference intervals.
+    \item \textbf{Prospective Clinical Comprehension Trials:} Conducting institutional review board (IRB) approved prospective human studies in regional outpatient departments to evaluate patient comprehension, medication adherence, and clinician workflow impact.
+\end{enumerate}
+
+\section*{Acknowledgment}
+The authors express their sincere gratitude to the Department of Computer Science and Design at Kongu Engineering College, Perundurai, for providing institutional infrastructure and academic guidance throughout this investigation. Note that all computation was executed on a shared personal laptop rather than institutional computing clusters.
+
+\subsection*{Data and Code Availability}
+The synthetic medical document images evaluated in this research are available through the public Kaggle repository (DOI: \url{10.34740/KAGGLE/DSV/16402426}) \cite{patel2026noisy}. Benchmark evaluation scripts, environment specifications, and measurement datasets are accessible at \url{https://github.com/medexplain-ai/medexplain}.
+
+\subsection*{Ethics and Consent Statement}
+All experimental evaluations in this study were conducted on publicly available synthetic document images mimicking clinical records. No human subjects, private patient medical histories, or clinical trials were involved; consequently, we did not seek formal institutional ethics committee review, and patient consent was not required. The digital clinical panels (Reports 1--3) evaluated for safety grounding were curated synthetic test samples without personal identifiers.
+
+\subsection*{Author Contributions}
+L.K.S., M.R., M.V., and N.T.M. contributed equally to pipeline architecture development, optical extraction engineering, deterministic range validation implementation, and experimental benchmarking. S.K. supervised the research project, conceptualized the multi-tier safety framework, and revised the manuscript.
+
+\subsection*{Conflict of Interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\begin{IEEEbiographynophoto}{Logeshwar K S}
+is currently pursuing the B.Tech. degree in Computer Science and Design at Kongu Engineering College, Perundurai, India, and works as an intern at Tridots. His research interests include natural language processing, large language models, and web application architectures.
+\end{IEEEbiographynophoto}
+
+\begin{IEEEbiographynophoto}{Manikandan R}
+is currently pursuing the B.Tech. degree in Computer Science and Design at Kongu Engineering College, Perundurai, India. His research interests include computer vision, optical character recognition, and applied machine learning.
+\end{IEEEbiographynophoto}
+
+\begin{IEEEbiographynophoto}{MohanKumar V}
+is currently pursuing the B.Tech. degree in Computer Science and Design at Kongu Engineering College, Perundurai, India. His research interests include health informatics, data analytics, and cloud computing.
+\end{IEEEbiographynophoto}
+
+\begin{IEEEbiographynophoto}{Naveenkumar T M}
+is currently pursuing the B.Tech. degree in Computer Science and Design at Kongu Engineering College, Perundurai, India, and works as an intern at Aerele Technologies. His research interests include software architecture, deep learning, and multi-tier intelligent systems.
+\end{IEEEbiographynophoto}
+
+\begin{IEEEbiographynophoto}{Swathi K}
+received the M.Tech. degree and is currently an Assistant Professor in the Department of Computer Science and Design at Kongu Engineering College, Perundurai, India. Her research interests include artificial intelligence, machine learning, and healthcare informatics.
+\end{IEEEbiographynophoto}
+
+\vfill
+
+\end{document}

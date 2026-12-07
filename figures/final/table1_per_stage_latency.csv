@@ -1,0 +1,5 @@
+stage,unit,median,iqr,min,max
+EasyOCR Text Extraction,seconds,18.42,36.37,13.9,56.05
+Text Cleaning & Normalization,seconds,0.0,0.0,0.0,0.0
+AI Inference (LLM),seconds,15.07,7.63,5.63,23.71
+Total End-to-End Pipeline,seconds,35.86,37.01,19.54,76.0

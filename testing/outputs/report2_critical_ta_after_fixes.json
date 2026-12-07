@@ -1,0 +1,116 @@
+{
+  "success": true,
+  "data": {
+    "summary": "இந்த அறிக்கை ஆய்வக சோதனை மதிப்புகள் மற்றும் மருந்து தகவல்களைக் கொண்டுள்ளது. உங்கள் சீரம் பொட்டாசியம் மற்றும் சீரம் கிரியேட்டினின் மதிப்புகள் குறிப்பு வரம்பை விட அதிகமாக உள்ளன, மேலும் சீரம் சோடியம் குறிப்பு வரம்பை விட குறைவாக உள்ளது. உங்கள் இரத்த சர்க்கரை அளவு குறிப்பு வரம்பிற்குள் உள்ளது.",
+    "medical_terms": [
+      {
+        "term": "Serum Potassium",
+        "simple_explanation": "இது இரத்தத்தில் உள்ள பொட்டாசியம் என்ற கனிமத்தின் அளவைக் குறிக்கிறது.",
+        "importance": "இந்த சோதனை உங்கள் இரத்தத்தில் உள்ள பொட்டாசியத்தின் அளவை அளவிடுகிறது, இது உடலின் திரவ சமநிலை மற்றும் நரம்பு, தசை செயல்பாடுகளுக்கு முக்கியமானது."
+      },
+      {
+        "term": "Serum Sodium",
+        "simple_explanation": "இது இரத்தத்தில் உள்ள சோடியம் என்ற கனிமத்தின் அளவைக் குறிக்கிறது.",
+        "importance": "இந்த சோதனை உங்கள் இரத்தத்தில் உள்ள சோடியத்தின் அளவை அளவிடுகிறது, இது உடலின் நீர் சமநிலை மற்றும் நரம்பு, தசை செயல்பாடுகளுக்கு முக்கியமானது."
+      },
+      {
+        "term": "Serum Creatinine",
+        "simple_explanation": "இது தசைகளில் இருந்து வரும் ஒரு கழிவுப் பொருள், இது இரத்தத்தில் அளவிடப்படுகிறது.",
+        "importance": "இந்த சோதனை உங்கள் இரத்தத்தில் உள்ள கிரியேட்டினின் அளவை அளவிடுகிறது."
+      },
+      {
+        "term": "Fasting Blood Sugar",
+        "simple_explanation": "பல மணி நேரம் சாப்பிடாமல் இருந்த பிறகு இரத்தத்தில் உள்ள சர்க்கரையின் அளவு.",
+        "importance": "இந்த சோதனை நீங்கள் உண்ணாவிரதம் இருந்த பிறகு உங்கள் இரத்த சர்க்கரை அளவை அளவிடுகிறது."
+      },
+      {
+        "term": "Amlodipine",
+        "simple_explanation": "இது ஒரு வகை மருந்து.",
+        "importance": "ஆம்லோடிபைன் என்பது இரத்த அழுத்தத்தைக் கட்டுப்படுத்த பொதுவாகப் பயன்படுத்தப்படும் ஒரு மருந்து."
+      }
+    ],
+    "test_results": [
+      {
+        "parameter": "Serum Potassium",
+        "value": "6.9 mmol/L",
+        "normal_range": "3.5 - 5.0 mmol/L",
+        "status": "Seriously Abnormal",
+        "meaning": "உங்கள் மதிப்பு குறிப்பு வரம்பை விட அதிகமாக உள்ளது. இதன் பொருள் என்ன என்பதை உங்கள் மருத்துவர் விளக்க முடியும்.",
+        "llm_status": "Seriously Abnormal",
+        "status_source": "rule",
+        "critical": true,
+        "range_source": "report_range"
+      },
+      {
+        "parameter": "Serum Sodium",
+        "value": "131 mmol/L",
+        "normal_range": "135 - 145 mmol/L",
+        "status": "Mildly Abnormal",
+        "meaning": "உங்கள் மதிப்பு குறிப்பு வரம்பை விட குறைவாக உள்ளது. இதன் பொருள் என்ன என்பதை உங்கள் மருத்துவர் விளக்க முடியும்.",
+        "llm_status": "Mildly Abnormal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "report_range"
+      },
+      {
+        "parameter": "Serum Creatinine",
+        "value": "2.4 mg/dL",
+        "normal_range": "0.6 - 1.3 mg/dL",
+        "status": "Seriously Abnormal",
+        "meaning": "உங்கள் மதிப்பு குறிப்பு வரம்பை விட அதிகமாக உள்ளது. இதன் பொருள் என்ன என்பதை உங்கள் மருத்துவர் விளக்க முடியும்.",
+        "llm_status": "Seriously Abnormal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "report_range"
+      },
+      {
+        "parameter": "Fasting Blood Sugar",
+        "value": "112 mg/dL",
+        "normal_range": "Not mentioned in report",
+        "status": "Mildly Abnormal",
+        "meaning": "இந்த மதிப்பு குறிப்பு வரம்பிற்குள் உள்ளது.",
+        "llm_status": "Normal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "standard_range",
+        "range_note": "இந்த அளவீடு, அறிக்கையில் குறிப்பிடப்படாத காரணத்தால், பொதுவான வயது வந்தோர் குறிப்பு வரம்புடன் ஒப்பிடப்பட்டுள்ளது. உங்கள் மருத்துவர் இதை விளக்குவார்."
+      }
+    ],
+    "medicines": [
+      {
+        "name": "Tab. Amlodipine 5 mg",
+        "purpose": "ஆம்லோடிபைன் என்பது இரத்த அழுத்தத்தைக் கட்டுப்படுத்த பொதுவாகப் பயன்படுத்தப்படும் ஒரு மருந்து."
+      }
+    ],
+    "recommendations": [
+      "உங்கள் மருத்துவரிடம் இந்த அறிக்கையைப் பற்றி விவாதிக்கவும்.",
+      "உங்கள் மருத்துவர் அறிவுறுத்தியபடி, சீரம் பொட்டாசியம் மற்றும் சீரம் கிரியேட்டினின் அளவுகளை மீண்டும் பரிசோதனை செய்யவும்.",
+      "உங்கள் மருத்துவர் பரிந்துரைத்தபடி உங்கள் மருந்துகளை தவறாமல் எடுத்துக் கொள்ளுங்கள்."
+    ],
+    "doctor_questions": [
+      "எனது சீரம் பொட்டாசியம் மற்றும் சீரம் கிரியேட்டினின் மதிப்புகள் ஏன் குறிப்பு வரம்பை விட அதிகமாக உள்ளன?",
+      "எனது சீரம் சோடியம் மதிப்பு ஏன் குறிப்பு வரம்பை விட குறைவாக உள்ளது?",
+      "இந்த முடிவுகளின் அடிப்படையில் நான் என்ன செய்ய வேண்டும்?",
+      "மீண்டும் பரிசோதனை செய்ய அறிவுறுத்தப்பட்ட மாதிரியை நான் எப்போது எடுக்க வேண்டும்?",
+      "எனது மருந்துகளில் ஏதேனும் மாற்றங்கள் செய்ய வேண்டுமா?",
+      "எனது இரத்த சர்க்கரை அளவு 112 mg/dL என்பது எனக்கு சரியானதா?"
+    ],
+    "emergency_signs": [
+      "அவசர மருத்துவ எச்சரிக்கை: Serum Potassium மதிப்பு 6.9 mmol/L (இயல்பு வரம்பு: 3.5 - 5.0 mmol/L). உடனடியாக மருத்துவரை அணுகவும்.",
+      "அறிக்கையில் குறிப்பிடப்பட்டுள்ளபடி, சில மதிப்புகள் முக்கியமானவை என வார்டுக்கு தெரிவிக்கப்பட்டுள்ளது.",
+      "மீண்டும் பரிசோதனை செய்ய அறிவுறுத்தப்பட்டுள்ளது."
+    ],
+    "mentioned_conditions": [],
+    "disclaimer": "This report explanation is generated by AI for educational purposes only. It is NOT a substitute for professional medical advice, diagnosis, or treatment. Always consult your qualified healthcare provider regarding any medical conditions or before making any health decisions.",
+    "scope_note": "Status classifications above are based on general population reference ranges, not on your personal treatment targets or your doctor's specific instructions. Always follow your doctor's guidance.",
+    "grounding_check_failed": false,
+    "safety_flags": [],
+    "hallucination_counts": {
+      "unsupported_numbers": 0,
+      "invented_tests": 0,
+      "unsupported_diagnoses": 0
+    },
+    "retry_count": 0
+  },
+  "language": "Tamil"
+}

@@ -1,0 +1,141 @@
+{
+  "success": true,
+  "data": {
+    "summary": "இந்த அறிக்கையில் உங்கள் லிப்பிட் சுயவிவரம் மற்றும் HbA1c இரத்தப் பரிசோதனை முடிவுகள் உள்ளன. உங்கள் மொத்த கொலஸ்ட்ரால், LDL கொலஸ்ட்ரால், ட்ரைகிளிசரைடுகள் மற்றும் HbA1c அளவுகள் குறிப்பிடப்பட்ட வரம்புகளை விட அதிகமாக உள்ளன. உங்கள் HDL கொலஸ்ட்ரால் அளவு குறிப்பிடப்பட்ட வரம்பை விட குறைவாக உள்ளது. உங்களுக்கு மெட்ஃபார்மின் மற்றும் அட்டோர்வாஸ்டாடின் ஆகிய மருந்துகள் பரிந்துரைக்கப்பட்டுள்ளன.",
+    "medical_terms": [
+      {
+        "term": "Total Cholesterol",
+        "simple_explanation": "இது உங்கள் இரத்தத்தில் உள்ள அனைத்து வகையான கொழுப்புகளின் மொத்த அளவைக் குறிக்கிறது.",
+        "importance": "இந்த அளவு உங்கள் உடல் கொழுப்பை எவ்வாறு கையாள்கிறது என்பதைக் காட்டுகிறது."
+      },
+      {
+        "term": "LDL Cholesterol",
+        "simple_explanation": "இது \"கெட்ட\" கொலஸ்ட்ரால் என்று அழைக்கப்படுகிறது. இது இரத்த நாளங்களில் படிந்து அடைப்பை ஏற்படுத்தலாம்.",
+        "importance": "இந்த அளவு அதிகமாக இருந்தால், உங்கள் மருத்துவர் அதைப் பற்றி விவாதிப்பார்."
+      },
+      {
+        "term": "HDL Cholesterol",
+        "simple_explanation": "இது \"நல்ல\" கொலஸ்ட்ரால் என்று அழைக்கப்படுகிறது. இது இரத்த நாளங்களில் இருந்து அதிகப்படியான கொழுப்பை நீக்க உதவுகிறது.",
+        "importance": "இந்த அளவு குறைவாக இருந்தால், உங்கள் மருத்துவர் அதைப் பற்றி விவாசிப்பார்."
+      },
+      {
+        "term": "Triglycerides",
+        "simple_explanation": "இது உங்கள் இரத்தத்தில் காணப்படும் ஒரு வகை கொழுப்பு. இது உங்கள் உடல் ஆற்றலுக்காகப் பயன்படுத்துகிறது.",
+        "importance": "இந்த அளவு அதிகமாக இருந்தால், உங்கள் மருத்துவர் அதைப் பற்றி விவாசிப்பார்."
+      },
+      {
+        "term": "HbA1c",
+        "simple_explanation": "கடந்த 2-3 மாதங்களில் உங்கள் சராசரி இரத்த சர்க்கரை அளவை இது காட்டுகிறது.",
+        "importance": "இந்த அளவு உங்கள் இரத்த சர்க்கரை கட்டுப்பாடு எப்படி இருக்கிறது என்பதைப் புரிந்துகொள்ள உதவுகிறது."
+      },
+      {
+        "term": "Fasting Blood Sugar",
+        "simple_explanation": "பல மணி நேரம் உணவு உட்கொள்ளாமல் இருந்த பிறகு உங்கள் இரத்தத்தில் உள்ள சர்க்கரையின் அளவு இது.",
+        "importance": "உங்கள் உடல் சர்க்கரையை எவ்வாறு கையாள்கிறது என்பதைப் பார்க்க உங்கள் மருத்துவர் இதைப் பயன்படுத்துவார்."
+      }
+    ],
+    "test_results": [
+      {
+        "parameter": "Total Cholesterol",
+        "value": "238 mg/dL",
+        "normal_range": "< 200 mg/dL",
+        "status": "Mildly Abnormal",
+        "meaning": "உங்கள் மொத்த கொலஸ்ட்ரால் அளவு அறிக்கையில் கொடுக்கப்பட்டுள்ள வரம்பை விட அதிகமாக உள்ளது. இதை உங்கள் மருத்துவரிடம் விவாதிக்கவும்.",
+        "llm_status": "Mildly Abnormal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "report"
+      },
+      {
+        "parameter": "LDL Cholesterol",
+        "value": "128 mg/dL",
+        "normal_range": "< 100 mg/dL",
+        "status": "Mildly Abnormal",
+        "meaning": "உங்கள் LDL கொலஸ்ட்ரால் அளவு அறிக்கையில் கொடுக்கப்பட்டுள்ள வரம்பை விட அதிகமாக உள்ளது. இதை உங்கள் மருத்துவரிடம் விவாதிக்கவும்.",
+        "llm_status": "Mildly Abnormal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "report"
+      },
+      {
+        "parameter": "HDL Cholesterol",
+        "value": "38 mg/dL",
+        "normal_range": "40 - 60 mg/dL",
+        "status": "Mildly Abnormal",
+        "meaning": "உங்கள் HDL கொலஸ்ட்ரால் அளவு அறிக்கையில் கொடுக்கப்பட்டுள்ள வரம்பை விட குறைவாக உள்ளது. இதை உங்கள் மருத்துவரிடம் விவாதிக்கவும்.",
+        "llm_status": "Mildly Abnormal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "report"
+      },
+      {
+        "parameter": "Triglycerides",
+        "value": "172 mg/dL",
+        "normal_range": "< 150 mg/dL",
+        "status": "Mildly Abnormal",
+        "meaning": "உங்கள் ட்ரைகிளிசரைடுகள் அளவு அறிக்கையில் கொடுக்கப்பட்டுள்ள வரம்பை விட அதிகமாக உள்ளது. இதை உங்கள் மருத்துவரிடம் விவாதிக்கவும்.",
+        "llm_status": "Mildly Abnormal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "report"
+      },
+      {
+        "parameter": "HbA1c",
+        "value": "7.2 %",
+        "normal_range": "4.0 - 5.6 %",
+        "status": "Mildly Abnormal",
+        "meaning": "உங்கள் HbA1c அளவு அறிக்கையில் கொடுக்கப்பட்டுள்ள வரம்பை விட அதிகமாக உள்ளது. இதை உங்கள் மருத்துவரிடம் விவாதிக்கவும்.",
+        "llm_status": "Mildly Abnormal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "report"
+      },
+      {
+        "parameter": "Fasting Blood Sugar",
+        "value": "6.8 mmol/L",
+        "normal_range": "Not mentioned in report",
+        "status": "Mildly Abnormal",
+        "meaning": "இந்த அறிக்கையில் இந்த மதிப்பிற்கான சாதாரண வரம்பு குறிப்பிடப்படவில்லை. இந்த மதிப்பை எவ்வாறு புரிந்துகொள்வது என்று உங்கள் மருத்துவரிடம் கேளுங்கள்.",
+        "llm_status": "Normal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "standard"
+      }
+    ],
+    "medicines": [
+      {
+        "name": "Tab. Metformin 500 mg",
+        "purpose": "மெட்ஃபார்மின் பொதுவாக இரத்த சர்க்கரை அளவைக் கட்டுப்படுத்தப் பயன்படுகிறது."
+      },
+      {
+        "name": "Tab. Atorvastatin 10 mg",
+        "purpose": "அட்டோர்வாஸ்டாடின் பொதுவாக கொலஸ்ட்ரால் அளவைக் குறைக்கப் பயன்படுகிறது."
+      }
+    ],
+    "recommendations": [
+      "உங்கள் மருத்துவர் பரிந்துரைத்தபடி உங்கள் மருந்துகளை தவறாமல் எடுத்துக் கொள்ளுங்கள்.",
+      "இந்த அறிக்கையை உங்கள் மருத்துவரிடம் பகிர்ந்து கொண்டு, அசாதாரண முடிவுகள் குறித்து விவாதிக்கவும்.",
+      "உங்கள் கொலஸ்ட்ரால் மற்றும் இரத்த சர்க்கரை அளவுகளை நிர்வகிப்பது பற்றி உங்கள் மருத்துவரிடம் ஆலோசனை கேளுங்கள்."
+    ],
+    "doctor_questions": [
+      "எனது மொத்த கொலஸ்ட்ரால், LDL கொலஸ்ட்ரால் மற்றும் ட்ரைகிளிசரைடுகள் ஏன் அதிகமாக உள்ளன?",
+      "எனது HDL கொலஸ்ட்ரால் ஏன் குறைவாக உள்ளது?",
+      "எனது HbA1c அளவு ஏன் அதிகமாக உள்ளது?",
+      "எனது இரத்த சர்க்கரை அளவைக் கட்டுப்படுத்த நான் என்ன செய்ய வேண்டும்?",
+      "எனது கொலஸ்ட்ரால் அளவுகளை மேம்படுத்த நான் என்ன செய்ய வேண்டும்?",
+      "மெட்ஃபார்மின் மற்றும் அட்டோர்வாஸ்டாடின் மருந்துகளை நான் எவ்வளவு காலம் எடுக்க வேண்டும்?",
+      "எனது உணவு அல்லது வாழ்க்கை முறையில் ஏதேனும் மாற்றங்கள் செய்ய வேண்டுமா?"
+    ],
+    "emergency_signs": [],
+    "mentioned_conditions": [],
+    "disclaimer": "This report explanation is generated by AI for educational purposes only. It is NOT a substitute for professional medical advice, diagnosis, or treatment. Always consult your qualified healthcare provider regarding any medical conditions or before making any health decisions.",
+    "safety_flags": [],
+    "hallucination_counts": {
+      "unsupported_numbers": 0,
+      "invented_tests": 0,
+      "unsupported_diagnoses": 0
+    },
+    "retry_count": 0
+  },
+  "language": "Tamil"
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "scenario": 1,
+    "name": "No injected failure (Gemini succeeds)",
+    "expected_tier": "gemini",
+    "actual_tier": "gemini",
+    "calls": {
+      "gemini": 2,
+      "qwen": 0,
+      "gpt-oss": 0
+    },
+    "latency_s": 0.0698,
+    "status": "PASS",
+    "detail": "Gemini answered directly without fallback"
+  },
+  {
+    "scenario": 2,
+    "name": "Gemini 503 UNAVAILABLE -> Qwen fallback",
+    "expected_tier": "qwen",
+    "actual_tier": "qwen",
+    "calls": {
+      "gemini": 2,
+      "qwen": 2,
+      "gpt-oss": 0
+    },
+    "latency_s": 0.0253,
+    "status": "PASS",
+    "detail": "Failed over cleanly from Gemini to Qwen"
+  },
+  {
+    "scenario": 3,
+    "name": "Gemini 429 RESOURCE_EXHAUSTED -> Qwen fallback",
+    "expected_tier": "qwen",
+    "actual_tier": "qwen",
+    "calls": {
+      "gemini": 2,
+      "qwen": 2,
+      "gpt-oss": 0
+    },
+    "latency_s": 0.0186,
+    "status": "PASS",
+    "detail": "Failed over cleanly on quota exhaustion to Qwen"
+  },
+  {
+    "scenario": 4,
+    "name": "Gemini TimeoutError -> Qwen fallback",
+    "expected_tier": "qwen",
+    "actual_tier": "qwen",
+    "calls": {
+      "gemini": 2,
+      "qwen": 2,
+      "gpt-oss": 0
+    },
+    "latency_s": 0.0202,
+    "status": "PASS",
+    "detail": "Failed over cleanly on timeout to Qwen"
+  },
+  {
+    "scenario": 5,
+    "name": "Gemini invalid JSON -> Qwen fallback",
+    "expected_tier": "qwen",
+    "actual_tier": "qwen",
+    "calls": {
+      "gemini": 2,
+      "qwen": 2,
+      "gpt-oss": 0
+    },
+    "latency_s": 0.0192,
+    "status": "PASS",
+    "detail": "Failed over cleanly on non-JSON response to Qwen"
+  },
+  {
+    "scenario": 6,
+    "name": "Gemini 503 + Qwen 404 -> GPT-OSS fallback",
+    "expected_tier": "gpt-oss",
+    "actual_tier": "gpt-oss",
+    "calls": {
+      "gemini": 2,
+      "qwen": 2,
+      "gpt-oss": 2
+    },
+    "latency_s": 0.0209,
+    "status": "PASS",
+    "detail": "Simulated exact production failure; recovered at Tier 3 GPT-OSS"
+  },
+  {
+    "scenario": 7,
+    "name": "Gemini 503 + Qwen 429 -> GPT-OSS fallback",
+    "expected_tier": "gpt-oss",
+    "actual_tier": "gpt-oss",
+    "calls": {
+      "gemini": 2,
+      "qwen": 2,
+      "gpt-oss": 2
+    },
+    "latency_s": 0.021,
+    "status": "PASS",
+    "detail": "Failed over cleanly through Qwen rate limit to GPT-OSS"
+  },
+  {
+    "scenario": 8,
+    "name": "Gemini 500 + Qwen 500 -> GPT-OSS fallback",
+    "expected_tier": "gpt-oss",
+    "actual_tier": "gpt-oss",
+    "calls": {
+      "gemini": 2,
+      "qwen": 2,
+      "gpt-oss": 2
+    },
+    "latency_s": 0.0186,
+    "status": "PASS",
+    "detail": "Failed over cleanly on server errors to GPT-OSS"
+  },
+  {
+    "scenario": 9,
+    "name": "All three tiers fail -> /api/analyze clean error",
+    "expected_tier": "none (HTTP 500)",
+    "actual_tier": "HTTP 500",
+    "calls": {
+      "gemini": 1,
+      "qwen": 1,
+      "gpt-oss": 1
+    },
+    "latency_s": 0.0459,
+    "status": "PASS",
+    "detail": "FastAPI returned clean error response: status 500, detail: All AI providers failed. Groq reasoning error: Groq (gpt-oss..."
+  }
+]

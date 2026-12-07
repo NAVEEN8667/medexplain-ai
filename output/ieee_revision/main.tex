@@ -1,0 +1,344 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\title{MedExplain AI: Medical Report Explanation with Rule-Based Checks and Model Fallback}
+\author{Logeshwar K S, Manikandan R, MohanKumar V, Naveenkumar T M, and Swathi K%
+\thanks{\raggedright Logeshwar K S, Manikandan R, MohanKumar V, and Naveenkumar T M are B.E. final-year students in the Department of Computer Science and Design, Kongu Engineering College, Erode, India (e-mail: logeshwarks.23csd@kongu.edu; manikandanr.23csd@kongu.edu; mohankumarv.23csd@kongu.edu; naveenkumartm.23csd@kongu.edu).}%
+\thanks{\raggedright Swathi K, M.Tech., is an Assistant Professor in the Department of Computer Science and Design, Kongu Engineering College, Erode, India (e-mail: swathi.csd@kongu.edu). Corresponding author: Swathi K.}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Medical reports combine specialized terminology and numerical findings that complicate patient access to their content. MedExplain AI addresses this problem through document extraction, structured language-model generation, laboratory range checks, and lexical grounding checks. The web application parses digital Portable Document Format files, applies optical character recognition to document images, and uses a sequential model cascade to handle service and parsing errors. The interface offers ten output-language choices. An English evaluation of 30 discharge-summary images used raw OCR text as the readability baseline. Mean extraction and cascade times were 32.63 and 14.77 seconds, respectively; the measured-stage sum averaged 47.40 seconds. Mean Flesch--Kincaid Grade Level decreased from 13.29 to 9.74, and mean Flesch Reading Ease increased from 24.30 to 47.37. All recorded requests completed, including 16 routed to the final model tier. Automated grounding counters identified seven unsupported-condition flags in five discharge outputs, while nine runs on three digital laboratory panels recorded none. These results characterize the integrated workflow through measured processing time, improved English readability scores, request completion, and detected grounding issues.
+\end{abstract}
+\begin{IEEEkeywords}
+medical report explanation, optical character recognition, large language models, readability, rule-based validation, model fallback
+\end{IEEEkeywords}
+
+\section{Introduction}
+Medical reports contain terminology and numerical results intended for clinical interpretation. Rewriting that material in everyday language is a distinct task: an explanation should remain traceable to the report while making its content easier to read. Research on radiology-report translation and patient-friendly discharge summaries has demonstrated the feasibility of language-model assistance, alongside the need to evaluate the resulting content \cite{lyu2023,kim2024}. Factual consistency is a separate evaluation objective in natural language generation \cite{ji2023}.
+
+An implemented explanation service also needs to handle the document supplied by a user. A digital text layer, a scanned page, and a standalone image require different extraction paths. Cloud requests introduce another operational dependency, and generated test-status labels require scrutiny independently of the surrounding prose. These concerns motivate an integrated workflow with inspectable processing stages.
+
+This paper presents MedExplain AI, a prototype that combines document extraction, structured generation, deterministic laboratory checks, lexical grounding checks, and sequential model fallback. The contribution is the integration and evidence-based characterization of these components. The evaluation reports saved timing and English readability measurements, separates live request outcomes from mocked routing tests, and examines both detected grounding issues and selected label corrections. Section II discusses related work. Section III describes the implementation, Section IV defines the evaluation, and Section V reports results. Section VI identifies limitations and future work, followed by the conclusion in Section VII.
+
+\section{Related Work}
+\subsection{Report Simplification and Health Literacy}
+Lyu et al. studied radiology-report translation using ChatGPT and GPT-4, including prompt design and expert assessment of the translated content \cite{lyu2023}. Kim et al. evaluated Korean discharge-summary generation through professional ratings and comparisons of prompting strategies \cite{kim2024}. Together, these studies illustrate report-specific approaches to patient-facing language generation: radiology findings and discharge narratives require different content selections and evaluation criteria.
+
+The Agency for Healthcare Research and Quality's health-literacy toolkit recommends simplifying communication and checking understanding \cite{ahrq2024}. This links accessible wording to an explicit communication task: readers need to identify relevant findings and know what questions to raise. In MedExplain AI, the summary, glossary, medicine explanations, and suggested doctor questions provide distinct views of the source report. Readability scores characterize the surface language of these views, while comprehension testing addresses their use by patients.
+
+\subsection{Medical OCR and Document Understanding}
+OCR converts image-based text into a form available to downstream language processing. Smith describes the recognition pipeline of Tesseract, an established OCR engine \cite{smith2007}. In a clinical setting, Hom et al. combined OCR with natural language processing to retrieve performance-status information from scanned records and assessed the extraction against manual abstraction \cite{hom2022}. Their design highlights the value of reference annotations when evaluating information recovered from medical documents.
+
+LayoutLMv2 jointly models text, page layout, and image features for document understanding \cite{layoutlmv2}. This approach addresses spatial information that can be important in tables and forms. MedExplain AI uses direct text extraction through PyMuPDF \cite{pymupdf} and image recognition through EasyOCR \cite{easyocr}, followed by a common text-cleaning stage. These components provide a practical entry point for both digital reports and scans; layout-aware extraction offers a separate direction for handling test-name, value, unit, and interval associations.
+
+\subsection{Clinical Language Models and Safety Evaluation}
+Alsentzer et al. released clinical BERT representations adapted to clinical notes and discharge summaries \cite{clinicalbert}. Singhal et al. examined medical question answering and human evaluation of language-model responses \cite{singhal2023}. These studies address complementary needs: adaptation to clinical language and assessment of generated medical content. MedExplain AI uses pretrained generation services and checks the resulting explanations against the extracted report.
+
+DECIDE-AI specifies reporting items for early live clinical evaluation of artificial-intelligence decision-support systems, including clinical performance, safety, and human factors \cite{decideai}. Its emphasis on use context informs the future evaluation of report explanations. The present study is an offline analysis of saved records and functional tests; its reported outcomes are processing time, readability, routing behavior, and automated flags.
+
+\subsection{Hallucination Detection and Grounding}
+Ji et al. organize hallucination research around the relationship between generated content and supporting information \cite{ji2023}. SelfCheckGPT estimates factual consistency through comparisons among sampled responses \cite{selfcheckgpt}. FActScore decomposes long-form output into atomic facts and checks their support against a knowledge source \cite{factscore}. These methods operate at different levels: response consistency and claim-level evidence.
+
+The implemented detector uses source-number presence, lexical test-name matching, and finite condition lexicons. Its output is a set of inspectable counters and retained test rows. This design makes individual checks inexpensive to trace and permits targeted regeneration after a condition flag. Claim-level evaluation provides a useful direction for extending these checks to relationships, omissions, and the distinction between general definitions and patient-specific statements.
+
+\subsection{Model Cascades and Request Routing}
+FrugalGPT learns cascades that select language-model calls under cost and quality objectives \cite{frugalgpt}. RouteLLM learns routing decisions from preference data to allocate requests between models \cite{routellm}. Both connect model selection to an explicit optimization target.
+
+MedExplain AI follows a fixed operational policy: a service exception or an unparseable response advances the request to the next route. This makes route transitions observable in request logs and supports controlled fault injection. The evaluation consequently separates live serving outcomes from mocked routing assertions and records which route completed each request.
+
+\subsection{Laboratory Intervals and Evaluation Scope}
+CLSI EP28 describes procedures for establishing and verifying laboratory reference intervals \cite{clsi2010}. Reference intervals depend on the test and its intended population and use. MedlinePlus provides a clinical description of the fasting-glucose interval that matches the corresponding fallback bounds in the implementation \cite{medlineglucose}. Section III identifies the scope of that match.
+
+The literature motivates separate evaluation of extraction, language accessibility, source support, operational completion, and laboratory labeling. This study links those outcomes to saved inputs, responses, and measurements. That separation enables readers to trace an observed result to the stage that produced it.
+
+\section{Methodology}
+\subsection{Extraction and Input Preparation}
+The backend was implemented with FastAPI and the interface with React. Portable Document Format (PDF) files and images with \texttt{.jpg}, \texttt{.jpeg}, or \texttt{.png} extensions were accepted. The default upload limit was $20\times 1024^2$ bytes. For a PDF input, PyMuPDF extracted the text layer. Fewer than 50 stripped characters, or an empty extraction, selected the scanned-document path. That path rendered each page at a scale factor of 2.0 before EasyOCR processing. Standalone images entered EasyOCR directly. The configured reader used English recognition on the central processing unit (CPU).
+
+Cleaning normalized spacing, removed selected characters and page-label patterns, and retained at most 12,000 source characters before appending a truncation notice. An input-sufficiency check required at least 50 stripped characters and 20 whitespace-delimited words. Pattern matching then supplied metadata hints about laboratory values, medication content, assessment headings, and document sections.
+
+\subsection{Generation and Fallback}
+The prompt specified source-based explanations, preservation of values and units, restrictions on unsupported diagnoses, and two examples. It requested JavaScript Object Notation (JSON) with nine top-level fields: summary, medical terms, test results, medicines, recommendations, doctor questions, emergency signs, mentioned conditions, and a disclaimer. Missing keys were populated with defaults to normalize the top-level structure.
+
+The configured large language model (LLM) cascade attempted Gemini first, followed by a Groq analysis route and a Groq reasoning route. Exceptions and unparseable responses advanced the request to the next route. Exhaustion of all routes produced Hypertext Transfer Protocol (HTTP) status 500. Table~\ref{tab:settings} records current source defaults.
+
+\begin{table}[t]
+\caption{Current Generation Defaults in the Inspected Source}
+\label{tab:settings}
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Setting & Gemini & Groq analysis & Groq reasoning\\
+\midrule
+Temperature & 0.1 & 0.6 & 1.0\\
+Top-$p$ & 0.95 & 0.95 & 1.0\\
+Output token cap & 8192 & 4096 & 4096\\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize
+Model identifiers: \texttt{gemini-2.5-flash}; \texttt{qwen/qwen3.8-27b}; \texttt{openai/gpt-oss-120b}. Groq reasoning settings were default and medium, respectively. The analysis identifier was environment-overridable.
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.065cm,y=0.34cm,font=\scriptsize]
+\draw[->] (0,0) -- (60,0) node[right]{seconds};
+\draw[->] (0,0) -- (0,4.2);
+\foreach \x/\lab in {0/0,15/15,30/30,45/45,60/60}
+  {\draw (\x,0) -- (\x,-0.10) node[below]{\lab};}
+\foreach \y/\lab in {1/OCR,2/Cascade,3/Sum}
+  {\draw (0,\y) -- (-0.8,\y) node[left]{\lab};}
+\fill[blue!55] (0,0.65) rectangle (32.63,1.35);
+\fill[orange!70] (0,1.65) rectangle (14.77,2.35);
+\fill[green!55] (0,2.65) rectangle (47.40,3.35);
+\node[anchor=west] at (33.2,1) {32.63};
+\node[anchor=west] at (15.3,2) {14.77};
+\node[anchor=west] at (48.0,3) {47.40};
+\end{tikzpicture}
+\caption{Mean measured-stage times across the 30 image records.}
+\label{fig:timing-bars}
+\end{figure}
+
+\subsection{Range and Grounding Checks}
+Range validation normalized Indic digits and parsed numerical values and reference intervals. A usable supplied interval took precedence over a built-in range. The standard-range dictionary and critical-threshold dictionary each contained 13 alias keys, including multiple names for the same analyte. When a glucose fallback range required conversion, the implementation used a factor of 18.0 internally and retained the displayed source value.
+
+For an applicable interval, in-range values received the label Normal. Out-of-range values received Mildly Abnormal or Seriously Abnormal according to coded thresholds and relative deviation rules. The latter included values at least 1.5 times a positive upper bound or at most 0.6 times a positive lower bound. Critical checks were reached only after a usable interval and unit comparison. Missing ranges, unparseable values, and recognized unit mismatches could retain the model label. The original label was stored as \texttt{llm\_status}; provenance fields distinguished rule and model assignments. The range and alert constants were inherited from the Antigravity-generated implementation. A retrospective source check matched the fasting-glucose fallback bounds of 70--99 mg/dL to MedlinePlus \cite{medlineglucose}.
+
+Grounding checks compared selected output numbers with numbers in the cleaned report. Test names were retained after an exact substring match, a significant-word match, or a sequence similarity of at least 0.8 against a line or word window. Unmatched test rows were removed. Condition checks used English source terms and English, Tamil, and Hindi output lexicons. A condition flag on the initial response triggered at most one additional generation in the production orchestrator.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  block/.style={draw,rounded corners=2pt,align=center,
+    text width=5.2cm,minimum height=7mm,inner sep=3pt},
+  flow/.style={-{Stealth[length=2mm]},thick},
+  node distance=4mm
+]
+\node[block] (extract) {Document extraction\\PDF text layer or English OCR};
+\node[block,below=of extract] (clean) {Cleaning, sufficiency check,\\and context hints};
+\node[block,below=of clean] (cascade) {Sequential generation cascade\\Gemini $\rightarrow$ Groq analysis\\$\rightarrow$ Groq reasoning\\Advance on service or parsing error};
+\node[block,below=of cascade] (validate) {JSON defaults $\rightarrow$ Range checks\\$\rightarrow$ Grounding checks};
+\node[block,below=of validate] (decision) {Condition flag present\\and retry unused?};
+\node[block,below=8mm of decision] (output) {Return current response,\\flags, and retry count};
+\draw[flow] (extract) -- (clean);
+\draw[flow] (clean) -- (cascade);
+\draw[flow] (cascade) -- (validate);
+\draw[flow] (validate) -- (decision);
+\draw[flow] (decision) -- node[right]{No} (output);
+\draw[flow] (decision.east) -- ++(7mm,0)
+  |- node[pos=0.25,right,align=left,font=\scriptsize]
+  {Yes:\\targeted\\retry once} (cascade.east);
+\end{tikzpicture}
+\caption{Production processing order, including the single targeted regeneration. Route exhaustion returns HTTP 500. The measurement protocol is defined in Section IV.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Processing Algorithm and Presentation}
+Fig.~\ref{fig:architecture} summarizes the component order. Algorithm~1 states the production sequence.
+
+\noindent\textbf{Algorithm 1: Report explanation}
+\begin{enumerate}
+\item Extract document text through the applicable PDF or image path.
+\item Clean the extracted text, check sufficiency, and construct context hints.
+\item Request structured generation through the sequential model cascade.
+\item Populate missing fields, apply range rules, and compute grounding flags.
+\item If the initial response has a condition flag, regenerate once with a targeted instruction and repeat the checks.
+\item Return the current response, flags, and retry count; request local-file cleanup after processing.
+\end{enumerate}
+
+The interface offered English, Hindi, Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati, and Punjabi. It displayed a summary, laboratory table, glossary, medicine information, recommendations, questions, alerts, and a disclaimer, with browser printing available.
+
+\section{Experimental Setup}
+\subsection{Evidence Sets}
+The dataset directory contained 500 images of discharge summaries. A deterministic sample of 30 filenames was selected from the sorted list using a random seed of 42. The saved sample list matched a repeated selection from those filenames. The source record identifies the collection as Noisy Medical Document Images (OCR), released by Devkumar Patel through Kaggle, with DOI 10.34740/KAGGLE/DSV/16402426 \cite{patel2026}. The dataset documentation describes programmatic generation using ReportLab, pypdfium2, OpenCV, and NumPy, and assigns the Creative Commons Attribution-ShareAlike 4.0 license. No temporal or geospatial coverage was specified in the supplied record.
+
+The main measurement set contained one saved OCR text, one generated response, and one timing/readability row per selected image. Separate functional evidence comprised nine saved runs on three digital panels: one English hematology run; three English renal/metabolic runs; and five lipid-panel runs, comprising one English, one Hindi, and three Tamil outputs. A labeled table contained 14 test rows across the panels and supplied the expected labels for binary agreement analysis.
+
+Two additional evidence sets covered routing and retries. The mocked routing suite contained nine scenarios, including nominal execution and total route exhaustion. The selected retry set contained five previously flagged discharge documents.
+
+\subsection{Environment and Reproducibility}
+The measurements were conducted on a local laptop. The saved environment record listed Windows 11, an Intel Core i5-13420H processor, 8 physical cores, 12 logical threads, and approximately 15.7 gibibytes (GiB) of memory. It recorded CPU-only OCR, Python 3.14.7, EasyOCR 1.7.2, PyTorch 2.14.0, PyMuPDF 1.28.2, FastAPI 0.141.1, google-genai 2.25.0, groq 1.7.0, textstat 0.7.13, and SciPy 1.18.1. These values are transcribed metadata. The dependency file specified minimum versions.
+
+Generation used pretrained services; no model training or fine-tuning was performed by the measurement harness. Consequently, training epochs, optimizer settings, and training/test splits do not apply to these results. Historical request errors named \texttt{qwen/qwen3.6-27b}, whereas the inspected source default used the identifier in Table~\ref{tab:settings}.
+
+\subsection{Timing, Readability, and Agreement Metrics}
+The timing harness recorded OCR, cleaning, and complete cascade-call duration. Its reported sum was
+\begin{equation}
+T_{\mathrm{sum}}=T_{\mathrm{OCR}}+T_{\mathrm{clean}}+T_{\mathrm{cascade}}.
+\label{eq:timing}
+\end{equation}
+Equation~\eqref{eq:timing} defines the measured-stage sum. The saved image-measurement harness applied validation once. Cleaning values were stored to millisecond precision. Means, sample standard deviations, medians, and interquartile ranges were recomputed from the saved rows; quartiles used linear interpolation.
+
+Flesch--Kincaid Grade Level (FKGL) was defined using the established coefficients \cite{kincaid1975}:
+\begin{equation}
+\mathrm{FKGL}=0.39\frac{W}{S}+11.8\frac{Y}{W}-15.59.
+\label{eq:fkgl}
+\end{equation}
+Here, $W$, $S$, and $Y$ denote word, sentence, and syllable counts. Flesch Reading Ease (FRES), as implemented by textstat \cite{textstat}, was
+\begin{equation}
+\mathrm{FRES}=206.835-1.015\frac{W}{S}-84.6\frac{Y}{W}.
+\label{eq:fres}
+\end{equation}
+Lower FKGL and higher FRES indicate simpler surface text under Equations~\eqref{eq:fkgl} and \eqref{eq:fres}.
+
+The baseline comprised raw English OCR text. Generated text combined the summary, glossary explanations, medicine purposes, recommendations, and doctor questions; it excluded other response fields. Analysis used the saved document scores.
+
+Paired differences were defined as output minus source. Two-sided Wilcoxon statistics used average ranks for tied magnitudes, following the documented distinction between exact and asymptotic calculations \cite{scipy}. FKGL used a tie-adjusted normal approximation without continuity correction; FRES used the exact untied distribution. Differences were rounded to the recorded score precision before tie inspection. Binary status agreement collapsed both abnormal labels into Abnormal and compared stored labels with the supplied expected labels.
+
+\section{Results and Discussion}
+\subsection{Recorded Timing}
+All 30 CSV rows contained completed outputs and empty error fields. Table~\ref{tab:latency} and Fig.~\ref{fig:timing-bars} give the stage measurements. OCR accounted for approximately 68.8\% of the aggregate measured-stage time, identifying extraction as the largest measured processing cost.
+
+\begin{table}[t]
+\caption{Saved Stage Timings in Seconds Across 30 Images}
+\label{tab:latency}
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Stage & Mean $\pm$ SD & Median & IQR\\
+\midrule
+OCR & $32.63\pm18.51$ & 18.42 & 36.37\\
+Cleaning & $0.000\pm0.000$ & 0.000 & 0.000\\
+Cascade & $14.77\pm4.77$ & 15.07 & 7.63\\
+Measured-stage sum & $47.40\pm19.83$ & 35.86 & 37.01\\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize SD: sample standard deviation; IQR: interquartile range. Recorded cleaning zeros reflect storage precision.
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.055cm,y=0.34cm,font=\scriptsize]
+\draw[->] (0,0) -- (100,0) node[right]{score};
+\draw[->] (0,0) -- (0,4.2);
+\foreach \x/\lab in {0/0,25/25,50/50,75/75,100/100}
+  {\draw (\x,0) -- (\x,-0.10) node[below]{\lab};}
+\foreach \y/\lab in {1/FKGL baseline,2/FKGL output,3/FRES baseline,4/FRES output}
+  {\draw (0,\y) -- (-1.0,\y) node[left,align=right]{\lab};}
+\fill[red!55] (0,0.65) rectangle (13.29,1.35);
+\fill[blue!55] (0,1.65) rectangle (9.74,2.35);
+\fill[red!55] (0,2.65) rectangle (24.30,3.35);
+\fill[blue!55] (0,3.65) rectangle (47.37,4.35);
+\node[anchor=west] at (14,1) {13.29};
+\node[anchor=west] at (10.5,2) {9.74};
+\node[anchor=west] at (25,3) {24.30};
+\node[anchor=west] at (48,4) {47.37};
+\end{tikzpicture}
+\caption{Mean readability scores for raw OCR text and generated output.}
+\label{fig:readability-bars}
+\end{figure}
+
+\subsection{English Readability}
+Table~\ref{tab:readability} and Fig.~\ref{fig:readability-bars} report the paired score changes. All 30 FKGL differences were below zero and all 30 FRES differences were above zero. The signed-rank minimum was zero for both measures. FKGL yielded $p=1.73\times10^{-6}$ with the specified approximation, and FRES yielded $p=1.86\times10^{-9}$ with the exact calculation. Both metrics consistently indicated simpler English surface text in the generated explanations.
+
+\begin{table}[t]
+\caption{English Readability Scores: Mean and Sample SD}
+\label{tab:readability}
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Metric & OCR baseline & Output & Paired change\\
+\midrule
+FKGL & $13.29\pm0.74$ & $9.74\pm0.75$ & $-3.55\pm0.93$\\
+FRES & $24.30\pm4.42$ & $47.37\pm5.11$ & $23.07\pm5.77$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The raw OCR baseline supplied a within-document comparator for every scored explanation.
+
+\subsection{Routing Outcomes}
+Gemini served 14 image requests and GPT-OSS served 16. The event record attributed seven primary-route errors to HTTP 503 and nine to HTTP 429; the intermediate route returned HTTP 404. The fallback sequence completed each affected recorded request.
+
+Table~\ref{tab:routing} distinguishes assertion outcomes from returned explanations in the mocked suite. Seven injected-error cases reached another model route. The nominal case returned directly, and the all-route-error case returned the expected HTTP 500. All nine assertions passed, and eight scenarios returned an explanation.
+
+\begin{table}[t]
+\caption{Recorded Mocked Routing Outcomes}
+\label{tab:routing}
+\centering\small
+\begin{tabular}{p{0.62\columnwidth}p{0.25\columnwidth}}
+\toprule
+Scenario & Outcome\\
+\midrule
+Nominal response & Gemini\\
+Gemini 503 & Groq analysis\\
+Gemini 429 & Groq analysis\\
+Gemini timeout & Groq analysis\\
+Gemini invalid JSON & Groq analysis\\
+Gemini 503; analysis 404 & Groq reasoning\\
+Gemini 503; analysis 429 & Groq reasoning\\
+Gemini 500; analysis 500 & Groq reasoning\\
+All routes return errors & HTTP 500\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Grounding and Status Checks}
+The nine digital-panel outputs recorded zero unsupported-number, invented-test, and unsupported-condition counters, with no recorded retries. In contrast, the 30 discharge outputs contained seven condition flags across five documents. Reapplying the current grounding checker to those saved responses reproduced the seven flags. Each concerned the infection concept in glossary text.
+
+The separate retry records contained five selected documents. One initial response had no condition flag. Four triggered a retry; one became flag-free and three retained at least one flag.
+
+For the 14 labeled laboratory rows, stored model labels agreed with the supplied binary labels in 12 cases, while final labels agreed in all 14. The two binary corrections concerned fasting blood sugar. Two additional changes modified severity without changing the binary category. The expected labels were supplied by an independent human reviewer.
+
+\section{Limitations and Future Work}
+\subsection{Evaluation Coverage}
+The evidence covers synthetic discharge images, repeated executions of the digital panels, mocked routing cases, and selected retry records. Population-level clinical performance and retry rates were not measured. The evaluation records contain no reference transcriptions, OCR error measurements, independently evaluated alternative simplifier, matched-content assessment, prompt ablation, or expert factuality ratings. The contribution is an engineering integration evaluated on saved records; comparative clinical superiority and a new model architecture are outside its scope. Differences in inputs, models, and assessment procedures across the cited studies prevent direct numerical ranking.
+
+Readability analysis compared raw OCR text with selected generated fields. OCR noise, content selection, and simplification contribute jointly to the score changes. FKGL and FRES measure surface text; the evaluation records contain no patient-comprehension tests or native-speaking clinician reviews. Future assessment should use matched content and test preservation of findings, numerical associations, omissions, and clarity for each intended language. The laboratory agreement analysis used binary labels. Reviewer credentials, annotation protocol, adjudication procedure, and a detailed severity rubric were not recorded, limiting interpretation to agreement with the supplied labels.
+
+\subsection{Measurement and Reproducibility}
+The measured-stage sum excludes post-generation validation, upload, display, and production retries. Complete user-facing timing traces are unavailable. The first OCR measurement could include lazy initialization, and the records do not isolate layout, document density, or competing CPU activity. A controlled extraction experiment would quantify the effects of those factors.
+
+The archived materials lack the historical prompt, exact run configuration, timestamps, and source revision for each measurement. The recorded software environment was not reconstructed, and analysis retained the saved scores without regenerating cloud responses or rerunning the historical textstat installation. Live routing outcomes cover the recorded requests; provider-wide uptime, endpoint-deprecation status, and controlled serving-model speed comparisons were not evaluated. Mock execution times describe injected tests and were excluded from cloud-performance analysis.
+
+\subsection{Implementation Boundaries}
+The grounding detector uses a finite concept lexicon and permissive lexical matching. Numeric presence alone leaves the association between a value and a test unchecked. The observed glossary flags need clinical adjudication to distinguish general definitions from patient-specific assertions; they are lexical detections, not a measured hallucination prevalence. Exceptions within the checker can be caught while zero counters are returned. Explicit validation-health indicators would distinguish an executed clean check from an interrupted check.
+
+The range engine treats unspecified units as compatible and accepts supplied intervals without independent extraction verification. Original clinical source documentation for the constants is unavailable. The retrospective fasting-glucose match covers those bounds only; the remaining fallback ranges, critical thresholds, and relative-deviation rules lack external clinical validation. These rules describe implementation behavior. Unexpected status strings are normalized to Normal in the safety stage, which can obscure uncertainty. An explicit unverified state, stronger unit handling, sourced clinical rules, and boundary-condition tests would improve interpretability. Status corrections also need reconciliation with explanatory prose.
+
+The cleaning character range excludes many Indic characters. English text replaces the generated disclaimer, and rule-generated alerts have dedicated Tamil, Hindi, and Telugu wording, with English used otherwise. Output-language selection therefore exceeds both source-language coverage and complete interface localization. Pattern hints and JSON defaults provide metadata and structural normalization; nested clinical content is not fully validated. The Groq routes share a provider, so their availability can be correlated.
+
+\subsection{Data Handling and Deployment}
+Extracted report text was sent to external generation services without automatic de-identification. Local cleanup used ordinary file deletion after processing; provider retention and complete removal of temporary intermediates were outside the evidence. The analysis route now accepts only an existing file whose resolved path is inside the upload directory and whose filename has an allowed extension; requests for arbitrary server paths are rejected before processing. Authentication, request limits, file-content checks, isolated temporary paths, and data-flow review remain deployment requirements.
+
+The archived materials contain no official ethics determination, institutional data-use authorization, clinical clearance, or deployment review. Regulatory classification and exemption status are undetermined. No public archival link for the implementation or evaluation records is currently available.
+
+\section{Conclusion}
+The MedExplain AI workflow combined document extraction, structured explanation, laboratory range checks, lexical grounding checks, and sequential model routing. The saved evaluation showed lower English grade-level scores, higher reading-ease scores, and completion of requests that reached the final serving tier. The grounding counters identified glossary content for review, and the stored labels documented the effect of deterministic corrections. Together, these results provide a traceable engineering baseline for subsequent medical-report explanation evaluations.
+
+\section*{Acknowledgment}
+This research received no specific funding. All five authors contributed to the implementation and manuscript. All authors declare no competing interests.
+
+Antigravity assisted with implementation generation and code-level suggestions for the system described in Section III. Codex/GPT Astra assisted with manuscript organization, language revision, evidence-audit drafting, and preparation of tables, diagrams, and discussion text. The authors independently checked the cited references and source records. These are the AI tools confirmed by the authors. The authors are responsible for reviewing the generated material and for the accuracy, originality, and final content of the manuscript.
+
+% Inline bibliography keeps this source standalone for preview.
+% references.bib contains the matching editable BibTeX records.
+\begin{thebibliography}{22}
+\bibitem{lyu2023} Q. Lyu, J. Tan, M. E. Zapadka, J. Ponnatapura, C. Niu, K. J. Myers, G. Wang, and C. T. Whitlow, ``Translating radiology reports into plain language using ChatGPT and GPT-4 with prompt learning: results, limitations, and potential,'' \emph{Visual Computing for Industry, Biomedicine, and Art}, vol. 6, art. 9, 2023, doi: 10.1186/s42492-023-00136-5.
+\bibitem{kim2024} H. Kim, H. M. Jin, Y. B. Jung, and S. C. You, ``Patient-friendly discharge summaries in Korea based on ChatGPT: Software development and validation,'' \emph{Journal of Korean Medical Science}, vol. 39, no. 16, art. e148, 2024, doi: 10.3346/jkms.2024.39.e148.
+\bibitem{ji2023} Z. Ji et al., ``Survey of hallucination in natural language generation,'' \emph{ACM Computing Surveys}, vol. 55, no. 12, pp. 1--38, 2023, doi: 10.1145/3571730.
+\bibitem{ahrq2024} C. Brach, Ed., \emph{AHRQ Health Literacy Universal Precautions Toolkit}, 3rd ed. Rockville, MD, USA: Agency for Healthcare Research and Quality, 2024. [Online]. Available: \url{https://www.ahrq.gov/health-literacy/improve/precautions/index.html}
+\bibitem{smith2007} R. Smith, ``An overview of the Tesseract OCR engine,'' in \emph{Proc. 9th Int. Conf. Document Analysis and Recognition (ICDAR)}, 2007, pp. 629--633, doi: 10.1109/ICDAR.2007.4376991.
+\bibitem{hom2022} J. Hom, J. Nikowitz, R. Ottesen, and J. C. Niland, ``Facilitating clinical research through automation: Combining optical character recognition with natural language processing,'' \emph{Clinical Trials}, vol. 19, no. 5, pp. 504--511, 2022, doi: 10.1177/17407745221093621.
+\bibitem{layoutlmv2} Y. Xu et al., ``LayoutLMv2: Multi-modal pre-training for visually-rich document understanding,'' in \emph{Proc. 59th Annu. Meeting Assoc. Comput. Linguistics and 11th Int. Joint Conf. Natural Language Processing}, 2021, pp. 2579--2591, doi: 10.18653/v1/2021.acl-long.201.
+\bibitem{pymupdf} Artifex Software, ``Text,'' \emph{PyMuPDF Documentation}. Accessed: Oct. 9, 2026. [Online]. Available: \url{https://pymupdf.readthedocs.io/en/latest/recipes-text.html}
+\bibitem{easyocr} Jaided AI, ``EasyOCR,'' software repository. Accessed: Oct. 9, 2026. [Online]. Available: \url{https://github.com/JaidedAI/EasyOCR}
+\bibitem{clinicalbert} E. Alsentzer et al., ``Publicly available clinical BERT embeddings,'' in \emph{Proc. 2nd Clinical Natural Language Processing Workshop}, 2019, pp. 72--78, doi: 10.18653/v1/W19-1909.
+\bibitem{singhal2023} K. Singhal et al., ``Large language models encode clinical knowledge,'' \emph{Nature}, vol. 620, pp. 172--180, 2023, doi: 10.1038/s41586-023-06291-2.
+\bibitem{decideai} B. Vasey et al., ``Reporting guideline for the early-stage clinical evaluation of decision support systems driven by artificial intelligence: DECIDE-AI,'' \emph{Nature Medicine}, vol. 28, pp. 924--933, 2022, doi: 10.1038/s41591-022-01772-9.
+\bibitem{selfcheckgpt} P. Manakul, A. Liusie, and M. Gales, ``SelfCheckGPT: Zero-resource black-box hallucination detection for generative large language models,'' in \emph{Proc. Conf. Empirical Methods in Natural Language Processing}, 2023, pp. 9004--9017, doi: 10.18653/v1/2023.emnlp-main.557.
+\bibitem{factscore} S. Min et al., ``FActScore: Fine-grained atomic evaluation of factual precision in long form text generation,'' in \emph{Proc. Conf. Empirical Methods in Natural Language Processing}, 2023, pp. 12076--12100, doi: 10.18653/v1/2023.emnlp-main.741.
+\bibitem{frugalgpt} L. Chen, M. Zaharia, and J. Zou, ``FrugalGPT: How to use large language models while reducing cost and improving performance,'' 2023, arXiv:2305.05176. [Online]. Available: \url{https://arxiv.org/abs/2305.05176}
+\bibitem{routellm} I. Ong et al., ``RouteLLM: Learning to route LLMs with preference data,'' 2024, arXiv:2406.18665. [Online]. Available: \url{https://arxiv.org/abs/2406.18665}
+\bibitem{clsi2010} Clinical and Laboratory Standards Institute, \emph{Defining, Establishing, and Verifying Reference Intervals in the Clinical Laboratory; Approved Guideline}, 3rd ed., CLSI document EP28-A3c, 2010. [Online]. Available: \url{https://clsi.org/shop/standards/ep28/}
+\bibitem{medlineglucose} National Library of Medicine, ``Blood sugar test,'' \emph{MedlinePlus Medical Encyclopedia}. Accessed: Oct. 9, 2026. [Online]. Available: \url{https://medlineplus.gov/ency/article/003482.htm}
+\bibitem{patel2026} D. Patel, ``Noisy Medical Document Images (OCR),'' Kaggle, 2026, doi: 10.34740/KAGGLE/DSV/16402426. [Online]. Available: \url{https://www.kaggle.com/dsv/16402426}. Licensed under CC BY-SA 4.0.
+\bibitem{kincaid1975} J. P. Kincaid, R. P. Fishburne Jr., R. L. Rogers, and B. S. Chissom, ``Derivation of new readability formulas (Automated Readability Index, Fog Count and Flesch Reading Ease Formula) for navy enlisted personnel,'' Research Branch Rep. 8-75, 1975. [Online]. Available: \url{https://stars.library.ucf.edu/istlibrary/56/}
+\bibitem{textstat} Textstat contributors, ``Textstat,'' software documentation. Accessed: Oct. 9, 2026. [Online]. Available: \url{https://github.com/textstat/textstat}
+\bibitem{scipy} SciPy developers, ``Wilcoxon,'' \emph{SciPy Documentation}. Accessed: Oct. 9, 2026. [Online]. Available: \url{https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wilcoxon.html}
+\end{thebibliography}
+\end{document}

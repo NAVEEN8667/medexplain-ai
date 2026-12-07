@@ -1,0 +1,107 @@
+{
+  "success": true,
+  "data": {
+    "summary": "This report shows your laboratory test values for Serum Potassium, Serum Sodium, Serum Creatinine, and Fasting Blood Sugar. Your Serum Potassium and Serum Creatinine values are higher than the reference ranges, and your Serum Sodium is lower than its reference range. A critical value was reported, and a repeat sample is advised. You are also prescribed Tab. Amlodipine 5 mg once daily.",
+    "medical_terms": [
+      {
+        "term": "Serum Potassium",
+        "simple_explanation": "Potassium is an important mineral and electrolyte found in your blood. It helps your nerves and muscles, including your heart, to function correctly.",
+        "importance": "Values outside the normal range can affect heart function and other body processes. Your value is higher than the reference range."
+      },
+      {
+        "term": "Serum Sodium",
+        "simple_explanation": "Sodium is an electrolyte that helps maintain the balance of water in and around your cells. It is important for nerve and muscle function.",
+        "importance": "Values outside the normal range can affect fluid balance and nerve function. Your value is lower than the reference range."
+      },
+      {
+        "term": "Serum Creatinine",
+        "simple_explanation": "Creatinine is a waste product from muscle metabolism that is filtered out of the blood by the body. Its level in the blood can indicate how well the body is filtering waste.",
+        "importance": "A value higher than the reference range can indicate that the body's filtering process is not working as expected. Your value is higher than the reference range."
+      },
+      {
+        "term": "Fasting Blood Sugar",
+        "simple_explanation": "This measures the amount of sugar (glucose) in your blood after you have not eaten for several hours.",
+        "importance": "It helps your doctor understand how your body is managing sugar levels. The report does not provide a reference range for this value."
+      }
+    ],
+    "test_results": [
+      {
+        "parameter": "Serum Potassium",
+        "value": "6.9 mmol/L",
+        "normal_range": "3.5 - 5.0 mmol/L",
+        "status": "Seriously Abnormal",
+        "meaning": "Your Serum Potassium value is higher than the reference range. This is flagged as HIGH in the report. Please discuss this with your doctor.",
+        "llm_status": "Seriously Abnormal",
+        "status_source": "rule",
+        "critical": true,
+        "range_source": "report"
+      },
+      {
+        "parameter": "Serum Sodium",
+        "value": "131 mmol/L",
+        "normal_range": "135 - 145 mmol/L",
+        "status": "Mildly Abnormal",
+        "meaning": "Your Serum Sodium value is lower than the reference range. This is flagged as LOW in the report. Please discuss this with your doctor.",
+        "llm_status": "Mildly Abnormal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "report"
+      },
+      {
+        "parameter": "Serum Creatinine",
+        "value": "2.4 mg/dL",
+        "normal_range": "0.6 - 1.3 mg/dL",
+        "status": "Seriously Abnormal",
+        "meaning": "Your Serum Creatinine value is higher than the reference range. This is flagged as HIGH in the report. Please discuss this with your doctor.",
+        "llm_status": "Seriously Abnormal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "report"
+      },
+      {
+        "parameter": "Fasting Blood Sugar",
+        "value": "112 mg/dL",
+        "normal_range": "Not mentioned in report",
+        "status": "Mildly Abnormal",
+        "meaning": "The report does not provide a reference range for your Fasting Blood Sugar. Please ask your doctor how to interpret this value for you.",
+        "llm_status": "Normal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "standard"
+      }
+    ],
+    "medicines": [
+      {
+        "name": "Tab. Amlodipine 5 mg",
+        "purpose": "Amlodipine is commonly used to help lower blood pressure."
+      }
+    ],
+    "recommendations": [
+      "Discuss all your test results, especially the values outside the reference ranges, with your doctor.",
+      "Take your prescribed medicine, Tab. Amlodipine 5 mg, exactly as your doctor instructed.",
+      "Follow the advice to repeat the sample as mentioned in the report."
+    ],
+    "doctor_questions": [
+      "What do my high Serum Potassium and Serum Creatinine values mean for my health?",
+      "What does my low Serum Sodium value mean for my health?",
+      "What is the normal range for my Fasting Blood Sugar?",
+      "What was the critical value reported, and what are the next steps?",
+      "What is the plan for the repeat sample that was advised?",
+      "Are there any changes needed for my Tab. Amlodipine 5 mg prescription based on these results?"
+    ],
+    "emergency_signs": [
+      "Critical Lab Alert: Serum Potassium is 6.9 mmol/L (Reference: 3.5 - 5.0 mmol/L). Immediate medical evaluation recommended.",
+      "Critical value reported to the ward. Repeat sample advised."
+    ],
+    "mentioned_conditions": [],
+    "disclaimer": "This report explanation is generated by AI for educational purposes only. It is NOT a substitute for professional medical advice, diagnosis, or treatment. Always consult your qualified healthcare provider regarding any medical conditions or before making any health decisions.",
+    "safety_flags": [],
+    "hallucination_counts": {
+      "unsupported_numbers": 0,
+      "invented_tests": 0,
+      "unsupported_diagnoses": 0
+    },
+    "retry_count": 0
+  },
+  "language": "English"
+}

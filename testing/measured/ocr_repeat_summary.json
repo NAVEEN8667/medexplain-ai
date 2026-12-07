@@ -1,0 +1,25 @@
+{
+  "pre_benchmark_cpu_load_percent": 29.0,
+  "pre_benchmark_process_count": 219,
+  "reader_load_time_seconds": 4.733,
+  "overall_median_seconds": 14.627,
+  "iqr_seconds": 1.551,
+  "q25_seconds": 14.111,
+  "q75_seconds": 15.662,
+  "min_seconds": 13.83,
+  "max_seconds": 55.954,
+  "spearman_rho_vs_order": 0.3295,
+  "spearman_p_vs_order": 0.0754102386411296,
+  "per_image_medians": {
+    "med_doc_discharge_summary_200328_noisy.jpg": 15.749,
+    "med_doc_discharge_summary_200058_noisy.jpg": 15.516,
+    "med_doc_discharge_summary_200013_noisy.jpg": 15.113,
+    "med_doc_discharge_summary_200380_noisy.jpg": 14.709,
+    "med_doc_discharge_summary_200141_noisy.jpg": 14.732,
+    "med_doc_discharge_summary_200126_noisy.jpg": 14.043,
+    "med_doc_discharge_summary_200115_noisy.jpg": 14.326,
+    "med_doc_discharge_summary_200072_noisy.jpg": 14.545,
+    "med_doc_discharge_summary_200378_noisy.jpg": 24.4,
+    "med_doc_discharge_summary_200053_noisy.jpg": 14.35
+  }
+}

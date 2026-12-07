@@ -1,0 +1,104 @@
+{
+  "summary": "This report summarizes the hospital stay of Pooja Joshi, who presented with worsening symptoms related to Type 2 Diabetes Mellitus and elevated blood glucose levels. During her admission, her blood sugars were stabilized, and her oral hypoglycemic agents were adjusted. She has been discharged with specific medications, diet, and activity instructions, and is advised to follow up with her primary care physician within 7-10 days.",
+  "medical_terms": [
+    {
+      "term": "Type 2 Diabetes Mellitus",
+      "simple_explanation": "A long-term health condition where the body either doesn't produce enough insulin or doesn't use insulin effectively, leading to high blood sugar levels.",
+      "importance": "This term describes a chronic health condition related to blood sugar regulation."
+    },
+    {
+      "term": "blood glucose levels",
+      "simple_explanation": "The amount of sugar (glucose) in the blood.",
+      "importance": "This measures the concentration of sugar in the bloodstream."
+    },
+    {
+      "term": "oral hypoglycemic agents",
+      "simple_explanation": "Medicines taken by mouth that help lower blood sugar levels.",
+      "importance": "This refers to a type of medication used to manage blood sugar."
+    },
+    {
+      "term": "Comprehensive Metabolic Panel (CMP)",
+      "simple_explanation": "A blood test that measures several substances in the blood to provide information about the body's metabolism, kidney, and liver function.",
+      "importance": "This is a group of blood tests that checks various body functions."
+    },
+    {
+      "term": "IV Therapy",
+      "simple_explanation": "The delivery of fluids or medicines directly into a vein.",
+      "importance": "This describes a method of administering substances into the body."
+    },
+    {
+      "term": "SubQ",
+      "simple_explanation": "An abbreviation for 'subcutaneous,' meaning under the skin. It refers to a way of giving medicine by injection into the fatty tissue just beneath the skin.",
+      "importance": "This indicates a specific method of administering medication."
+    },
+    {
+      "term": "PO",
+      "simple_explanation": "An abbreviation for 'per os,' meaning by mouth. It refers to taking medicine orally.",
+      "importance": "This indicates a specific method of administering medication."
+    },
+    {
+      "term": "primary care physician (PCP)",
+      "simple_explanation": "A doctor who provides general medical care and is usually the first point of contact for health concerns.",
+      "importance": "This refers to a patient's main doctor for general health needs."
+    },
+    {
+      "term": "Emergency Room",
+      "simple_explanation": "A hospital department that provides immediate treatment for urgent medical conditions.",
+      "importance": "This refers to a hospital area for urgent medical care."
+    },
+    {
+      "term": "No Known Drug Allergies (NKDA)",
+      "simple_explanation": "This means the patient has no known allergies to any medications.",
+      "importance": "This indicates that a patient has no reported drug allergies."
+    },
+    {
+      "term": "Full Code",
+      "simple_explanation": "A medical order indicating that if a patient's heart stops or they stop breathing, medical staff should use all available measures to revive them.",
+      "importance": "This refers to a patient's preference for medical intervention in a life-threatening situation."
+    }
+  ],
+  "test_results": [],
+  "medicines": [
+    {
+      "name": "Sitagliptin 10Omg",
+      "purpose": "Sitagliptin is a medicine commonly used to help control blood sugar levels."
+    },
+    {
+      "name": "Insulin Glargine 10 units",
+      "purpose": "Insulin Glargine is a type of insulin commonly used to help control blood sugar levels."
+    }
+  ],
+  "recommendations": [
+    "Follow a regular diet as tolerated.",
+    "Maintain adequate oral hydration.",
+    "Engage in activity as tolerated; avoid strenuous exercise for one week.",
+    "Follow up with your primary care physician (PCP) within 7-10 days.",
+    "Take Sitagliptin 10Omg PO Daily as prescribed.",
+    "Take Insulin Glargine 10 units SubQ Nightly as prescribed."
+  ],
+  "doctor_questions": [
+    "What are my target blood sugar levels?",
+    "What specific lifestyle modifications should I continue at home?",
+    "When exactly should I schedule my follow-up appointment with my primary care physician?",
+    "What should I do if I experience any side effects from my new medications?",
+    "What are the signs that my blood sugar levels are not well-controlled after discharge?",
+    "Can you explain the purpose of each of my discharge medications in more detail?",
+    "When can I safely resume strenuous exercise?"
+  ],
+  "emergency_signs": [
+    "severe chest pain",
+    "shortness of breath",
+    "uncontrolled bleeding",
+    "fever greater than 101.5'F"
+  ],
+  "mentioned_conditions": [
+    "Type 2 Diabetes Mellitus"
+  ],
+  "disclaimer": "This report explanation is generated by AI for educational purposes only. It is NOT a substitute for professional medical advice, diagnosis, or treatment. Always consult your qualified healthcare provider regarding any medical conditions or before making any health decisions.",
+  "safety_flags": [],
+  "hallucination_counts": {
+    "unsupported_numbers": 0,
+    "invented_tests": 0,
+    "unsupported_diagnoses": 0
+  }
+}

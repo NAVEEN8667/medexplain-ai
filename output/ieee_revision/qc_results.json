@@ -1,0 +1,69 @@
+{
+  "banned_words_in_prose": {
+    "we": 0,
+    "our": 0,
+    "us": 0,
+    "I": 0,
+    "group": 0,
+    "project": 0
+  },
+  "full_source_word_hits": {
+    "we": [],
+    "our": [],
+    "us": [],
+    "I": [
+      {
+        "line": 294,
+        "text": "\\bibitem{routellm} I. Ong et al., ``RouteLLM: Learning to route LLMs with preference data,'' 2024, arXiv:2406.18665. [Online]. Available: \\url{https://arxiv.org/abs/2406.18665}"
+      }
+    ],
+    "group": [],
+    "project": []
+  },
+  "full_source_explanation": "The reference author initial I. in I. Ong is a proper name. Rendered IEEE Roman section/table numbers are structural, not first-person pronouns.",
+  "removed_hedging_phrases": {
+    "does not establish": 0,
+    "should not be interpreted": 0,
+    "remains unestablished": 0,
+    "rather than": 0,
+    "remain necessary to establish": 0
+  },
+  "abstract_words": 171,
+  "reference_count": 22,
+  "citation_count_unique": 22,
+  "missing_references": [],
+  "uncited_references": [],
+  "duplicate_reference_keys": [],
+  "first_citation_order_matches_bibliography": true,
+  "bibtex_keys_match_inline_references": true,
+  "number_checks": {
+    "all_four_table_bodies_identical": true,
+    "all_three_equations_identical": true,
+    "no_original_numeric_token_lost_outside_replaced_figure": true,
+    "saved_ocr_s_statistics_match_table": true,
+    "saved_clean_s_statistics_match_table": true,
+    "saved_llm_s_statistics_match_table": true,
+    "saved_total_s_statistics_match_table": true,
+    "saved_fkgl_statistics_match_table": true,
+    "saved_fres_statistics_match_table": true,
+    "sample_and_tiers": true,
+    "binary_label_agreement": true,
+    "ocr_share": true,
+    "p_values": true,
+    "grounding_counts": true,
+    "dictionary_alias_counts": true,
+    "selected_retry_counts": true,
+    "mocked_assertions": true
+  },
+  "missing_original_numeric_tokens": [],
+  "new_numeric_tokens": [
+    "28",
+    "70",
+    "99"
+  ],
+  "verify_citation_flags": [],
+  "latex_log_warnings": [],
+  "pdf_pages": 6,
+  "pdf_text_characters": 33036,
+  "pass": true
+}

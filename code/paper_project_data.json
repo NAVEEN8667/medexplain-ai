@@ -1,0 +1,435 @@
+{
+  "CONDITION_CONCEPTS": {
+    "diabetes": {
+      "en": [
+        "diabetes",
+        "diabetic",
+        "hyperglycemia",
+        "hyperglycemic",
+        "hyperglycaemia",
+        "hyperglycaemic"
+      ],
+      "ta": [
+        "நீரிழிவு",
+        "சர்க்கரை நோய்",
+        "நீரிழிவு நோய்",
+        "சர்க்கரை வியாதி"
+      ],
+      "hi": [
+        "मधुमेह",
+        "डायबिटीज़",
+        "डायबीटीज़",
+        "शुगर की बीमारी"
+      ]
+    },
+    "heart disease/cardiac": {
+      "en": [
+        "heart disease",
+        "cardiac",
+        "heart attack",
+        "heart failure",
+        "cardiovascular",
+        "coronary",
+        "myocardial"
+      ],
+      "ta": [
+        "இதய நோய்",
+        "மாரடைப்பு",
+        "இதய செயலிழப்பு",
+        "இதயக் கோளாறு",
+        "இதய கோளாறு"
+      ],
+      "hi": [
+        "हृदय रोग",
+        "दिल की बीमारी",
+        "हार्ट अटैक",
+        "दिल का दौरा",
+        "हार्ट फेलियर",
+        "हृदय विफलता"
+      ]
+    },
+    "anemia": {
+      "en": [
+        "anemia",
+        "anaemia",
+        "anemic",
+        "anaemic"
+      ],
+      "ta": [
+        "இரத்த சோகை",
+        "ரத்த சோகை",
+        "இரத்தசோகை"
+      ],
+      "hi": [
+        "एनीमिया",
+        "एनिमिया",
+        "रक्ताल्पता",
+        "रक्तalpता",
+        "खून की कमी"
+      ]
+    },
+    "hypertension/high blood pressure": {
+      "en": [
+        "hypertension",
+        "hypertensive",
+        "high blood pressure",
+        "high bp"
+      ],
+      "ta": [
+        "உயர் இரத்த அழுத்தம்",
+        "உயர் ரத்த அழுத்தம்",
+        "உயர் இரத்தஅழுத்தம்",
+        "இரத்தக் கொதிப்பு",
+        "ரத்தக் கொதிப்பு"
+      ],
+      "hi": [
+        "उच्च रक्तचाप",
+        "हायपरटेंशन",
+        "हाई ब्लड प्रेशर",
+        "उच्च रक्त चाप"
+      ]
+    },
+    "kidney failure": {
+      "en": [
+        "kidney failure",
+        "renal failure",
+        "kidney disease",
+        "renal disease",
+        "nephropathy",
+        "renal impairment",
+        "kidney impairment"
+      ],
+      "ta": [
+        "சிறுநீரக செயலிழப்பு",
+        "சிறுநீரக நோய்",
+        "சிறுநீரக கோளாறு"
+      ],
+      "hi": [
+        "गुर्दे की विफलता",
+        "किडनी फेलियर",
+        "किडनी रोग",
+        "गुर्दे की बीमारी",
+        "गुर्दा विफलता"
+      ]
+    },
+    "cancer": {
+      "en": [
+        "cancer",
+        "carcinoma",
+        "malignancy",
+        "malignant",
+        "tumor",
+        "tumour",
+        "leukemia",
+        "leukaemia",
+        "lymphoma"
+      ],
+      "ta": [
+        "புற்றுநோய்",
+        "புற்று நோய்",
+        "கட்டி",
+        "புற்றுக்கட்டி"
+      ],
+      "hi": [
+        "कैंसर",
+        "कर्कट रोग",
+        "ट्यूमर",
+        "अर्बुद",
+        "ल्यूकेमिया"
+      ]
+    },
+    "infection": {
+      "en": [
+        "infection",
+        "infectious",
+        "sepsis",
+        "septic"
+      ],
+      "ta": [
+        "தொற்று",
+        "தொற்றுநோய்",
+        "நுண்ணுயிர் தொற்று"
+      ],
+      "hi": [
+        "संक्रमण",
+        "इन्फेक्शन",
+        "सेप्सिस"
+      ]
+    },
+    "thyroid disorder": {
+      "en": [
+        "thyroid disorder",
+        "hypothyroidism",
+        "hyperthyroidism",
+        "thyroid disease",
+        "goiter",
+        "goitre"
+      ],
+      "ta": [
+        "தைராய்டு கோளாறு",
+        "தைராய்டு நோய்",
+        "தைராய்டு குறைபாடு",
+        "ஹைப்பोதைராய்டிசம்",
+        "ஹைப்பர்தைராய்டிசம்"
+      ],
+      "hi": [
+        "थायराइड विकार",
+        "थायराइड रोग",
+        "थायरॉयड",
+        "हायपोथायरायडिज्म",
+        "हायपरथायरायडिज्म"
+      ]
+    },
+    "stroke": {
+      "en": [
+        "stroke",
+        "cerebrovascular accident",
+        "cva",
+        "brain attack",
+        "ischemic attack",
+        "ischaemic attack"
+      ],
+      "ta": [
+        "பக்கவாதம்",
+        "மூளை பக்கவாதம்"
+      ],
+      "hi": [
+        "स्ट्रोक",
+        "पक्षाघात",
+        "लकवा",
+        "दिमागी दौरा"
+      ]
+    }
+  },
+  "HALLUCINATION_PHRASES": [
+    "i think",
+    "i believe",
+    "it is likely",
+    "probably has",
+    "may indicate",
+    "could mean that the patient has",
+    "suggests the patient should",
+    "i recommend visiting",
+    "you should take"
+  ],
+  "CRITICAL_THRESHOLDS": {
+    "hemoglobin": {
+      "min": 7.0,
+      "max": 20.0,
+      "unit": "g/dL"
+    },
+    "haemoglobin": {
+      "min": 7.0,
+      "max": 20.0,
+      "unit": "g/dL"
+    },
+    "platelet": {
+      "min": 50000.0,
+      "max": 1000000.0,
+      "unit": "cells/cumm"
+    },
+    "platelets": {
+      "min": 50000.0,
+      "max": 1000000.0,
+      "unit": "cells/cumm"
+    },
+    "wbc": {
+      "min": 2000.0,
+      "max": 35000.0,
+      "unit": "cells/cumm"
+    },
+    "white blood": {
+      "min": 2000.0,
+      "max": 35000.0,
+      "unit": "cells/cumm"
+    },
+    "potassium": {
+      "min": 2.8,
+      "max": 6.2,
+      "unit": "mEq/L or mmol/L"
+    },
+    "sodium": {
+      "min": 120.0,
+      "max": 160.0,
+      "unit": "mEq/L or mmol/L"
+    },
+    "glucose": {
+      "min": 50.0,
+      "max": 350.0,
+      "unit": "mg/dL"
+    },
+    "blood sugar": {
+      "min": 50.0,
+      "max": 350.0,
+      "unit": "mg/dL"
+    },
+    "creatinine": {
+      "min": null,
+      "max": 4.0,
+      "unit": "mg/dL"
+    },
+    "calcium": {
+      "min": 6.5,
+      "max": 13.0,
+      "unit": "mg/dL"
+    },
+    "bilirubin": {
+      "min": null,
+      "max": 15.0,
+      "unit": "mg/dL"
+    }
+  },
+  "STANDARD_RANGES": {
+    "hemoglobin": {
+      "low": 12.0,
+      "high": 17.5,
+      "unit": "g/dl"
+    },
+    "haemoglobin": {
+      "low": 12.0,
+      "high": 17.5,
+      "unit": "g/dl"
+    },
+    "fasting glucose": {
+      "low": 70.0,
+      "high": 99.0,
+      "unit": "mg/dl"
+    },
+    "fasting blood sugar": {
+      "low": 70.0,
+      "high": 99.0,
+      "unit": "mg/dl"
+    },
+    "fbs": {
+      "low": 70.0,
+      "high": 99.0,
+      "unit": "mg/dl"
+    },
+    "hba1c": {
+      "low": 4.0,
+      "high": 5.6,
+      "unit": "%"
+    },
+    "total cholesterol": {
+      "low": null,
+      "high": 200.0,
+      "unit": "mg/dl"
+    },
+    "ldl": {
+      "low": null,
+      "high": 100.0,
+      "unit": "mg/dl"
+    },
+    "triglycerides": {
+      "low": null,
+      "high": 150.0,
+      "unit": "mg/dl"
+    },
+    "hdl": {
+      "low": 40.0,
+      "high": null,
+      "unit": "mg/dl"
+    },
+    "creatinine": {
+      "low": 0.6,
+      "high": 1.3,
+      "unit": "mg/dl"
+    },
+    "sodium": {
+      "low": 135.0,
+      "high": 145.0,
+      "unit": "mmol/l"
+    },
+    "potassium": {
+      "low": 3.5,
+      "high": 5.0,
+      "unit": "mmol/l"
+    }
+  },
+  "INDIC_ZERO_CODES": {
+    "0x0966": "Devanagari (Hindi, Marathi)",
+    "0x09E6": "Bengali",
+    "0x0A66": "Gurmukhi (Punjabi)",
+    "0x0AE6": "Gujarati",
+    "0x0B66": "Oriya",
+    "0x0BE6": "Tamil",
+    "0x0C66": "Telugu",
+    "0x0CE6": "Kannada",
+    "0x0D66": "Malayalam"
+  },
+  "LAB_VALUE_PATTERNS": [
+    "\\b\\d+\\.?\\d*\\s*(mg/dl|mmol/l|g/dl|iu/l|u/l|ng/ml|pg/ml|meq/l|mEq/L|%|cells/mm|mm/hr)\\b",
+    "\\b(hemoglobin|hematocrit|wbc|rbc|platelet|glucose|creatinine|bun|sodium|potassium|chloride|hba1c)\\b",
+    "\\b(normal|abnormal|high|low|elevated|decreased|within range)\\b"
+  ],
+  "MEDICINE_PATTERNS": [
+    "\\b\\w+(cillin|mycin|cycline|prazole|sartan|statin|olol|pril|dipine|mab|nib)\\b",
+    "\\b(tablet|capsule|syrup|injection|mg|mcg|ml)\\b",
+    "\\b(twice daily|once daily|od|bd|tds|qid|sos|prn)\\b"
+  ],
+  "LANGUAGE_FEATURE_TABLE": {
+    "note": "localized_critical_alert = build_critical_alert() in range_validator.py:256-265 has explicit branches for Tamil, Hindi, Telugu, else English. CONDITION_CONCEPTS only has en/ta/hi term lists. normalise_indic_digits covers 9 scripts via INDIC_ZERO_CODES.",
+    "rows": [
+      {
+        "language": "English",
+        "localized_critical_alert": "yes (default branch)",
+        "diagnosis_term_list": "yes (en key)",
+        "digit_normalisation": "yes (ASCII passthrough)"
+      },
+      {
+        "language": "Tamil",
+        "localized_critical_alert": "yes (explicit branch range_validator.py:260)",
+        "diagnosis_term_list": "yes (ta key safety_agent.py:30-93)",
+        "digit_normalisation": "yes (0x0BE6)"
+      },
+      {
+        "language": "Hindi",
+        "localized_critical_alert": "yes (explicit branch range_validator.py:261)",
+        "diagnosis_term_list": "yes (hi key safety_agent.py:31-93)",
+        "digit_normalisation": "yes (0x0966)"
+      },
+      {
+        "language": "Telugu",
+        "localized_critical_alert": "yes (explicit branch range_validator.py:263)",
+        "diagnosis_term_list": "no",
+        "digit_normalisation": "yes (0x0C66)"
+      },
+      {
+        "language": "Kannada",
+        "localized_critical_alert": "no (falls to English default)",
+        "diagnosis_term_list": "no",
+        "digit_normalisation": "yes (0x0CE6)"
+      },
+      {
+        "language": "Malayalam",
+        "localized_critical_alert": "no (falls to English default)",
+        "diagnosis_term_list": "no",
+        "digit_normalisation": "yes (0x0D66)"
+      },
+      {
+        "language": "Bengali",
+        "localized_critical_alert": "no (falls to English default)",
+        "diagnosis_term_list": "no",
+        "digit_normalisation": "yes (0x09E6)"
+      },
+      {
+        "language": "Marathi",
+        "localized_critical_alert": "no (falls to English default)",
+        "diagnosis_term_list": "no",
+        "digit_normalisation": "yes (0x0966 shared with Devanagari)"
+      },
+      {
+        "language": "Gujarati",
+        "localized_critical_alert": "no (falls to English default)",
+        "diagnosis_term_list": "no",
+        "digit_normalisation": "yes (0x0AE6)"
+      },
+      {
+        "language": "Punjabi",
+        "localized_critical_alert": "no (falls to English default)",
+        "diagnosis_term_list": "no",
+        "digit_normalisation": "yes (0x0A66)"
+      }
+    ]
+  }
+}

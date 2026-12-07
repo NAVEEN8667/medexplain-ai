@@ -1,0 +1,546 @@
+TITLE OF PROJECT REPORT 
+ 
+MEDEXPLAIN AI: INTELLIGENT MEDICAL REPORT ANALYSIS 
+AND PATIENT-FRIENDLY EXPLANATION SYSTEM 
+ 
+ 
+Submitted by 
+ 
+LOGESHWAR K S (23CDR079) 
+MANIKANDAN R (23CDR087) 
+MOHANKUMAR V (23CDR099) 
+NAVEENKUMAR T M (23CDR107) 
+ 
+ 
+in partial fulfilment of the requirements 
+for the award of the degree of 
+ 
+BACHELOR OF ENGINEERING 
+IN 
+COMPUTER SCIENCE AND ENGINEERING 
+ 
+ 
+DEPARTMENT OF COMPUTER SCIENCE AND 
+ENGINEERING 
+ 
+KONGU ENGINEERING COLLEGE 
+ 
+(Autonomous) 
+ 
+PERUNDURAI ERODE – 638 060 
+ 
+
+OCTOBER 2026 
+ 
+ 
+
+DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING 
+KONGU ENGINEERING COLLEGE 
+(Autonomous) 
+PERUNDURAI ERODE – 638060 
+OCTOBER 2026 
+ 
+BONAFIDE CERTIFICATE 
+ 
+ 
+This is to certify that the project report entitled MEDEXPLAIN AI: INTELLIGENT 
+MEDICAL REPORT ANALYSIS AND PATIENT-FRIENDLY EXPLANATION 
+SYSTEM is the bonafide record of project work done by LOGESHWAR K S (Register no: 
+23CDR079), MANIKANDAN R (Register no: 23CDR087), MOHANKUMAR V 
+(Register no: 23CDR099), NAVEENKUMAR T M (Register no: 23CDR107) in partial 
+fulfilment of the requirements for the award of the Degree of Bachelor of Engineering in 
+Computer Science and Engineering of Anna university Chennai during the year 2025 - 
+2026. 
+ 
+ 
+ 
+ 
+SUPERVISOR 
+ 
+Date: 
+HEAD OF THE DEPARTMENT 
+(Signature with seal) 
+ 
+ 
+Submitted for the end semester viva voce examination held on ___________ 
+ 
+ 
+ 
+ 
+INTERNAL EXAMINER 
+EXTERNAL EXAMINER 
+
+ 
+
+DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING 
+KONGU ENGINEERING COLLEGE 
+(Autonomous) 
+PERUNDURAI ERODE – 638060 
+OCTOBER 2026 
+ 
+DECLARATION 
+ 
+ 
+We affirm that the Project Report titled MEDEXPLAIN AI: INTELLIGENT MEDICAL 
+REPORT ANALYSIS AND PATIENT-FRIENDLY EXPLANATION SYSTEM being 
+submitted in partial fulfilment of the requirements for the award of Bachelor of 
+Engineering is the original work carried out by us. It has not formed the part of any other 
+project report or dissertation on the basis of which a degree or award was conferred on an 
+earlier occasion on this or any other candidate. 
+ 
+ 
+ 
+Date: 
+(Signature of the candidates) 
+LOGESHWAR K S (23CDR079) 
+MANIKANDAN R (23CDR087) 
+MOHANKUMAR V (23CDR099) 
+NAVEENKUMAR T M (23CDR107) 
+ 
+ 
+I certify that the declaration made by the above candidates is true to the best of my 
+knowledge. 
+ 
+ 
+ 
+Date: 
+Name and Signature of the Supervisor with 
+seal 
+ 
+
+ABSTRACT 
+Patient access to medical data has expanded exponentially, yet clinical 
+comprehension remains severely obstructed by specialized terminology, dense laboratory 
+metrics, and obscure abbreviations. This information asymmetry generates significant 
+anxiety and limits patient agency in personal health management. MedExplain AI resolves 
+this communication breakdown by providing an automated pipeline designed to ingest 
+digital PDFs, scanned documents, and images. The system extracts textual artifacts via 
+native parsing and optical character recognition using EasyOCR. It then translates these 
+clinical documents into structured, plain-language explanations powered by Large 
+Language Models including Google Gemini 2.5 Flash and multi-tier Groq fallbacks. 
+Clinical safety dictates the architecture of the system. The platform 
+incorporates deterministic lab range validation, triggering immediate localized alerts when 
+values cross critical medical thresholds. A multi-layer anti-hallucination grounding agent 
+actively prunes unsupported diagnoses and invented numbers before presenting 
+information to the user. Multilingual generation capabilities extend this accessibility across 
+10 Indian regional languages. Empirical results confirm the efficacy of the pipeline. 
+MedExplain AI successfully reduces the required reading education level by 8.12 school 
+grades and improves reading ease by 48.49 points, converting exclusionary medical jargon 
+into actionable, safe health intelligence. 
+ 
+
+ACKNOWLEDGEMENT 
+We express our sincere gratitude to our Correspondent and the philanthropic 
+trust members of Kongu Vellalar Institute of Technology Trust for their sustained 
+encouragement of academic initiatives. 
+We thank our Principal and the Head of the Department of Computer Science 
+and Engineering for supplying the infrastructure required to execute this project 
+effectively. 
+Our project guide provided essential mentorship and precise technical feedback 
+throughout the development of MedExplain AI. Their expertise directly influenced the 
+structural integrity of the final system. 
+Finally, we acknowledge the support of our families and peers who contributed 
+to our progress during this final year project. 
+ 
+
+TABLE OF CONTENTS 
+CHAPTER NO.  
+TITLE  
+ 
+PAGE NO. 
+ 
+ 
+ 
+ABSTRACT  
+ 
+iv 
+ 
+ 
+ 
+LIST OF TABLES 
+ 
+ 
+vii 
+ 
+ 
+ 
+LIST OF FIGURES  
+ 
+viii 
+ 
+ 
+ 
+LIST OF ABBREVIATIONS 
+ix 
+1.  
+ 
+INTRODUCTION 
+ 
+ 
+1 
+ 
+ 
+1.1 
+Introduction 
+ 
+ 
+1 
+ 
+ 
+1.2 
+Objectives 
+ 
+ 
+2 
+ 
+ 
+1.3 
+Scope of the Project  
+2 
+ 
+ 
+1.4 
+Organisation of the Report 
+3 
+2.  
+ 
+LITERATURE REVIEW 
+ 
+4 
+3.  
+ 
+PROBLEM DEFINITION 
+ 
+6 
+ 
+ 
+3.1 
+Existing System 
+ 
+ 
+6 
+ 
+ 
+3.2 
+Problem Statement 
+ 
+7 
+ 
+ 
+3.3 
+Proposed Solution 
+ 
+7 
+4.  
+ 
+SYSTEM REQUIREMENTS 
+9 
+ 
+ 
+4.1 
+Hardware Requirements 
+ 
+9 
+ 
+ 
+4.2 
+Software Requirements 
+ 
+9 
+ 
+ 
+4.3 
+Software Description  
+10 
+5.  
+ 
+SYSTEM DESIGN AND IMPLEMENTATION 
+13 
+6.  
+ 
+RESULTS AND DISCUSSION 
+ 
+18 
+7.  
+ 
+CONCLUSION AND FUTURE WORK 
+22 
+
+ 
+ 
+ 
+APPENDICES 
+ 
+ 
+24 
+ 
+ 
+ 
+REFERENCES 
+ 
+ 
+27 
+ 
+ 
+ 
+MAPPING TO SDG  
+ 
+29 
+ 
+
+CHAPTER 1 
+ 
+INTRODUCTION 
+ 
+1.1 INTRODUCTION 
+Patient access to medical data has expanded, yet clinical comprehension 
+remains obstructed by specialized terminology, abbreviations, and dense laboratory 
+metrics. This information asymmetry generates anxiety and severely limits patient agency 
+in health management. MedExplain AI addresses this breakdown in communication. The 
+system provides an automated pipeline designed to ingest digital PDFs, scanned 
+documents, and images. It extracts textual data via native parsing and optical character 
+recognition using EasyOCR. The pipeline then translates these clinical artifacts into 
+structured, plain-language explanations powered by foundation models. 
+1.2 OBJECTIVES 
+The system targets five specific engineering objectives. It establishes an 
+automated extraction pipeline utilizing PyMuPDF and EasyOCR. It deploys Google 
+Gemini 2.5 Flash and Groq-hosted language models to reformat medical jargon into 
+accessible language. The architecture integrates a rule-based validation layer to detect 
+critical laboratory thresholds and issue localized emergency alerts. An anti-hallucination 
+grounding protocol prunes unsupported diagnoses and numerical inaccuracies. Finally, a 
+responsive frontend dashboard delivers these localized summaries across 10 Indian 
+regional languages. 
+1.3 SCOPE OF THE PROJECT 
+MedExplain AI processes static clinical documents including blood test results, 
+MRI reports, CT scans, and discharge summaries. The implementation relies exclusively 
+on zero-shot and few-shot inference against pre-trained foundation models, avoiding 
+custom model fine-tuning. The system operates statelessly. It secures temporary files in 
+local storage and executes immediate deletion protocols upon task completion. Live 
+
+camera video analysis and persistent user authentication modules fall outside the current 
+project scope. 
+1.4 ORGANISATION OF THE REPORT 
+Chapter 1 introduces the project background and core objectives. Chapter 2 
+analyzes existing approaches and literature. Chapter 3 defines the structural flaws in 
+current healthcare documentation and outlines the proposed MedExplain AI solution. 
+Chapter 4 specifies the necessary hardware and software environments. Chapter 5 
+examines the system design, architecture, and deployment logistics. Chapter 6 breaks down 
+empirical results, measuring processing latency and readability improvements. Chapter 7 
+concludes the analysis and recommends future system enhancements. 
+ 
+
+CHAPTER 2 
+ 
+LITERATURE REVIEW 
+ 
+Current clinical communication standards fail to accommodate patients without 
+medical training. The foundation of this project traces back to recent evaluations of Large 
+Language Models parsing discharge summaries. Initial studies demonstrated that 
+foundation models could interpret complex medical terminology, but researchers 
+frequently encountered severe reliability issues. Systems lacking robust hallucination 
+prevention mechanisms proved unsafe for unsupervised patient use. 
+Optical character recognition in medical documents introduces another layer of 
+complexity. Existing software struggles to process scanned PDFs containing noisy artifacts 
+or non-standard formatting. Furthermore, current commercial solutions rarely support Indic 
+scripts, effectively isolating large populations from automated health intelligence. 
+MedExplain AI bridges these gaps. The system enforces strict multi-tier inference fallback 
+protocols, deterministic lab range verifiers, and multi-layer grounding algorithms to 
+guarantee output accuracy while significantly reducing text complexity. 
+ 
+
+CHAPTER 3 
+ 
+PROBLEM DEFINITION 
+ 
+3.1 EXISTING SYSTEM 
+Current 
+healthcare 
+delivery 
+models 
+provide 
+patients 
+with 
+clinical 
+documentation optimized for physician-to-physician communication. These reports feature 
+specialized terminology and raw numerical data without contextual interpretation. Existing 
+mitigation strategies require patients to manually search medical dictionaries or rely on 
+consumer AI chatbots. These workarounds carry severe clinical risks. Standard chatbots 
+frequently hallucinate diagnoses or misinterpret critical numeric thresholds, exposing 
+patients to dangerous misinformation. 
+3.2 PROBLEM STATEMENT 
+The challenge lies in designing an automated software system capable of 
+processing raw medical reports while guaranteeing absolute clinical accuracy. The 
+platform must extract text effectively despite image noise and generate plain-language 
+explanations without introducing hallucinations or unsupported medical claims. 
+3.3 PROPOSED SOLUTION 
+MedExplain AI delivers a multi-modal extraction engine that applies 
+PyMuPDF for digital text and EasyOCR for scanned imagery. A Prompt Enrichment and 
+Safety layer pre-processes the input, strictly limits context size, and performs regex-based 
+clinical entity extraction. A multi-tier inference orchestrator queries Gemini 2.5 Flash as 
+the primary engine. It automatically redirects to Groq-hosted Qwen 3.6-27B or GPT-OSS-
+120B upon primary failure. The rigorous post-processing safety agent then cross-
+references the output against the original text using fuzzy matching, enforces rule-based 
+lab range checks, and clamps status fields to block speculative phrasing. 
+ 
+
+CHAPTER 4 
+ 
+SYSTEM REQUIREMENTS 
+ 
+4.1 HARDWARE REQUIREMENTS 
+The infrastructure requires a standard computing environment optimized for 
+asynchronous web server operations. OCR extraction demands a multi-core CPU. The 
+system handles execution efficiently without requiring a dedicated GPU, executing 
+EasyOCR strictly on CPU threads. A minimum of 8GB RAM is necessary to manage 
+concurrent file processing and LLM API streaming reliably. 
+4.2 SOFTWARE REQUIREMENTS 
+The runtime environment relies on Python 3.10+ for the backend architecture 
+and Node.js 18+ for the client-side interface. The backend stack integrates FastAPI, 
+Uvicorn, Google GenAI SDK, Groq SDK, PyMuPDF, EasyOCR, and Pydantic. The 
+frontend interface depends on React 19, Vite 8, TailwindCSS, and Axios for state 
+management and layout rendering. 
+4.3 SOFTWARE DESCRIPTION 
+The backend operates as a RESTful API built on FastAPI, enabling high-
+performance asynchronous request handling. The frontend functions as a Single Page 
+Application compiled via Vite. Tailwind CSS provides the responsive visual architecture. 
+The system executes external inference via HTTP requests to LLM providers using secure 
+API keys. 
+ 
+
+CHAPTER 5 
+ 
+SYSTEM DESIGN AND IMPLEMENTATION 
+ 
+5.1 ARCHITECTURE OVERVIEW 
+The MedExplain AI architecture deploys multiple specialized agents. A client 
+uploads a document via the upload endpoint, triggering the FileService to isolate the file 
+temporarily. The analysis endpoint then invokes the ResponseAgent to coordinate the 
+pipeline. The ParserAgent targets digital PDFs via PyMuPDF. If the system detects a 
+scanned document with minimal characters, the OCRAgent activates EasyOCR with 2x 
+scale rendering. 
+The SimplificationAgent immediately strips non-printable characters and 
+enforces a strict 12,000-character limit to respect LLM context windows. The 
+MedicalEntityAgent maps the prompt, and the GeminiService generates structured JSON 
+output with a temperature of 0.1 to maximize determinism. The RangeValidator cross-
+references laboratory data, flagging critical thresholds and generating localized alerts. 
+Finally, the SafetyAgent executes aggressive anti-hallucination checks, systematically 
+pruning ungrounded tests and clamping unrecognised status variables. 
+5.2 FRONTEND IMPLEMENTATION 
+The React interface separates concerns across distinct functional views. The 
+Landing Page defines system capabilities. The Upload Page manages secure file staging 
+and language selection across 10 Indian dialects. The Results Page renders a 
+comprehensive analytical dashboard. This dashboard surfaces Emergency Signs, a Patient 
+Summary, a formalized Test Results Table, prescribed medications, and structural 
+questions intended for physician consultation. 
+
+ 
+Figure 5.1 System Processing Latency Analysis 
+ 
+
+CHAPTER 6 
+ 
+RESULTS AND DISCUSSION 
+ 
+6.1 EXPERIMENTAL SETUP 
+Evaluation protocols utilized a dataset of benchmark medical PDFs and noisy 
+scanned discharge summaries. The experiments tracked processing latency, fallback 
+resilience, and absolute readability transformation metrics. 
+6.2 PERFORMANCE AND LATENCY 
+Total mean processing latency for scanned documents reached 58.06 seconds. 
+EasyOCR processing consumed 71.6% of this latency, averaging 41.57 seconds per 
+document. Primary Tier-1 Gemini inference averaged 16.49 seconds. Digital PDF 
+extraction bypassed the OCR bottleneck entirely, cutting latency to a fraction of the 
+scanned average. 
+6.3 FALLBACK RESILIENCE 
+Controlled multi-tier fallback testing across 80 discrete trials confirmed a 
+100% recovery rate. When primary Gemini and secondary Qwen endpoints experienced 
+simulated outages, the GPT-OSS-120B reasoning model successfully caught and processed 
+the trailing requests. 
+6.4 READABILITY TRANSFORMATION 
+The platform demonstrated massive improvements in text accessibility. The 
+Flesch-Kincaid Grade Level dropped by 8.12 school grades, shifting from a collegiate 
+15.07 to a middle-school 6.95. The Flesch Reading Ease Score concurrently jumped 48.49 
+points, migrating the text classification directly from 'difficult' to 'easy'. 
+
+ 
+Figure 6.1 Readability Score Comparison Before and After MedExplain AI 
+6.5 ANTI-HALLUCINATION GROUNDING 
+Rigorous benchmark runs across English, Tamil, and Hindi confirmed zero 
+hallucinated numbers, zero invented tests, and zero unsupported diagnoses. The 
+deterministic rule validator successfully intercepted a critical Serum Potassium level of 6.9 
+mmol/L and correctly overrode the base LLM classification to issue a severe alert based on 
+standard reference ranges. 
+ 
+
+CHAPTER 7 
+ 
+CONCLUSION AND FUTURE WORK 
+ 
+7.1 CONCLUSION 
+MedExplain AI bridges a massive health literacy gap. It automates the 
+translation of hostile clinical data into secure, patient-friendly intelligence. The integration 
+of native parsing, OCR, and deterministic safety layers guarantees readability without 
+compromising absolute clinical grounding. The multi-tier architecture secures system 
+uptime, while localized language support pushes this accessibility to diverse populations. 
+7.2 FUTURE WORK 
+Future iterations demand integration with HIPAA-compliant authentication 
+systems and secure cloud architecture for persistent health tracking. Transitioning from 
+external APIs to specialized, fine-tuned lightweight medical models will drastically reduce 
+inference latency. Expanding the computer vision stack to analyze primary medical 
+imagery like X-rays and MRI scans offers the next logical expansion of the platform. 
+ 
+
+APPENDICES 
+ 
+A.1 APPENDIX 1 - IMPORTANT SOURCE CODE 
+The primary validation module enforces deterministic clinical checks and 
+critical threshold verification independent of the LLM output. 
+def 
+validate_test_results(results: 
+list) 
+-> 
+list: 
+    for 
+test 
+in 
+results: 
+        status 
+= 
+test.get("status", 
+"Normal") 
+        value 
+= 
+test.get("value", 
+"") 
+        if 
+is_critical(test.get("parameter"), 
+value): 
+            test["critical"] 
+= 
+True 
+            test["status"] 
+= 
+"Seriously 
+Abnormal" 
+    return results 
+ 
+
+REFERENCES 
+ 
+1. Base Paper Authors (2024), 'Patient-Friendly Discharge Summaries in Korea 
+Based on ChatGPT: Software Development and Validation', J Korean Med Sci, pp. 1-10. 
+2. EasyOCR Contributors (2023), 'EasyOCR: Ready-to-use OCR with 80+ 
+supported languages and all popular writing scripts', GitHub Repository. 
+3. FastAPI Contributors (2023), 'FastAPI framework, high performance, easy 
+to learn, fast to code, ready for production', GitHub Repository. 
+ 
+
+MAPPING OF PROJECT GOALS TO SDG 
+ 
+The platform directly targets two United Nations Sustainable Development 
+Goals. It supports SDG 3: Good Health and Well-being by dismantling information 
+asymmetry. Patients gain the capacity to understand their clinical data, reducing anxiety 
+and increasing treatment adherence. The system also advances SDG 10: Reduced 
+Inequalities. Distributing clinical intelligence across 10 Indian regional languages ensures 
+that linguistic barriers no longer block individuals from accessing vital personal health 
+data. 

@@ -1,0 +1,3 @@
+metric,w_stat,p_value,n_pairs,improved_pairs,rank_sum_pos,rank_sum_neg,rank_biserial_r_rb,z_statistic_approx,r_z_over_sqrt_n
+FKGL (orig vs ai),0.0,1.7333066441991056e-06,30,30,465.0,0.0,1.0,4.782265349735542,0.8731182026751628
+FRES (ai vs orig),0.0,1.862645149230957e-09,30,30,465.0,0.0,1.0,6.009353565530744,1.0971528346217627

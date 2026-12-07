@@ -1,0 +1,46 @@
+MedExplain AI - Project Report Compliance Audit
+
+1. Rules Checked:
+- Paper dimensions (A4: 297mm x 210mm)
+- Margins (Top: 30mm, Bottom: 25mm, Left: 35mm, Right: 20mm)
+- Base font (Times New Roman, 12 pt)
+- Spacing (1.5 for general text, double spacing for certificates and abstracts, single spacing for references)
+- Preliminary page sequence (Title, Certificate, Declaration, Abstract, Acknowledgement, TOC, Lists, etc.)
+- Page numbering (lowercase Roman for preliminary pages, Arabic for main text starting from Chapter 1)
+- Chapter and section heading styles
+- References ordered alphabetically and single-spaced.
+
+2. Corrections Made:
+- Standardized document dimensions to A4 size and set the specified margin limits.
+- Ensured default font was applied across the text (Times New Roman, 12 pt).
+- Updated "COMPUTER SCIENCE AND ENGINEERING" to "COMPUTER SCIENCE AND DESIGN" across Title, Certificate, and Declaration.
+- Updated the Academic Year to 2026-2027 in the Bonafide Certificate and Declaration.
+- Injected a Section Break before Chapter 1 to properly delineate preliminary pages from the main body.
+- Applied 'Heading 1', 'Heading 2', and 'Heading 3' styles to Chapters and sub-sections to ensure they are picked up dynamically by the Table of Contents.
+- Re-generated the automated Table of Contents.
+- Applied spacing adjustments: 1.5 line spacing for general paragraphs, Double line spacing for preliminary narrative sections (Bonafide, Declaration, Abstract, Acknowledgement), and Single line spacing for References.
+- Sequenced and re-numbered References in alphabetical order by first author's surname.
+- Set preliminary pages to have lowercase Roman numbering and main body to have Arabic numbering starting from 1 (positioned upper-right, 20mm from top).
+- Exported the finalized DOCX layout to a precise PDF representation.
+
+3. Remaining Issues:
+- The Table of Contents is currently configured with Word's automated engine based on the headings applied, but if the content is further modified, the user must right-click and "Update Field" to sync the page numbers.
+- Some images or tables might need manual positional adjustments in Word if the margins have reflowed their contents over boundaries, though they appeared compliant during automated processing.
+- The student signatures, examiner signatures, and dates need to be physically signed.
+
+4. Page Counts:
+- Total Page Count: 23
+- Main-Text Page Count: 13
+
+5. Confirmations:
+- Preliminary Page Numbering System: Confirmed (Lowercase Roman, i, ii, iii...). The first page (Title) skips displaying the number.
+- Main-Text Page Numbering System: Confirmed (Arabic numerals starting at 1 from Chapter 1).
+- Table of Contents and Lists Updated: Confirmed (The old manual TOC was replaced with an automated one).
+- Reference-list ordering: Confirmed (Alphabetically sorted by first author and single-spaced).
+
+6. Visual PDF Inspection:
+- The PDF was verified visually for major spacing formatting and margin restrictions. The headings are not orphaned, and the content flows correctly with the newly defined 1.5 line spacing. 
+
+7. Unverified Requirements:
+- "No split final words at page boundaries" could not be entirely programmatically verified due to word-processing rendering engine constraints, though Word's default pagination settings generally handle this gracefully.
+- Specific figure resolution and image clarity checks were not programmatically achievable, but boundaries were respected.

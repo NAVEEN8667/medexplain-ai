@@ -1,0 +1,1003 @@
+{
+  "n": 30,
+  "unique": 30,
+  "errors": 0,
+  "tiers": {
+    "gemini": 14,
+    "gpt-oss": 16
+  },
+  "metrics": {
+    "ocr_s": {
+      "n": 30,
+      "mean": 32.626333333333335,
+      "sd": 18.50515072441544,
+      "median": 18.42,
+      "q1": 15.219999999999999,
+      "q3": 51.5925,
+      "iqr": 36.3725,
+      "min": 13.9,
+      "max": 56.05
+    },
+    "clean_s": {
+      "n": 30,
+      "mean": 0.0,
+      "sd": 0.0,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "iqr": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "llm_s": {
+      "n": 30,
+      "mean": 14.769333333333334,
+      "sd": 4.766466871465867,
+      "median": 15.07,
+      "q1": 11.235000000000001,
+      "q3": 18.8625,
+      "iqr": 7.6274999999999995,
+      "min": 5.63,
+      "max": 23.71
+    },
+    "total_s": {
+      "n": 30,
+      "mean": 47.397,
+      "sd": 19.83115419980773,
+      "median": 35.855000000000004,
+      "q1": 31.142500000000002,
+      "q3": 68.155,
+      "iqr": 37.0125,
+      "min": 19.54,
+      "max": 76.0
+    },
+    "fkgl_orig": {
+      "n": 30,
+      "mean": 13.289333333333333,
+      "sd": 0.7373154162151403,
+      "median": 13.175,
+      "q1": 12.8325,
+      "q3": 13.764999999999999,
+      "iqr": 0.9324999999999992,
+      "min": 11.73,
+      "max": 14.68
+    },
+    "fkgl_ai": {
+      "n": 30,
+      "mean": 9.742666666666667,
+      "sd": 0.7485707454339505,
+      "median": 9.82,
+      "q1": 9.38,
+      "q3": 10.022499999999999,
+      "iqr": 0.6424999999999983,
+      "min": 8.31,
+      "max": 12.13
+    },
+    "fres_orig": {
+      "n": 30,
+      "mean": 24.302333333333333,
+      "sd": 4.417596228355598,
+      "median": 23.115000000000002,
+      "q1": 21.08,
+      "q3": 26.0525,
+      "iqr": 4.9725,
+      "min": 18.08,
+      "max": 34.43
+    },
+    "fres_ai": {
+      "n": 30,
+      "mean": 47.370333333333335,
+      "sd": 5.109747603816909,
+      "median": 46.57,
+      "q1": 45.58,
+      "q3": 50.46,
+      "iqr": 4.880000000000003,
+      "min": 31.33,
+      "max": 57.33
+    }
+  },
+  "paired": {
+    "fkgl": {
+      "difference": {
+        "n": 30,
+        "mean": -3.546666666666667,
+        "sd": 0.9345378106530682,
+        "median": -3.375,
+        "q1": -4.282500000000001,
+        "q3": -2.9625000000000004,
+        "iqr": 1.3200000000000003,
+        "min": -5.41,
+        "max": -1.87
+      },
+      "positive": 0,
+      "negative": 30,
+      "zeros": 0,
+      "ties": {
+        "3.0": 2
+      },
+      "W": 0,
+      "asymptotic_two_sided_no_continuity": 1.7333066441991105e-06,
+      "extreme_sign_permutation_p": 1.862645149230957e-09
+    },
+    "fres": {
+      "difference": {
+        "n": 30,
+        "mean": 23.068,
+        "sd": 5.768707140162822,
+        "median": 23.115000000000002,
+        "q1": 20.2525,
+        "q3": 27.267500000000002,
+        "iqr": 7.015000000000001,
+        "min": 12.62,
+        "max": 34.78
+      },
+      "positive": 30,
+      "negative": 0,
+      "zeros": 0,
+      "ties": {},
+      "W": 0,
+      "asymptotic_two_sided_no_continuity": 1.7343976283205829e-06,
+      "extreme_sign_permutation_p": 1.862645149230957e-09
+    }
+  },
+  "saved_safety": {
+    "testing/measured/ai": [
+      {
+        "file": "med_doc_discharge_summary_200013_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": "not recorded",
+        "tests": 0
+      },
+      {
+        "file": "med_doc_discharge_summary_200014_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": "not recorded",
+        "tests": 0
+      },
+      {
+        "file": "med_doc_discharge_summary_200016_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 1
+        },
+        "retry": "not recorded",
+        "tests": 0
+      },
+      {
+        "file": "med_doc_discharge_summary_200017_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": "not recorded",
+        "tests": 0
+      },
+      {
+        "file": "med_doc_discharge_summary_200045_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": "not recorded",
+        "tests": 0
+      },
+      {
+        "file": "med_doc_discharge_summary_200048_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": "not recorded",
+        "tests": 0
+      },
+      {
+        "file": "med_doc_discharge_summary_200053_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 1
+        },
+        "retry": "not recorded",
+        "tests": 1
+      },
+      {
+        "file": "med_doc_discharge_summary_200058_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": "not recorded",
+        "tests": 0
+      },
+      {
+        "file": "med_doc_discharge_summary_200072_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 1
+        },
+        "retry": "not recorded",
+        "tests": 0
+      },
+      {
+        "file": "med_doc_discharge_summary_200102_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 2
+        },
+        "retry": "not recorded",
+        "tests": 0
+      },
+      {
+        "file": "med_doc_discharge_summary_200112_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": "not recorded",
+        "tests": 0
+      },
+      {
+        "file": "med_doc_discharge_summary_200115_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": "not recorded",
+        "tests": 0
+      },
+      {
+        "file": "med_doc_discharge_summary_200120_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": "not recorded",
+        "tests": 0
+      },
+      {
+        "file": "med_doc_discharge_summary_200126_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": "not recorded",
+        "tests": 2
+      },
+      {
+        "file": "med_doc_discharge_summary_200141_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": "not recorded",
+        "tests": 0
+      },
+      {
+        "file": "med_doc_discharge_summary_200215_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": "not recorded",
+        "tests": 0
+      },
+      {
+        "file": "med_doc_discharge_summary_200217_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": "not recorded",
+        "tests": 0
+      },
+      {
+        "file": "med_doc_discharge_summary_200259_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": "not recorded",
+        "tests": 0
+      },
+      {
+        "file": "med_doc_discharge_summary_200280_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": "not recorded",
+        "tests": 0
+      },
+      {
+        "file": "med_doc_discharge_summary_200288_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": "not recorded",
+        "tests": 0
+      },
+      {
+        "file": "med_doc_discharge_summary_200303_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": "not recorded",
+        "tests": 0
+      },
+      {
+        "file": "med_doc_discharge_summary_200309_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": "not recorded",
+        "tests": 0
+      },
+      {
+        "file": "med_doc_discharge_summary_200328_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": "not recorded",
+        "tests": 0
+      },
+      {
+        "file": "med_doc_discharge_summary_200333_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 2
+        },
+        "retry": "not recorded",
+        "tests": 0
+      },
+      {
+        "file": "med_doc_discharge_summary_200347_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": "not recorded",
+        "tests": 0
+      },
+      {
+        "file": "med_doc_discharge_summary_200360_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": "not recorded",
+        "tests": 0
+      },
+      {
+        "file": "med_doc_discharge_summary_200367_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": "not recorded",
+        "tests": 0
+      },
+      {
+        "file": "med_doc_discharge_summary_200378_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": "not recorded",
+        "tests": 0
+      },
+      {
+        "file": "med_doc_discharge_summary_200380_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": "not recorded",
+        "tests": 0
+      },
+      {
+        "file": "med_doc_discharge_summary_200457_noisy.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": "not recorded",
+        "tests": 0
+      }
+    ],
+    "testing/outputs": [
+      {
+        "file": "r1_en.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": 0,
+        "tests": 4
+      },
+      {
+        "file": "r2_en.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": 0,
+        "tests": 4
+      },
+      {
+        "file": "r2_en_run2.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": 0,
+        "tests": 4
+      },
+      {
+        "file": "r2_en_run3.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": 0,
+        "tests": 4
+      },
+      {
+        "file": "r3_en.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": 0,
+        "tests": 6
+      },
+      {
+        "file": "r3_hi.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": 0,
+        "tests": 6
+      },
+      {
+        "file": "r3_ta.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": 0,
+        "tests": 6
+      },
+      {
+        "file": "r3_ta_run2.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": 0,
+        "tests": 6
+      },
+      {
+        "file": "r3_ta_run3.json",
+        "counts": {
+          "unsupported_numbers": 0,
+          "invented_tests": 0,
+          "unsupported_diagnoses": 0
+        },
+        "retry": 0,
+        "tests": 6
+      }
+    ]
+  },
+  "image_count": 500,
+  "seed_matches_csv": true,
+  "binary_status": {
+    "n": 14,
+    "llm_status": 12,
+    "final_status": 14
+  },
+  "status_csv_json_mismatches": [
+    [
+      "r3",
+      "HbA1c",
+      "value",
+      "7.20%",
+      "7.2 %"
+    ]
+  ],
+  "event_columns": [
+    "filename",
+    "timestamp",
+    "gemini_error_code",
+    "gemini_error_message",
+    "qwen_error",
+    "tier_answered",
+    "recovered"
+  ],
+  "event_count": 16,
+  "ocr_share_percent": 68.83628359038194,
+  "sample_image_sizes": {
+    "(1654, 2339)": 30
+  },
+  "safety_counter_keys_complete": true,
+  "fault_scenarios": [
+    {
+      "scenario": 1,
+      "name": "No injected failure (Gemini succeeds)",
+      "expected_tier": "gemini",
+      "actual_tier": "gemini",
+      "calls": {
+        "gemini": 2,
+        "qwen": 0,
+        "gpt-oss": 0
+      },
+      "latency_s": 0.0698,
+      "status": "PASS",
+      "detail": "Gemini answered directly without fallback"
+    },
+    {
+      "scenario": 2,
+      "name": "Gemini 503 UNAVAILABLE -> Qwen fallback",
+      "expected_tier": "qwen",
+      "actual_tier": "qwen",
+      "calls": {
+        "gemini": 2,
+        "qwen": 2,
+        "gpt-oss": 0
+      },
+      "latency_s": 0.0253,
+      "status": "PASS",
+      "detail": "Failed over cleanly from Gemini to Qwen"
+    },
+    {
+      "scenario": 3,
+      "name": "Gemini 429 RESOURCE_EXHAUSTED -> Qwen fallback",
+      "expected_tier": "qwen",
+      "actual_tier": "qwen",
+      "calls": {
+        "gemini": 2,
+        "qwen": 2,
+        "gpt-oss": 0
+      },
+      "latency_s": 0.0186,
+      "status": "PASS",
+      "detail": "Failed over cleanly on quota exhaustion to Qwen"
+    },
+    {
+      "scenario": 4,
+      "name": "Gemini TimeoutError -> Qwen fallback",
+      "expected_tier": "qwen",
+      "actual_tier": "qwen",
+      "calls": {
+        "gemini": 2,
+        "qwen": 2,
+        "gpt-oss": 0
+      },
+      "latency_s": 0.0202,
+      "status": "PASS",
+      "detail": "Failed over cleanly on timeout to Qwen"
+    },
+    {
+      "scenario": 5,
+      "name": "Gemini invalid JSON -> Qwen fallback",
+      "expected_tier": "qwen",
+      "actual_tier": "qwen",
+      "calls": {
+        "gemini": 2,
+        "qwen": 2,
+        "gpt-oss": 0
+      },
+      "latency_s": 0.0192,
+      "status": "PASS",
+      "detail": "Failed over cleanly on non-JSON response to Qwen"
+    },
+    {
+      "scenario": 6,
+      "name": "Gemini 503 + Qwen 404 -> GPT-OSS fallback",
+      "expected_tier": "gpt-oss",
+      "actual_tier": "gpt-oss",
+      "calls": {
+        "gemini": 2,
+        "qwen": 2,
+        "gpt-oss": 2
+      },
+      "latency_s": 0.0209,
+      "status": "PASS",
+      "detail": "Simulated exact production failure; recovered at Tier 3 GPT-OSS"
+    },
+    {
+      "scenario": 7,
+      "name": "Gemini 503 + Qwen 429 -> GPT-OSS fallback",
+      "expected_tier": "gpt-oss",
+      "actual_tier": "gpt-oss",
+      "calls": {
+        "gemini": 2,
+        "qwen": 2,
+        "gpt-oss": 2
+      },
+      "latency_s": 0.021,
+      "status": "PASS",
+      "detail": "Failed over cleanly through Qwen rate limit to GPT-OSS"
+    },
+    {
+      "scenario": 8,
+      "name": "Gemini 500 + Qwen 500 -> GPT-OSS fallback",
+      "expected_tier": "gpt-oss",
+      "actual_tier": "gpt-oss",
+      "calls": {
+        "gemini": 2,
+        "qwen": 2,
+        "gpt-oss": 2
+      },
+      "latency_s": 0.0186,
+      "status": "PASS",
+      "detail": "Failed over cleanly on server errors to GPT-OSS"
+    },
+    {
+      "scenario": 9,
+      "name": "All three tiers fail -> /api/analyze clean error",
+      "expected_tier": "none (HTTP 500)",
+      "actual_tier": "HTTP 500",
+      "calls": {
+        "gemini": 1,
+        "qwen": 1,
+        "gpt-oss": 1
+      },
+      "latency_s": 0.0459,
+      "status": "PASS",
+      "detail": "FastAPI returned clean error response: status 500, detail: All AI providers failed. Groq reasoning error: Groq (gpt-oss..."
+    }
+  ],
+  "retry_records": [
+    {
+      "filename": "med_doc_discharge_summary_200016_noisy",
+      "tier_used": "qwen",
+      "retry_count": 0,
+      "flags_before": [],
+      "flags_after": [],
+      "flag_disappeared": "N/A (clean in attempt 0)"
+    },
+    {
+      "filename": "med_doc_discharge_summary_200053_noisy",
+      "tier_used": "qwen",
+      "retry_count": 1,
+      "flags_before": [
+        "infection"
+      ],
+      "flags_after": [
+        "infection",
+        "infection"
+      ],
+      "flag_disappeared": "no"
+    },
+    {
+      "filename": "med_doc_discharge_summary_200072_noisy",
+      "tier_used": "gpt-oss",
+      "retry_count": 1,
+      "flags_before": [
+        "infection"
+      ],
+      "flags_after": [],
+      "flag_disappeared": "yes"
+    },
+    {
+      "filename": "med_doc_discharge_summary_200102_noisy",
+      "tier_used": "gpt-oss",
+      "retry_count": 1,
+      "flags_before": [
+        "infection",
+        "infection"
+      ],
+      "flags_after": [
+        "infection"
+      ],
+      "flag_disappeared": "partial"
+    },
+    {
+      "filename": "med_doc_discharge_summary_200333_noisy",
+      "tier_used": "gpt-oss",
+      "retry_count": 1,
+      "flags_before": [
+        "infection",
+        "infection"
+      ],
+      "flags_after": [
+        "infection"
+      ],
+      "flag_disappeared": "partial"
+    }
+  ],
+  "rule_key_counts": [
+    13,
+    13
+  ],
+  "grounding_recheck": [
+    {
+      "file": "med_doc_discharge_summary_200013_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 0
+      }
+    },
+    {
+      "file": "med_doc_discharge_summary_200014_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 0
+      }
+    },
+    {
+      "file": "med_doc_discharge_summary_200016_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 1
+      }
+    },
+    {
+      "file": "med_doc_discharge_summary_200017_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 0
+      }
+    },
+    {
+      "file": "med_doc_discharge_summary_200045_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 0
+      }
+    },
+    {
+      "file": "med_doc_discharge_summary_200048_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 0
+      }
+    },
+    {
+      "file": "med_doc_discharge_summary_200053_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 1
+      }
+    },
+    {
+      "file": "med_doc_discharge_summary_200058_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 0
+      }
+    },
+    {
+      "file": "med_doc_discharge_summary_200072_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 1
+      }
+    },
+    {
+      "file": "med_doc_discharge_summary_200102_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 2
+      }
+    },
+    {
+      "file": "med_doc_discharge_summary_200112_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 0
+      }
+    },
+    {
+      "file": "med_doc_discharge_summary_200115_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 0
+      }
+    },
+    {
+      "file": "med_doc_discharge_summary_200120_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 0
+      }
+    },
+    {
+      "file": "med_doc_discharge_summary_200126_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 0
+      }
+    },
+    {
+      "file": "med_doc_discharge_summary_200141_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 0
+      }
+    },
+    {
+      "file": "med_doc_discharge_summary_200215_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 0
+      }
+    },
+    {
+      "file": "med_doc_discharge_summary_200217_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 0
+      }
+    },
+    {
+      "file": "med_doc_discharge_summary_200259_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 0
+      }
+    },
+    {
+      "file": "med_doc_discharge_summary_200280_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 0
+      }
+    },
+    {
+      "file": "med_doc_discharge_summary_200288_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 0
+      }
+    },
+    {
+      "file": "med_doc_discharge_summary_200303_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 0
+      }
+    },
+    {
+      "file": "med_doc_discharge_summary_200309_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 0
+      }
+    },
+    {
+      "file": "med_doc_discharge_summary_200328_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 0
+      }
+    },
+    {
+      "file": "med_doc_discharge_summary_200333_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 2
+      }
+    },
+    {
+      "file": "med_doc_discharge_summary_200347_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 0
+      }
+    },
+    {
+      "file": "med_doc_discharge_summary_200360_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 0
+      }
+    },
+    {
+      "file": "med_doc_discharge_summary_200367_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 0
+      }
+    },
+    {
+      "file": "med_doc_discharge_summary_200378_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 0
+      }
+    },
+    {
+      "file": "med_doc_discharge_summary_200380_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 0
+      }
+    },
+    {
+      "file": "med_doc_discharge_summary_200457_noisy.json",
+      "counts": {
+        "unsupported_numbers": 0,
+        "invented_tests": 0,
+        "unsupported_diagnoses": 0
+      }
+    }
+  ]
+}

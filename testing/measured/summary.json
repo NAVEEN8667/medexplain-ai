@@ -1,0 +1,79 @@
+{
+  "n_attempted": 30,
+  "n_succeeded": 30,
+  "success_rate_percent": 100.0,
+  "tier_distribution": {
+    "gemini": 14,
+    "qwen": 0,
+    "gpt-oss": 16
+  },
+  "metrics": {
+    "ocr_s": {
+      "mean": 32.63,
+      "sd": 18.51,
+      "median": 18.42,
+      "min": 13.9,
+      "max": 56.05
+    },
+    "clean_s": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "llm_s": {
+      "mean": 14.77,
+      "sd": 4.77,
+      "median": 15.07,
+      "min": 5.63,
+      "max": 23.71
+    },
+    "total_s": {
+      "mean": 47.4,
+      "sd": 19.83,
+      "median": 35.86,
+      "min": 19.54,
+      "max": 76.0
+    },
+    "fkgl_orig": {
+      "mean": 13.29,
+      "sd": 0.74,
+      "median": 13.18,
+      "min": 11.73,
+      "max": 14.68
+    },
+    "fkgl_ai": {
+      "mean": 9.74,
+      "sd": 0.75,
+      "median": 9.82,
+      "min": 8.31,
+      "max": 12.13
+    },
+    "fres_orig": {
+      "mean": 24.3,
+      "sd": 4.42,
+      "median": 23.12,
+      "min": 18.08,
+      "max": 34.43
+    },
+    "fres_ai": {
+      "mean": 47.37,
+      "sd": 5.11,
+      "median": 46.57,
+      "min": 31.33,
+      "max": 57.33
+    }
+  },
+  "statistical_tests": {
+    "wilcoxon_fkgl": {
+      "statistic": 0.0,
+      "p_value": 1.7333066441991056e-06
+    },
+    "wilcoxon_fres": {
+      "statistic": 0.0,
+      "p_value": 1.862645149230957e-09
+    }
+  },
+  "note": "Original-text scores are computed on raw OCR output, which may contain OCR noise."
+}

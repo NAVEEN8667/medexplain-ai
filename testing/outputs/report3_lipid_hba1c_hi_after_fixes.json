@@ -1,0 +1,142 @@
+{
+  "success": true,
+  "data": {
+    "summary": "यह रिपोर्ट आपके लिपिड प्रोफाइल और HbA1c के परिणामों को दर्शाती है। आपके कुल कोलेस्ट्रॉल, एलडीएल कोलेस्ट्रॉल, ट्राइग्लिसराइड्स और HbA1c का स्तर संदर्भ सीमा से अधिक है, जबकि एचडीएल कोलेस्ट्रॉल का स्तर संदर्भ सीमा से कम है। आपको मेटफॉर्मिन और एटोरवास्टेटिन दवाएं भी निर्धारित की गई हैं।",
+    "medical_terms": [
+      {
+        "term": "Total Cholesterol",
+        "simple_explanation": "यह आपके रक्त में सभी प्रकार के कोलेस्ट्रॉल का कुल माप है।",
+        "importance": "यह आपके रक्त में कुल कोलेस्ट्रॉल के स्तर को मापता है।"
+      },
+      {
+        "term": "LDL Cholesterol",
+        "simple_explanation": "इसे अक्सर \"खराब\" कोलेस्ट्रॉल कहा जाता है क्योंकि उच्च स्तर धमनियों में जमा हो सकता है।",
+        "importance": "यह आपके रक्त में एलडीएल कोलेस्ट्रॉल के स्तर को मापता है।"
+      },
+      {
+        "term": "HDL Cholesterol",
+        "simple_explanation": "इसे अक्सर \"अच्छा\" कोलेस्ट्रॉल कहा जाता है क्योंकि यह धमनियों से अतिरिक्त कोलेस्ट्रॉल को हटाने में मदद करता है।",
+        "importance": "यह आपके रक्त में एचडीएल कोलेस्ट्रॉल के स्तर को मापता है।"
+      },
+      {
+        "term": "Triglycerides",
+        "simple_explanation": "ये एक प्रकार के वसा होते हैं जो आपके रक्त में पाए जाते हैं और ऊर्जा के लिए उपयोग किए जाते हैं।",
+        "importance": "यह आपके रक्त में ट्राइग्लिसराइड्स के स्तर को मापता है।"
+      },
+      {
+        "term": "HbA1c",
+        "simple_explanation": "यह पिछले 2-3 महीनों में आपके औसत रक्त शर्करा के स्तर को दर्शाता है।",
+        "importance": "यह आपके रक्त में पिछले कुछ महीनों के औसत शर्करा स्तर को मापता है।"
+      },
+      {
+        "term": "Fasting Blood Sugar",
+        "simple_explanation": "यह कई घंटों तक कुछ भी न खाने के बाद आपके रक्त में शर्करा का स्तर है।",
+        "importance": "यह उपवास के बाद आपके रक्त शर्करा के स्तर को मापता है।"
+      }
+    ],
+    "test_results": [
+      {
+        "parameter": "Total Cholesterol",
+        "value": "238 mg/dL",
+        "normal_range": "< 200 mg/dL",
+        "status": "Mildly Abnormal",
+        "meaning": "आपका मान संदर्भ सीमा से अधिक है। आपके डॉक्टर आपको इसका मतलब समझा सकते हैं।",
+        "llm_status": "Seriously Abnormal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "report_range"
+      },
+      {
+        "parameter": "LDL Cholesterol",
+        "value": "128 mg/dL",
+        "normal_range": "< 100 mg/dL",
+        "status": "Mildly Abnormal",
+        "meaning": "आपका मान संदर्भ सीमा से अधिक है। आपके डॉक्टर आपको इसका मतलब समझा सकते हैं।",
+        "llm_status": "Seriously Abnormal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "report_range"
+      },
+      {
+        "parameter": "HDL Cholesterol",
+        "value": "38 mg/dL",
+        "normal_range": "40 - 60 mg/dL",
+        "status": "Mildly Abnormal",
+        "meaning": "आपका मान संदर्भ सीमा से कम है। आपके डॉक्टर आपको इसका मतलब समझा सकते हैं।",
+        "llm_status": "Mildly Abnormal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "report_range"
+      },
+      {
+        "parameter": "Triglycerides",
+        "value": "172 mg/dL",
+        "normal_range": "< 150 mg/dL",
+        "status": "Mildly Abnormal",
+        "meaning": "आपका मान संदर्भ सीमा से अधिक है। आपके डॉक्टर आपको इसका मतलब समझा सकते हैं।",
+        "llm_status": "Seriously Abnormal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "report_range"
+      },
+      {
+        "parameter": "HbA1c",
+        "value": "7.2 %",
+        "normal_range": "4.0 - 5.6 %",
+        "status": "Mildly Abnormal",
+        "meaning": "आपका मान संदर्भ सीमा से अधिक है। आपके डॉक्टर आपको इसका मतलब समझा सकते हैं।",
+        "llm_status": "Seriously Abnormal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "report_range"
+      },
+      {
+        "parameter": "Fasting Blood Sugar",
+        "value": "6.8 mmol/L",
+        "normal_range": "Not mentioned in report",
+        "status": "Mildly Abnormal",
+        "meaning": "रिपोर्ट में संदर्भ सीमा का उल्लेख नहीं है। कृपया अपने डॉक्टर से पूछें कि इस मान को कैसे पढ़ा जाए।",
+        "llm_status": "Normal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "standard_range",
+        "range_note": "यह मूल्यांकन एक सामान्य वयस्क संदर्भ सीमा से तुलना करके किया गया है, क्योंकि रिपोर्ट में कोई सीमा नहीं दी गई थी। आपके डॉक्टर इसकी व्याख्या करेंगे।"
+      }
+    ],
+    "medicines": [
+      {
+        "name": "Metformin 500 mg",
+        "purpose": "मेटफॉर्मिन आमतौर पर रक्त शर्करा के स्तर को नियंत्रित करने में मदद करने के लिए इस्तेमाल की जाने वाली दवा है।"
+      },
+      {
+        "name": "Atorvastatin 10 mg",
+        "purpose": "एटोरवास्टेटिन आमतौर पर कोलेस्ट्रॉल के स्तर को कम करने में मदद करने के लिए इस्तेमाल की जाने वाली दवा है।"
+      }
+    ],
+    "recommendations": [
+      "अपने सभी परीक्षण परिणामों पर अपने डॉक्टर से चर्चा करें, विशेष रूप से वे जो संदर्भ सीमा से बाहर हैं।",
+      "अपनी निर्धारित दवाएं (मेटफॉर्मिन और एटोरवास्टेटिन) अपने डॉक्टर के निर्देशानुसार नियमित रूप से लें।"
+    ],
+    "doctor_questions": [
+      "मेरे उच्च कुल कोलेस्ट्रॉल, एलडीएल कोलेस्ट्रॉल और ट्राइग्लिसराइड्स का मेरे स्वास्थ्य के लिए क्या मतलब है?",
+      "मेरे कम एचडीएल कोलेस्ट्रॉल का मेरे स्वास्थ्य के लिए क्या मतलब है?",
+      "मेरे उच्च HbA1c मान का मेरे स्वास्थ्य के लिए क्या मतलब है?",
+      "मेरे उपवास रक्त शर्करा के लिए सही लक्ष्य सीमा क्या है?",
+      "क्या मुझे दवाओं के अलावा कोई जीवनशैली में बदलाव करने की आवश्यकता है?",
+      "मुझे ये परीक्षण कितनी बार दोबारा करवाने चाहिए?"
+    ],
+    "emergency_signs": [],
+    "mentioned_conditions": [],
+    "disclaimer": "This report explanation is generated by AI for educational purposes only. It is NOT a substitute for professional medical advice, diagnosis, or treatment. Always consult your qualified healthcare provider regarding any medical conditions or before making any health decisions.",
+    "scope_note": "Status classifications above are based on general population reference ranges, not on your personal treatment targets or your doctor's specific instructions. Always follow your doctor's guidance.",
+    "grounding_check_failed": false,
+    "safety_flags": [],
+    "hallucination_counts": {
+      "unsupported_numbers": 0,
+      "invented_tests": 0,
+      "unsupported_diagnoses": 0
+    },
+    "retry_count": 0
+  },
+  "language": "Hindi"
+}

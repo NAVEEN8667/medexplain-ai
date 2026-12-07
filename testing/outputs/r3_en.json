@@ -1,0 +1,140 @@
+{
+  "success": true,
+  "data": {
+    "summary": "This report provides your lipid profile and HbA1c test results, along with information about your prescribed medications. Your Total Cholesterol, LDL Cholesterol, Triglycerides, and HbA1c levels are higher than their reference ranges. Your HDL Cholesterol level is lower than its reference range. The report also lists two medicines, Metformin and Atorvastatin.",
+    "medical_terms": [
+      {
+        "term": "Total Cholesterol",
+        "simple_explanation": "A type of fat-like substance found in your blood. It is important for building healthy cells, but high levels can be a concern.",
+        "importance": "Your doctor uses this value to assess your overall cholesterol levels."
+      },
+      {
+        "term": "LDL Cholesterol",
+        "simple_explanation": "Often called 'bad' cholesterol. High levels can lead to buildup in your arteries.",
+        "importance": "This value helps your doctor understand your risk related to cholesterol buildup."
+      },
+      {
+        "term": "HDL Cholesterol",
+        "simple_explanation": "Often called 'good' cholesterol. It helps remove excess cholesterol from your body.",
+        "importance": "This value helps your doctor understand how well your body is clearing cholesterol."
+      },
+      {
+        "term": "Triglycerides",
+        "simple_explanation": "Another type of fat found in your blood. High levels can be a concern.",
+        "importance": "This value, along with cholesterol, gives your doctor a full picture of the fats in your blood."
+      },
+      {
+        "term": "HbA1c",
+        "simple_explanation": "A blood test that shows your average blood sugar levels over the past 2-3 months.",
+        "importance": "This test provides a longer-term view of your blood sugar control."
+      },
+      {
+        "term": "Fasting Blood Sugar",
+        "simple_explanation": "The amount of sugar in your blood after not eating for several hours.",
+        "importance": "This value helps your doctor check how your body handles sugar."
+      }
+    ],
+    "test_results": [
+      {
+        "parameter": "Total Cholesterol",
+        "value": "238 mg/dL",
+        "normal_range": "< 200 mg/dL",
+        "status": "Mildly Abnormal",
+        "meaning": "Your total cholesterol level is higher than the reference range. Please discuss this with your doctor.",
+        "llm_status": "Seriously Abnormal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "report"
+      },
+      {
+        "parameter": "LDL Cholesterol",
+        "value": "128 mg/dL",
+        "normal_range": "< 100 mg/dL",
+        "status": "Mildly Abnormal",
+        "meaning": "Your LDL cholesterol level is higher than the reference range. Please discuss this with your doctor.",
+        "llm_status": "Mildly Abnormal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "report"
+      },
+      {
+        "parameter": "HDL Cholesterol",
+        "value": "38 mg/dL",
+        "normal_range": "40 - 60 mg/dL",
+        "status": "Mildly Abnormal",
+        "meaning": "Your HDL cholesterol level is lower than the reference range. Please discuss this with your doctor.",
+        "llm_status": "Mildly Abnormal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "report"
+      },
+      {
+        "parameter": "Triglycerides",
+        "value": "172 mg/dL",
+        "normal_range": "< 150 mg/dL",
+        "status": "Mildly Abnormal",
+        "meaning": "Your triglyceride level is higher than the reference range. Please discuss this with your doctor.",
+        "llm_status": "Mildly Abnormal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "report"
+      },
+      {
+        "parameter": "HbA1c",
+        "value": "7.2 %",
+        "normal_range": "4.0 - 5.6 %",
+        "status": "Mildly Abnormal",
+        "meaning": "Your HbA1c level is higher than the reference range. Please discuss this with your doctor.",
+        "llm_status": "Seriously Abnormal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "report"
+      },
+      {
+        "parameter": "Fasting Blood Sugar",
+        "value": "6.8 mmol/L",
+        "normal_range": "Not mentioned in report",
+        "status": "Mildly Abnormal",
+        "meaning": "The report does not provide a reference range for this value. Please ask your doctor how to interpret this result.",
+        "llm_status": "Normal",
+        "status_source": "rule",
+        "critical": false,
+        "range_source": "standard"
+      }
+    ],
+    "medicines": [
+      {
+        "name": "Metformin 500 mg",
+        "purpose": "Metformin is commonly used to help control blood sugar."
+      },
+      {
+        "name": "Atorvastatin 10 mg",
+        "purpose": "Atorvastatin is commonly used to help lower cholesterol levels."
+      }
+    ],
+    "recommendations": [
+      "Take your prescribed medications, Metformin and Atorvastatin, exactly as directed by your doctor.",
+      "Discuss all your test results, especially those outside the reference ranges, with your doctor."
+    ],
+    "doctor_questions": [
+      "What do my high Total Cholesterol, LDL Cholesterol, and Triglycerides mean for my health?",
+      "What does my low HDL Cholesterol mean for my health?",
+      "What does my high HbA1c level mean for my health?",
+      "What is the appropriate reference range for my Fasting Blood Sugar, and how should I interpret my result of 6.8 mmol/L?",
+      "Are there any lifestyle changes I should consider based on these results?",
+      "Should any of my medications be adjusted based on these test results?",
+      "When should I have these tests repeated?"
+    ],
+    "emergency_signs": [],
+    "mentioned_conditions": [],
+    "disclaimer": "This report explanation is generated by AI for educational purposes only. It is NOT a substitute for professional medical advice, diagnosis, or treatment. Always consult your qualified healthcare provider regarding any medical conditions or before making any health decisions.",
+    "safety_flags": [],
+    "hallucination_counts": {
+      "unsupported_numbers": 0,
+      "invented_tests": 0,
+      "unsupported_diagnoses": 0
+    },
+    "retry_count": 0
+  },
+  "language": "English"
+}

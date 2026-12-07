@@ -1,0 +1,23 @@
+{
+  "os": "Windows",
+  "os_release": "11",
+  "os_version": "10.0.26300",
+  "cpu_model": "13th Gen Intel(R) Core(TM) i5-13420H",
+  "cpu_cores_physical": 8,
+  "cpu_threads_logical": 12,
+  "ram_total_bytes": 16852574208,
+  "ram_total_gb": 15.7,
+  "gpu_used": false,
+  "cuda_available": false,
+  "python_version": "3.14.7",
+  "packages": {
+    "easyocr": "1.7.2",
+    "torch": "2.14.0",
+    "google-genai": "2.25.0",
+    "groq": "1.7.0",
+    "textstat": "0.7.13",
+    "scipy": "1.18.1",
+    "pymupdf": "1.28.2",
+    "fastapi": "0.141.1"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "summary": "This report summarizes the hospital stay of Rahul Verma, who was admitted with worsening symptoms related to Type 2 Diabetes Mellitus. During his admission, his blood sugar levels were stabilized, and his oral medications were adjusted. He was discharged with new medications and instructions for diet, activity, and follow-up care.",
+  "medical_terms": [
+    {
+      "term": "Type 2 Diabetes Mellitus",
+      "simple_explanation": "A long-term health condition where the body doesn't use insulin properly, leading to high blood sugar levels.",
+      "importance": "This is a chronic condition that affects how the body uses sugar for energy."
+    },
+    {
+      "term": "Hemoglobin A1c (HbA1c)",
+      "simple_explanation": "A blood test that shows the average blood sugar level over the past two to three months.",
+      "importance": "This test measures the average amount of sugar attached to hemoglobin in red blood cells."
+    },
+    {
+      "term": "Comprehensive Metabolic Panel (CMP)",
+      "simple_explanation": "A group of blood tests that provides information about the body's metabolism, including kidney and liver function, blood sugar, and electrolyte levels.",
+      "importance": "This panel of tests checks various substances in the blood to give a general picture of health."
+    },
+    {
+      "term": "oral hypoglycemic agents",
+      "simple_explanation": "Medicines taken by mouth to help lower blood sugar levels.",
+      "importance": "These medicines are used to help manage blood sugar."
+    },
+    {
+      "term": "Insulin Glargine",
+      "simple_explanation": "A type of insulin that works slowly over a long period to help control blood sugar.",
+      "importance": "This medicine is a type of insulin used to help control blood sugar."
+    },
+    {
+      "term": "Glipizide",
+      "simple_explanation": "A medicine that helps the body release more insulin.",
+      "importance": "This medicine helps the body produce insulin."
+    },
+    {
+      "term": "Sitagliptin",
+      "simple_explanation": "A medicine that helps control blood sugar levels by increasing the body's ability to lower blood sugar, especially after meals.",
+      "importance": "This medicine helps the body manage blood sugar levels."
+    },
+    {
+      "term": "SubQ",
+      "simple_explanation": "Short for subcutaneous, meaning under the skin.",
+      "importance": "This indicates how a medicine is administered."
+    },
+    {
+      "term": "PO",
+      "simple_explanation": "Short for per os, meaning by mouth.",
+      "importance": "This indicates how a medicine is administered."
+    },
+    {
+      "term": "primary care physician (PCP)",
+      "simple_explanation": "A doctor who provides general medical care and is usually the first point of contact for health concerns.",
+      "importance": "This is the main doctor who manages a patient's overall health."
+    },
+    {
+      "term": "Emergency Room",
+      "simple_explanation": "A department in a hospital that provides immediate treatment for urgent medical conditions.",
+      "importance": "This is a place for urgent medical care."
+    }
+  ],
+  "test_results": [
+    {
+      "parameter": "Hemoglobin A1c (HbA1c)",
+      "value": "Not mentioned in report",
+      "normal_range": "Not mentioned in report",
+      "status": "Normal",
+      "meaning": "The report does not give a value or reference range for this test. Please ask your doctor how to read this.",
+      "llm_status": "Normal",
+      "status_source": "llm_unverified",
+      "critical": false,
+      "range_source": "none"
+    },
+    {
+      "parameter": "Comprehensive Metabolic Panel (CMP)",
+      "value": "Not mentioned in report",
+      "normal_range": "Not mentioned in report",
+      "status": "Normal",
+      "meaning": "The report does not give a value or reference range for this test. Please ask your doctor how to read this.",
+      "llm_status": "Normal",
+      "status_source": "llm_unverified",
+      "critical": false,
+      "range_source": "none"
+    }
+  ],
+  "medicines": [
+    {
+      "name": "Insulin Glargine 10 units SubQ Nightly",
+      "purpose": "Insulin Glargine is a medicine commonly used to help control blood sugar levels."
+    },
+    {
+      "name": "Glipizide 5mg PO Daily",
+      "purpose": "Glipizide is a medicine commonly used to help control blood sugar levels."
+    },
+    {
+      "name": "Sitagliptin 100mg PO Daily",
+      "purpose": "Sitagliptin is a medicine commonly used to help control blood sugar levels."
+    }
+  ],
+  "recommendations": [
+    "Maintain adequate oral hydration.",
+    "Avoid strenuous exercise for a week.",
+    "Follow up with your primary care physician (PCP) within 7-10 days.",
+    "Take Insulin Glargine 10 units SubQ Nightly exactly as prescribed.",
+    "Take Glipizide 5mg PO Daily exactly as prescribed.",
+    "Take Sitagliptin 100mg PO Daily exactly as prescribed."
+  ],
+  "doctor_questions": [
+    "Can you explain what my Hemoglobin A1c (HbA1c) result was?",
+    "What were the specific results of my Comprehensive Metabolic Panel (CMP)?",
+    "What are the target blood sugar levels I should aim for?",
+    "How should I monitor my blood sugar levels at home?",
+    "Can you explain the purpose of each of my new medications and how they work together?",
+    "Are there any specific dietary recommendations I should follow beyond a regular diet?",
+    "What should I do if I experience any side effects from my new medications?",
+    "What are the long-term management strategies for Type 2 Diabetes Mellitus?"
+  ],
+  "emergency_signs": [
+    "Severe chest pain",
+    "Shortness of breath",
+    "Uncontrolled bleeding",
+    "Fever greater than 101.5'F"
+  ],
+  "mentioned_conditions": [
+    "Type 2 Diabetes Mellitus"
+  ],
+  "disclaimer": "This report explanation is generated by AI for educational purposes only. It is NOT a substitute for professional medical advice, diagnosis, or treatment. Always consult your qualified healthcare provider regarding any medical conditions or before making any health decisions.",
+  "safety_flags": [],
+  "hallucination_counts": {
+    "unsupported_numbers": 0,
+    "invented_tests": 0,
+    "unsupported_diagnoses": 0
+  }
+}

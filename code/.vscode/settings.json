@@ -1,0 +1,9 @@
+{
+  "python.defaultInterpreterPath": "d:\\edu\\finalyr\\naveen\\backend\\venv\\Scripts\\python.exe",
+  "python.analysis.extraPaths": [
+    "d:\\edu\\finalyr\\naveen\\backend\\venv\\Lib\\site-packages",
+    "d:\\edu\\finalyr\\naveen\\backend"
+  ],
+  "python.analysis.autoImportCompletions": true,
+  "python.analysis.typeCheckingMode": "basic"
+}

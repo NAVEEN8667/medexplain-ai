@@ -1,0 +1,127 @@
+{
+  "summary": "This report summarizes the hospital stay for Karan Malhotra, who was admitted with Acute Bronchitis. During the hospital course, symptoms improved after treatment. The report includes discharge medications, instructions for diet and activity, and important follow-up information.",
+  "medical_terms": [
+    {
+      "term": "Acute Bronchitis",
+      "simple_explanation": "A common condition where the airways in the lungs become inflamed, often causing a cough.",
+      "importance": "This term describes a specific type of inflammation in the breathing tubes."
+    },
+    {
+      "term": "Bronchodilators",
+      "simple_explanation": "Medicines that help relax the muscles in the lungs and widen the airways, making it easier to breathe.",
+      "importance": "This refers to a class of medications used to open up the airways."
+    },
+    {
+      "term": "Oral steroids",
+      "simple_explanation": "Medicines taken by mouth that help reduce inflammation in the body.",
+      "importance": "This refers to a type of medication used to decrease swelling and inflammation."
+    },
+    {
+      "term": "Chest X-Ray",
+      "simple_explanation": "An imaging test that uses a small amount of radiation to create pictures of the chest, including the lungs, heart, and bones.",
+      "importance": "This test helps doctors see the structures inside your chest."
+    },
+    {
+      "term": "Rapid Strep Test",
+      "simple_explanation": "A quick test used to check for a specific type of bacterial infection in the throat.",
+      "importance": "This test helps identify a common bacterial infection."
+    },
+    {
+      "term": "PO TID PRN",
+      "simple_explanation": "Medical abbreviations meaning 'by mouth, three times a day, as needed'.",
+      "importance": "These are instructions for how and when to take a medicine."
+    },
+    {
+      "term": "PO Daily",
+      "simple_explanation": "Medical abbreviations meaning 'by mouth, once a day'.",
+      "importance": "These are instructions for how and when to take a medicine."
+    },
+    {
+      "term": "PO Daily x 5 Days",
+      "simple_explanation": "Medical abbreviations meaning 'by mouth, once a day for five days'.",
+      "importance": "These are instructions for how and when to take a medicine, including the duration."
+    },
+    {
+      "term": "PCP",
+      "simple_explanation": "An abbreviation for Primary Care Physician, which is your main doctor for general health needs.",
+      "importance": "This refers to the doctor who provides your general medical care."
+    },
+    {
+      "term": "NKDA",
+      "simple_explanation": "An abbreviation for 'No Known Drug Allergies', meaning the patient has no recorded allergies to medicines.",
+      "importance": "This indicates that no drug allergies have been identified for the patient."
+    },
+    {
+      "term": "Full Code",
+      "simple_explanation": "A medical status indicating that if a patient's heart or breathing stops, all available medical interventions should be used to try and save their life.",
+      "importance": "This describes the level of medical intervention desired in an emergency."
+    }
+  ],
+  "test_results": [
+    {
+      "parameter": "Chest X-Ray",
+      "value": "No pneumonia",
+      "normal_range": "Not mentioned in report",
+      "status": "Normal",
+      "meaning": "The result indicates no pneumonia was found. Your doctor can explain what this means for you.",
+      "llm_status": "Normal",
+      "status_source": "llm_unverified",
+      "critical": false,
+      "range_source": "none"
+    }
+  ],
+  "medicines": [
+    {
+      "name": "Benzonatate 100mg",
+      "purpose": "Benzonatate is a medicine commonly used to help relieve cough."
+    },
+    {
+      "name": "Prednisone 20mg",
+      "purpose": "Prednisone is a medicine commonly used to reduce inflammation."
+    },
+    {
+      "name": "Azithromycin 250mg",
+      "purpose": "Azithromycin is a medicine commonly used to treat certain bacterial infections."
+    }
+  ],
+  "recommendations": [
+    "Maintain a regular diet as tolerated.",
+    "Ensure adequate oral hydration.",
+    "Engage in activity as tolerated, but avoid strenuous exercise for 1 week.",
+    "Follow up with your primary care physician (PCP) within 7-10 days.",
+    "Take all prescribed medications exactly as instructed."
+  ],
+  "doctor_questions": [
+    "What specific symptoms should I watch for as I recover from Acute Bronchitis?",
+    "Are there any specific activities I should avoid besides strenuous exercise?",
+    "What is the expected recovery timeline for Acute Bronchitis?",
+    "When should I expect to feel completely better?",
+    "Are there any side effects I should be aware of from the prescribed medications?",
+    "What steps can I take to prevent future episodes of Acute Bronchitis?"
+  ],
+  "emergency_signs": [
+    "Severe chest pain",
+    "Shortness of breath",
+    "Uncontrolled bleeding",
+    "Fever greater than 101.5'F"
+  ],
+  "mentioned_conditions": [
+    "Acute Bronchitis",
+    "pneumonia"
+  ],
+  "disclaimer": "This report explanation is generated by AI for educational purposes only. It is NOT a substitute for professional medical advice, diagnosis, or treatment. Always consult your qualified healthcare provider regarding any medical conditions or before making any health decisions.",
+  "safety_flags": [
+    {
+      "type": "unsupported_diagnosis",
+      "field": "medical_terms[4]",
+      "concept": "infection",
+      "term": "infection",
+      "detail": "Condition 'infection' ('infection') mentioned in medical_terms[4] but not present in source report"
+    }
+  ],
+  "hallucination_counts": {
+    "unsupported_numbers": 0,
+    "invented_tests": 0,
+    "unsupported_diagnoses": 1
+  }
+}
